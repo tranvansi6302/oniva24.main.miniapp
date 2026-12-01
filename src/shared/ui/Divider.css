@@ -1,0 +1,7 @@
+@layer ui {
+  .ui-divider {
+    height: var(--app-section-gap);
+    flex-shrink: 0;
+    background: var(--app-fill);
+  }
+}

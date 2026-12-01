@@ -1,0 +1,73 @@
+/*
+ * Khối bố cục dùng chung cho mọi màn (feature import file này khi cần):
+ *   .screen          nội dung màn, lề hai bên theo --app-gutter
+ *   .screen-section  một khối trong màn, có tiêu đề .screen-section-title
+ *   .screen-form     cột ô nhập cách đều
+ *   .screen-footer   chân màn dính đáy (nút Lưu / Gửi), tự chừa safe area và bàn phím
+ *   .screen-state    vùng giữa màn cho lỗi / trống
+ */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xl);
+  padding: var(--app-space-lg) var(--app-gutter) var(--app-space-2xl);
+  color: var(--app-text);
+}
+
+.screen-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+}
+
+.screen-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-sm);
+}
+
+.screen-section-title {
+  font-size: var(--app-title-section-fs);
+  font-weight: var(--app-title-section-fw);
+  color: var(--app-text-title);
+}
+
+.screen-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+}
+
+.screen-footer {
+  position: sticky;
+  bottom: var(--homebooking-keyboard, 0px);
+  margin-top: auto;
+  padding: var(--app-space-md) var(--app-gutter) calc(var(--app-space-md) + var(--app-safe-bottom));
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow-bar);
+}
+
+.screen-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50dvh;
+  padding: var(--app-space-4xl) var(--app-gutter);
+}
+
+/* Màn có chân dính đáy: báo cho homebooking-design (core/keyboard) biết phần đáy bị nút che, ô đang nhập sẽ dừng phía trên nút */
+.homebooking-nav-scroll:has(.screen-footer) {
+  scroll-padding-bottom: calc(var(--app-button-large-height) + var(--app-space-md) * 2);
+}
+
+/* Bàn phím đang mở: chân màn đã nằm trên bàn phím, bỏ phần chừa cho thanh home */
+html.homebooking-keyboard-open .screen-footer {
+  padding-bottom: var(--app-space-md);
+}
+
+/* chữ nằm giữa cả màn tab, đã trừ thanh trên và thanh tab nổi */
+.screen-state.is-page {
+  min-height: calc(100dvh - var(--app-safe-top) - var(--app-nav-bar-height) - var(--app-tabbar-reserve) - var(--app-safe-bottom));
+}

@@ -1,0 +1,87 @@
+/* Slideshow ảnh ngang: tỉ lệ 2:1, bo góc như card, chấm vị trí trắng nằm trong ảnh (đáy) */
+@layer ui {
+  .ui-slideshow {
+    position: relative;
+  }
+  .ui-slideshow-track {
+    display: flex;
+    overflow-x: auto;
+    /* chỉ cuộn ngang: không để dải ảnh là khung cuộn dọc (overflow-x khác visible làm overflow-y thành auto), vuốt dọc trên ảnh luôn thuộc về trang */
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--app-card-radius);
+    /* nhảy từ bản sao về ảnh thật phải tức thì (JS gán scrollLeft), không để CSS làm mượt */
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+    /* vuốt ngang cuộn ảnh, vuốt dọc vẫn là cuộn trang của trình duyệt (không để vùng ảnh giữ cử chỉ dọc) */
+    touch-action: pan-x pan-y;
+  }
+  .ui-slideshow-track::-webkit-scrollbar {
+    display: none;
+  }
+  .ui-slide {
+    position: relative;
+    flex: 0 0 100%;
+    aspect-ratio: 2 / 1;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    /* bo góc cả từng ảnh: WebView Android có lúc không cắt góc của khung cuộn khi đang cuộn → lộ góc vuông / vệt màu ở mép */
+    border-radius: var(--app-card-radius);
+    background: none; /* chỉ có ảnh, không nền (ảnh có phần trong suốt thì lộ nền trang) */
+    font: inherit;
+    text-align: left;
+  }
+  .ui-slide-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* ô chờ lúc chưa có danh sách ảnh: phủ kín khung 2:1 của .ui-slide */
+  .ui-slide-skeleton {
+    position: absolute;
+    inset: 0;
+  }
+  .ui-slide-img.is-empty {
+    background: var(--app-primary-soft);
+  }
+  .ui-slide-title {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--app-space-2xl) var(--app-space-lg) var(--app-space-md);
+    background: linear-gradient(to top, var(--app-image-scrim), transparent);
+    color: var(--app-on-accent);
+    font-size: var(--app-title-card-fs);
+    font-weight: var(--app-title-card-fw);
+    line-height: var(--app-lh-snug);
+  }
+  /* chấm vị trí nằm đè đáy ảnh, không chiếm thêm chỗ */
+  .ui-slideshow-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--app-space-sm);
+    display: flex;
+    justify-content: center;
+    gap: var(--app-space-xs);
+    pointer-events: none;
+  }
+  .ui-slideshow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--app-radius-full);
+    background: color-mix(in srgb, var(--app-on-accent) 55%, transparent);
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .ui-slideshow-dot.is-active {
+    transform: scale(1.35);
+    background: var(--app-on-accent);
+  }
+}

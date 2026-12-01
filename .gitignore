@@ -1,0 +1,32 @@
+node_modules
+dist
+build
+coverage
+*.zip
+*.local
+
+# biến môi trường: không commit (chứa địa chỉ server). Mẫu ở .env.example; trên Vercel khai báo trong Project Settings → Environment Variables
+.env
+.env.*
+!.env.example
+
+# công cụ riêng của máy / trợ lý lập trình
+.claude/
+CLAUDE.md
+.agents/
+AGENTS.md
+.vscode/
+.idea/
+
+.vercel
+.DS_Store
+Thumbs.db
+*.log
+
+# ảnh gốc PNG để làm việc (app dùng bản WebP đã nén)
+src/assets/images/*.png
+src/assets/images/student-icon.webp
+src/assets/images/lecture-icon.webp
+
+# skill Cursor (giống .claude, chỉ giữ ở máy)
+.cursor/

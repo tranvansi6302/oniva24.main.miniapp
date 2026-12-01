@@ -1,0 +1,113 @@
+/*
+ * Khung của MỌI popup (hộp thông báo, sheet, drawer, menu đáy, menu thả, menu nhấn giữ, toast): một kiểu cho cả ba app.
+ * - Bo góc bằng --app-popup-radius. Sheet / drawer đáy tràn hết bề ngang, sát đáy, bo hai góc trên; drawer trái / phải là thẻ nổi
+ *   cách mép --app-popup-gap và vùng an toàn.
+ * - Nền đặc, không kính mờ (backdrop-filter làm mờ lại cả vùng phía sau mỗi khung hình, nặng trên WebView).
+ * File này giống hệt nhau ở ba app: sửa thì sửa cả ba.
+ */
+@layer ui {
+  .homebooking-sheet,
+  .homebooking-drawer {
+    --app-popup-bottom: calc(var(--app-safe-bottom) + var(--app-popup-gap));
+  }
+  /* bàn phím đã che vùng an toàn dưới */
+  html.homebooking-keyboard-open .homebooking-sheet,
+  html.homebooking-keyboard-open .homebooking-drawer {
+    --app-popup-bottom: var(--app-popup-gap);
+  }
+
+  /*
+   * Sheet / drawer đáy: tràn hết bề ngang, sát đáy màn (không hở hai bên), chỉ bo hai góc trên. Vùng an toàn dưới là viền
+   * trong suốt được tô cùng nền tấm (background-clip: border-box), không phải padding: chiều cao và vị trí trượt homebooking-design đo
+   * bằng JS giữ nguyên, đóng là trượt khuất hẳn. Bàn phím mở thì không chừa vùng an toàn nữa.
+   */
+  .homebooking-sheet-panel,
+  .homebooking-drawer-bottom:not(.homebooking-drawer-full) .homebooking-drawer-panel {
+    --app-sheet-bottom: var(--app-safe-bottom);
+    border: solid transparent;
+    border-width: 0 0 var(--app-sheet-bottom);
+    border-radius: var(--app-popup-radius) var(--app-popup-radius) 0 0;
+    background-clip: border-box;
+    box-shadow: none;
+  }
+  html.homebooking-keyboard-open .homebooking-sheet-panel,
+  html.homebooking-keyboard-open .homebooking-drawer-bottom:not(.homebooking-drawer-full) .homebooking-drawer-panel {
+    --app-sheet-bottom: 0px;
+  }
+  .homebooking-drawer-left:not(.homebooking-drawer-full) .homebooking-drawer-panel,
+  .homebooking-drawer-right:not(.homebooking-drawer-full) .homebooking-drawer-panel {
+    --r: var(--app-popup-radius);
+    --x: calc(var(--r) + var(--app-popup-gap));
+    --t: calc(var(--r) + var(--app-safe-top) + var(--app-popup-gap));
+    --b: calc(var(--r) + var(--app-popup-bottom));
+    border: solid transparent;
+    border-width: calc(var(--app-safe-top) + var(--app-popup-gap)) var(--app-popup-gap) var(--app-popup-bottom);
+    border-radius: var(--x) var(--x) var(--x) var(--x) / var(--t) var(--t) var(--b) var(--b);
+    background-clip: padding-box;
+    box-shadow: none;
+  }
+
+  /* vùng an toàn dưới đã nằm ngoài thẻ: bên trong không chừa lần nữa */
+  .homebooking-sheet-content,
+  .homebooking-drawer:not(.homebooking-drawer-full) .homebooking-drawer-content {
+    padding-bottom: var(--app-space-sm);
+  }
+  .homebooking-sheet-footer,
+  html.homebooking-keyboard-open .homebooking-sheet-footer {
+    padding-bottom: var(--app-space-lg);
+  }
+  html.homebooking-keyboard-open .homebooking-sheet-content,
+  html.homebooking-keyboard-open .homebooking-drawer-content {
+    padding-bottom: var(--homebooking-keyboard-gap);
+  }
+  .homebooking-sheet-has-footer .homebooking-sheet-content,
+  html.homebooking-keyboard-open .homebooking-sheet-has-footer .homebooking-sheet-content {
+    padding-bottom: 0;
+  }
+
+  .homebooking-sheet-title,
+  .homebooking-drawer-title {
+    font-size: var(--app-sheet-title-fs);
+    font-weight: var(--app-sheet-title-fw);
+    letter-spacing: 0;
+  }
+
+  /* Menu đáy, menu thả, menu nhấn giữ, hộp thông báo, toast */
+  .homebooking-alert-box,
+  .homebooking-action-sheet-group,
+  .homebooking-select-menu,
+  .homebooking-context-menu-card,
+  .homebooking-context-menu-menu,
+  .homebooking-toast-pill {
+    /* máy chạy chế độ nhẹ (Android) tô popup bằng biến này: cùng nền trắng với iOS */
+    --homebooking-color-bar-solid: var(--app-surface);
+    border-radius: var(--app-popup-radius);
+    background-color: var(--app-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* Toast: câu dài xuống dòng (tối đa 2), không cắt mất chữ */
+  .homebooking-toast-message {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-weight: var(--app-fw-medium);
+    letter-spacing: 0;
+    white-space: normal;
+  }
+  .homebooking-action-sheet-panel {
+    left: var(--app-popup-gap);
+    right: var(--app-popup-gap);
+    bottom: calc(var(--app-safe-bottom) + var(--app-popup-gap));
+    gap: var(--app-popup-gap);
+  }
+  /* Mọi nút trong hộp thông báo / xác nhận (nút chính và Huỷ): bo tròn hẳn theo --app-alert-button-radius */
+  .homebooking-alert-action {
+    border-radius: var(--app-alert-button-radius);
+  }
+  .homebooking-context-menu-backdrop {
+    background-color: var(--app-alert-backdrop);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -1,0 +1,33 @@
+/* Ô tìm kiếm: cùng nền + viền với ô nhập (field.css), bo tròn hẳn.
+   Cỡ mặc định theo ô nhập; cỡ small dùng chữ nhỏ cho thanh công cụ. */
+@layer ui {
+  .homebooking-search,
+  .homebooking-search-field {
+    height: var(--app-search-height);
+  }
+
+  .homebooking-search-field {
+    padding: 0 var(--app-search-padding);
+    border-radius: var(--app-radius-full);
+    background-color: var(--app-surface);
+    box-shadow: inset 0 0 0 var(--app-field-border-width) var(--app-field-border);
+  }
+
+  .homebooking-search-field:focus-within {
+    box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-primary);
+  }
+
+  .homebooking-search.is-small,
+  .homebooking-search.is-small .homebooking-search-field {
+    height: var(--app-search-small-height);
+  }
+
+  .homebooking-search.is-small .homebooking-search-field {
+    padding: 0 var(--app-search-small-padding);
+  }
+
+  .homebooking-search.is-small .homebooking-search-input {
+    font-size: var(--app-search-small-fs);
+    font-weight: var(--app-fw-regular);
+  }
+}

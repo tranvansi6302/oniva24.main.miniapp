@@ -1,0 +1,26 @@
+/* Khung chờ dải 2 card */
+@layer ui {
+  .ui-skel-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--app-space-md);
+  }
+  .ui-skel-card {
+    overflow: hidden;
+    border-radius: var(--app-card-radius);
+    border: 1px solid var(--app-border);
+  }
+  .ui-skel-cover {
+    display: flex;
+  }
+  .ui-skel-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-sm);
+    padding: var(--app-space-sm);
+  }
+  .ui-skel-logo {
+    margin-top: calc(var(--app-space-4xl) * -1);
+    border: 2px solid var(--app-surface);
+  }
+}

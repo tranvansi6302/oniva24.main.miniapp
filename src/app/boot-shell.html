@@ -1,0 +1,21 @@
+<!-- Khung trang chủ vẽ sẵn (vite.config.ts → bootShell). Sửa HomeScreen / thanh tab thì sửa theo ở đây. -->
+<div class="homebooking-nav">
+  <div class="homebooking-tabview">
+    <div class="homebooking-tabview-track">
+      <section class="homebooking-tabview-page">
+        <div class="homebooking-nav-scroll" style="padding-bottom: calc(var(--homebooking-safe-bottom) + 49px + 24px)">
+          <div class="homebooking-nav-content">
+            <div class="screen-state is-page"><p class="screen-section-title">{{t:DEMO_TAB_HOME_M}}</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <nav class="app-tabbar">
+      <div class="app-tabbar-pill" style="--app-tabbar-count: 2; --app-tabbar-index: 0">
+        <span class="app-tabbar-indicator"></span>
+        <span class="app-tabbar-item is-active"><span class="homebooking-icon" style="width: 22px; height: 22px"></span><span class="app-tabbar-label">{{t:DEMO_TAB_HOME_M}}</span></span>
+        <span class="app-tabbar-item"><span class="homebooking-icon" style="width: 22px; height: 22px"></span><span class="app-tabbar-label">{{t:DEMO_TAB_SETTINGS_M}}</span></span>
+      </div>
+    </nav>
+  </div>
+</div>

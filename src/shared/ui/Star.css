@@ -1,0 +1,8 @@
+@layer ui {
+  .ui-star {
+    width: 12.5px;
+    height: 12.5px;
+    flex-shrink: 0;
+    color: var(--app-star);
+  }
+}

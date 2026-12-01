@@ -1,0 +1,10 @@
+/* Nội dung trong sheet. Khung sheet (bo góc, khe hở, nền): app/styles/popup.css */
+@layer ui {
+  /* nội dung FormSheet: cột ô nhập cách đều, lề như màn */
+  .app-form-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-md);
+    padding: var(--app-space-sm) var(--app-gutter) var(--app-space-lg);
+  }
+}

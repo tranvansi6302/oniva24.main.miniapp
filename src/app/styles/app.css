@@ -1,0 +1,116 @@
+/*
+ * Chỉnh chung cho homebooking-design ở cấp app (đè bằng CSS không layer) + khung ngoài.
+ * Format từng component nằm ở shared/ui, khối bố cục màn dùng chung ở shared/styles/screen.css.
+ */
+
+/* Chỉ một màu nhấn: nút huỷ / đóng / quay lại đều trung tính */
+.homebooking-nav-back {
+  color: var(--app-text-title);
+}
+/* icon back dùng chung: mũi tên mảnh bo tròn (SVG làm mask, màu theo chữ của nút) */
+.homebooking-nav-back-chevron {
+  width: 24px;
+  height: 24px;
+  margin-left: -4px;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background: currentColor;
+  -webkit-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M14.9991%2019L9.83911%2014C9.56672%2013.7429%209.34974%2013.433%209.20142%2013.0891C9.0531%2012.7452%208.97656%2012.3745%208.97656%2012C8.97656%2011.6255%209.0531%2011.2548%209.20142%2010.9109C9.34974%2010.567%209.56672%2010.2571%209.83911%2010L14.9991%205%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E')
+    center / contain no-repeat;
+  mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M14.9991%2019L9.83911%2014C9.56672%2013.7429%209.34974%2013.433%209.20142%2013.0891C9.0531%2012.7452%208.97656%2012.3745%208.97656%2012C8.97656%2011.6255%209.0531%2011.2548%209.20142%2010.9109C9.34974%2010.567%209.56672%2010.2571%209.83911%2010L14.9991%205%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E')
+    center / contain no-repeat;
+}
+/* nút trong hộp xác nhận: định dạng ở shared/ui/alert.css */
+.homebooking-action-sheet-cancel {
+  font-weight: var(--app-fw-regular);
+  color: var(--app-text-sub);
+}
+/* Trạng thái trống: cùng cỡ chữ với nội dung, không to như tiêu đề màn */
+.homebooking-empty-title {
+  font-size: var(--app-title-section-fs);
+  font-weight: var(--app-title-section-fw);
+  line-height: var(--app-lh-base);
+}
+.homebooking-empty-desc {
+  font-size: var(--app-fs-sm);
+  line-height: var(--app-lh-relaxed);
+}
+
+/* nút Home trên thanh điều hướng (màn lồng từ cấp 2) */
+.app-nav-home {
+  width: 44px;
+  height: 44px;
+  margin-right: calc(var(--app-space-sm) * -1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--app-text-title);
+  cursor: pointer;
+}
+.app-nav-home:active {
+  opacity: 0.5;
+}
+/* nút Home sát mép phải thanh trên: bỏ phần homebooking-design chừa cho capsule của SuperApp (--homebooking-host-inset-right),
+   vì nút ••• của host nổi riêng, không nằm trên thanh trên (bản host cũ vẫn báo khoảng chừa nên Home bị đẩy vào giữa) */
+.homebooking-nav-right:has(.app-nav-home) {
+  padding-right: var(--app-space-sm);
+}
+/* có nút Home: mép phải tiêu đề lùi qua khỏi nút để chữ không dính vào icon */
+.homebooking-nav-bar-row:has(.app-nav-home) .homebooking-nav-title {
+  right: max(25%, calc(44px + var(--app-space-sm)));
+}
+
+/* Lớp tối của màn bên dưới (homebooking-nav-dim, app để trong suốt hẳn, xem App.tsx) chỉ hiện trong lúc vuốt back / màn đang trượt và phủ kín màn đó: cho nó nhận
+   chạm là khoá luôn màn dưới (thanh tab, slideshow, danh sách…) tới khi trượt xong, dù bên dưới là gì. Không dùng :has() (đổi
+   class lúc bắt đầu vuốt sẽ bắt tính lại style cả cây màn dưới ngay khung hình đầu). Đứng yên lớp này bị ẩn nên không chặn gì.
+   Đã đưa vào homebooking-design (hb.core styles/nav.css); bỏ đoạn này khi app dùng bản homebooking-design có sẵn quy tắc. */
+.homebooking-nav-dim {
+  pointer-events: auto;
+}
+
+/* khung trang chủ vẽ sẵn trong index.html (src/app/boot-shell.html): phủ trên #root tới khi app vẽ xong, không nhận chạm */
+.app-boot {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--homebooking-color-bg);
+}
+
+/* ảnh trong khung vẽ sẵn: chưa tải xong thì hiện khung chờ nhấp nháy đúng kích thước, không để trống / ảnh hỏng */
+.app-boot .boot-img.is-loading {
+  color: transparent;
+  background: linear-gradient(90deg, var(--app-skeleton-light) 25%, var(--app-skeleton-dark) 50%, var(--app-skeleton-light) 75%) 0 0 / 200% 100%;
+  animation: boot-img-shimmer 1.4s linear infinite;
+}
+@keyframes boot-img-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Hiệu năng lúc trượt màn / tab (GPU máy Android tầm trung):
+   - thanh trên: nền đặc thay kính mờ (backdrop-filter phải làm mờ lại mỗi khung khi trang bên dưới di chuyển)
+   - màn đang trượt: viền mảnh thay bóng mờ 30px (bóng lớn tăng vùng vẽ của lớp đang di chuyển); lớp tối của homebooking-nav-dim đã tách hai màn */
+.homebooking-nav-bar-bg {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: var(--homebooking-color-bar-solid);
+}
+.homebooking-nav-moving,
+.homebooking-nav-dragging > .homebooking-nav-page {
+  box-shadow: -1px 0 0 var(--homebooking-color-separator);
+}
+.homebooking-nav-moving:is([data-transition='material'], [data-transition='fade'], [data-transition='none'], [data-transition='modal']) {
+  box-shadow: none;
+}
+/* màn gốc (các tab) luôn được vẽ dưới màn đã push: NavStack mặc định ẩn nó (visibility) nên khi quay lại phải vẽ lại cả trang
+   đúng lúc bắt đầu trượt → khựng và mờ (WebView hiện ô ảnh độ phân giải thấp trong lúc chờ vẽ). Màn trên che kín nên không lộ */
+.homebooking-nav {
+  visibility: visible !important;
+}

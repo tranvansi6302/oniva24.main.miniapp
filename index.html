@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Tắt zoom như app native: maximum-scale + user-scalable (WebView Android, iOS cũ); iOS mới chặn thêm trong core/native/no-zoom.ts -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual"
+    />
+    <meta name="theme-color" content="#f2f2f7" />
+    <meta name="color-scheme" content="light" />
+    <title>%VITE_APP_NAME%</title>
+    <!-- Mở sẵn kết nối tới máy chủ API (DNS + TLS) trong lúc JS còn đang nạp -->
+    <link rel="preconnect" href="%VITE_API_ORIGIN%" crossorigin />
+    <!-- Thứ tự layer khai báo trước mọi stylesheet: reset của app < homebooking (thư viện) < ui (shared/ui) -->
+    <style>
+      @layer reset, homebooking, ui;
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

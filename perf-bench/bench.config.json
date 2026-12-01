@@ -1,0 +1,7 @@
+{
+  "readyText": "Trang chủ",
+  "apps": [
+    { "name": "v1 (React)", "url": "http://localhost:5175/", "blank": "http://localhost:5175/favicon.svg" },
+    { "name": "v2 (Solid)", "url": "http://localhost:5101/", "blank": "http://localhost:5101/assets/boot-CueApw4X.css" }
+  ]
+}

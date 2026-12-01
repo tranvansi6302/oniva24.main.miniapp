@@ -1,0 +1,78 @@
+@layer ui {
+  /* Segmented: rãnh xám bo tròn, tab rộng đều, viên màu chính trượt dưới tab đang chọn, chữ trắng */
+  .ui-tabs-segmented {
+    /* cùng cỡ viên của homebooking-design Tabs pill (tokens.css): cao 28px, đệm 3px */
+    --ui-tabs-pad: var(--homebooking-tabs-pill-pad);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--ui-tabs-count), minmax(0, 1fr));
+    padding: var(--ui-tabs-pad);
+    border-radius: var(--app-radius-full);
+    background-color: var(--app-tabs-track);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .ui-tabs-tab,
+  .ui-tabs-pill-label {
+    min-width: 0;
+    height: var(--homebooking-tabs-pill-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--app-space-sm);
+    font-size: var(--app-fs-md);
+    font-weight: var(--app-fw-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ui-tabs-tab {
+    border: 0;
+    background: none;
+    font-family: inherit;
+    color: var(--app-text);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ui-tabs-tab:active:not(.is-active) {
+    opacity: 0.55;
+  }
+  /* viên: rộng đúng một tab, tới tab thứ i thì dịch i lần chính nó (chỉ transform, chạy trên GPU) */
+  .ui-tabs-pill {
+    position: absolute;
+    top: var(--ui-tabs-pad);
+    bottom: var(--ui-tabs-pad);
+    left: var(--ui-tabs-pad);
+    width: calc((100% - 2 * var(--ui-tabs-pad)) / var(--ui-tabs-count));
+    overflow: hidden;
+    border-radius: var(--app-radius-full);
+    background-color: var(--ui-tabs-color, var(--app-primary));
+    transform: translateX(calc(var(--ui-tabs-index) * 100%));
+    transition: transform var(--app-tabbar-slide);
+    pointer-events: none;
+  }
+  /* hàng chữ trắng rộng bằng cả dãy tab, dịch ngược đúng quãng viên đã dịch (cùng đường cong, cùng thời gian) nên đứng yên */
+  .ui-tabs-pill-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--ui-tabs-count) * 100%);
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(var(--ui-tabs-count), minmax(0, 1fr));
+    color: var(--app-on-accent);
+    -webkit-text-fill-color: var(--app-on-accent);
+    transform: translateX(calc(-100% * var(--ui-tabs-index) / var(--ui-tabs-count)));
+    transition: transform var(--app-tabbar-slide);
+  }
+  .ui-tabs-pill-label {
+    font-weight: var(--app-fw-semibold);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tabs-pill,
+    .ui-tabs-pill-row {
+      transition: none;
+    }
+  }
+}

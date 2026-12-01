@@ -1,0 +1,335 @@
+/*
+ * Bảng màu của app: chỉ dùng các biến này, không viết mã màu trực tiếp trong màn hình.
+ * - Bảng màu thương hiệu HomeBooking: xanh rêu #003F3C (màu chính), cam #F4A263 (màu nhấn), xám nhạt #F6F7F9 (nền), xám đậm #333333 (chữ).
+ * - Màu chính: xanh rêu thương hiệu (nút chính, tab, link, trạng thái đang chọn, loading).
+ *   Đổi thương hiệu: chỉ sửa 4 biến --app-primary*, mọi component (kể cả homebooking-design) đổi theo.
+ * - Màu nhấn: cam thương hiệu (quỹ đạo trong logo), dùng ít: điểm nhấn, vai trò giảng viên, dải gradient xanh → cam.
+ * - Trạng thái: success / warning / danger / info, chỉ để báo trạng thái, kèm bản nền nhạt -soft.
+ * - Trung tính: 4 mức chữ + viền + nền.
+ * Ngoại lệ có chủ đích: ảnh, biểu tượng cảm xúc, huy chương, lớp chữ vàng trên thẻ điểm.
+ */
+:root {
+  /* vùng an toàn: lấy từ homebooking-design (vùng an toàn của SuperApp qua setupHost() ở main.tsx, không có thì env()) */
+  --app-safe-top: var(--homebooking-safe-top);
+  --app-safe-bottom: var(--homebooking-safe-bottom);
+
+  --app-primary: #003f3c; /* màu chính: xanh rêu trong logo */
+  --app-primary-strong: #002b29; /* đậm hơn: nút đang nhấn */
+  --app-primary-light: #4d7977; /* nhạt hơn: dải gradient, viền nhẹ */
+  --app-primary-soft: #e6efee; /* nền rất nhạt: nút tinted, chip đang chọn, ô icon */
+
+  --app-accent: #f4a263; /* màu nhấn: cam trong logo */
+  --app-accent-strong: #dd8440; /* đậm hơn: đang nhấn */
+  --app-accent-soft: #fef3e9; /* nền rất nhạt */
+  /* dải xanh → cam như logo (vạch nhấn tiêu đề, hoạ tiết) */
+  --app-brand-gradient: linear-gradient(90deg, var(--app-primary), var(--app-accent));
+  /* thanh tab dưới: nền trắng viền mảnh; tab đang chọn là viên nền nhạt chuyển xanh nhạt → cam nhạt,
+     icon + chữ chuyển màu xanh → cam (shell/floating-tab-bar.css) */
+  --app-tabbar-bg: var(--app-surface);
+  --app-tabbar-border: var(--app-border);
+  --app-tabbar-text: var(--app-text-sub);
+  --app-tabbar-active-bg: linear-gradient(120deg, var(--app-primary-soft), var(--app-accent-soft));
+  --app-tabbar-active-text: var(--app-primary); /* icon tô đặc + chữ của tab đang chọn */
+  --app-tabbar-slide: 0.32s cubic-bezier(0.3, 0.7, 0.2, 1); /* viên chọn trượt qua các tab: nhanh lúc đầu, chậm dần khi tới */
+
+  --app-success: #10b981;
+  --app-success-soft: #ecfdf5;
+  --app-success-strong: #059669;
+  --app-warning: #d97706;
+  --app-warning-soft: #fffbeb;
+  --app-danger: #e11d48;
+  --app-danger-soft: #fff1f2;
+  --app-info: #0284c7;
+  --app-info-soft: #e0f2fe;
+  /* Nút Sign in with Google: thông số bắt buộc của Google (Branding Guidelines, bản sáng). Không đổi theo màu / bo góc app */
+  --app-google-height: 44px; /* nút Sign in with Google: bản sáng, dạng viên (pill) */
+  --app-google-padding: 16px; /* đệm trái / phải */
+  --app-google-gap: 12px; /* logo → chữ */
+  --app-google-radius: 9999px; /* bo tròn hẳn (pill), hình dạng Google cho phép */
+  --app-google-bg: #ffffff;
+  --app-google-border: #747775; /* đúng chuẩn Google (Branding Guidelines, bản sáng) */
+  --app-google-text: #1f1f1f;
+  --app-google-fs: 14px;
+  --app-google-fw: 500;
+  --app-google-font: 'Roboto', var(--app-font);
+  /* màu theo vai trò (trang chủ, màn đăng nhập): sinh viên = đỏ thương hiệu, giảng viên = cam thương hiệu */
+  /* danh sách tin (trang chủ): tiêu đề xám đậm, chấm đầu dòng cam nhấn */
+  --app-news-title: var(--app-text-title);
+  --app-news-bullet: var(--app-accent);
+  --app-role-student: var(--app-primary);
+  --app-role-student-soft: var(--app-primary-soft);
+  --app-role-lecturer: var(--app-accent);
+  --app-role-lecturer-soft: var(--app-accent-soft);
+
+  --app-text-title: #1f1f1f;
+  --app-text: #333333; /* xám đậm thương hiệu */
+  --app-text-sub: #64748b;
+  --app-placeholder: #94a3b8;
+  --app-border: #e3e8f0;
+  --app-fill: #f1f5f9;
+  --app-tabs-track: #e9edf2; /* rãnh của thanh tab dạng segmented: đậm hơn --app-fill để nổi trên nền chuyển trắng → xám */
+  --app-section-bg: #eef1f5; /* xám xanh lạnh: nền trang, đủ đậm để các khối section trắng nằm trên nổi rõ */
+
+  /* homebooking-design dùng chung bảng màu này */
+  --homebooking-color-primary: var(--app-primary);
+  --homebooking-color-primary-pressed: var(--app-primary-strong);
+  --homebooking-color-primary-soft: var(--app-primary-soft);
+  --homebooking-color-on-primary: var(--app-on-accent);
+  --homebooking-color-on-accent: var(--app-on-accent);
+  /* Tabs (homebooking-design): gạch chân cao 36px, nền trong suốt (theo nền màn); dạng viên gọn 28px, đệm 3px */
+  --homebooking-tabs-height: 36px;
+  --homebooking-tabs-bg: transparent;
+  --homebooking-tabs-pill-height: 28px;
+  --homebooking-tabs-pill-pad: 3px;
+  --homebooking-color-success-soft: var(--app-success-soft);
+  --homebooking-color-warning-soft: var(--app-warning-soft);
+  --homebooking-color-danger-soft: var(--app-danger-soft);
+  --homebooking-color-info-soft: var(--app-info-soft);
+  --homebooking-color-surface: var(--app-surface);
+  --homebooking-color-border: var(--app-border);
+  --homebooking-color-success: var(--app-success);
+  --homebooking-color-success-text: var(--app-success);
+  --homebooking-color-warning: var(--app-warning);
+  --homebooking-color-warning-text: var(--app-warning);
+  --homebooking-color-danger: var(--app-danger);
+  --homebooking-color-danger-text: var(--app-danger);
+  --homebooking-color-info: var(--app-info);
+  --homebooking-color-info-text: var(--app-info);
+  --homebooking-color-text: var(--app-text-title);
+  --homebooking-color-text-secondary: var(--app-text-sub);
+  --homebooking-color-text-tertiary: var(--app-placeholder);
+}
+
+/*
+ * Chữ của toàn app: đổi ở đây là mọi màn và mọi component (kể cả homebooking-design) đổi theo.
+ * Không viết font-size / font-weight bằng số trong CSS khác, chỉ dùng các biến này.
+ *
+ * Muốn đổi một loại tiêu đề (bài viết, sản phẩm…): sửa nhóm "Theo vai trò" bên dưới.
+ * Muốn đổi cả một cỡ chữ trên toàn app: sửa nhóm "Thang cỡ chữ".
+ */
+:root {
+  --app-font: -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif; /* font hệ thống: SF trên iOS, Roboto trên Android */
+
+  /* Độ đậm */
+  --app-fw-regular: 400;
+  --app-fw-medium: 500;
+  --app-fw-semibold: 600;
+  --app-fw-bold: 700;
+  --app-fw-heavy: 800;
+  --app-fw-base: var(--app-fw-regular); /* chữ thường */
+  --app-fw-title: var(--app-fw-medium); /* tiêu đề */
+
+  /* Thang cỡ chữ */
+  --app-fs-5xs: 8px;
+  --app-fs-4xs: 9px;
+  --app-fs-3xs: 10px; /* nhãn tab bar */
+  --app-fs-2xs: 11px; /* nhãn rất nhỏ */
+  --app-fs-xs: 12px; /* mô tả, gợi ý, báo lỗi */
+  --app-fs-sm: 13px; /* chữ phụ */
+  --app-fs-md: 14px; /* nội dung trong card */
+  --app-fs-base: 15px; /* chữ chính của app */
+  --app-fs-lg: 16px;
+  --app-fs-xl: 17px;
+  --app-fs-2xl: 18px;
+  --app-fs-3xl: 20px;
+  --app-fs-4xl: 24px;
+  --app-fs-5xl: 26px;
+  --app-fs-6xl: 28px;
+  --app-fs-7xl: 30px;
+  --app-fs-8xl: 36px;
+
+  /* Chiều cao dòng */
+  --app-lh-tight: 1.25; /* chip, nhãn ngắn một dòng */
+  --app-lh-snug: 1.3; /* nhãn ô menu (2 dòng) */
+  --app-lh-base: 1.4; /* chữ thường toàn app, tiêu đề */
+  --app-lh-relaxed: 1.5; /* đoạn mô tả */
+  --app-lh-loose: 1.6; /* nội dung bài viết dài */
+
+  /* Theo vai trò: cỡ chữ (-fs) và độ đậm (-fw) */
+  --app-title-screen-fs: var(--app-fs-3xl); /* tiêu đề lớn đầu màn: đăng nhập, lời chào trang chủ */
+  --app-title-screen-fw: var(--app-fw-title);
+  --app-title-page-fs: var(--app-fs-xl); /* tên trang */
+  --app-title-page-fw: var(--app-fw-title);
+  --app-title-section-fs: var(--app-fs-base); /* tiêu đề khối trong màn (15px) */
+  --app-title-section-fw: var(--app-fw-title);
+  --app-title-card-fs: var(--app-fs-md); /* tiêu đề card */
+  --app-title-card-fw: var(--app-fw-title);
+  --app-title-item-fs: var(--app-fs-md); /* tiêu đề một dòng trong danh sách */
+  --app-title-item-fw: var(--app-fw-title);
+  --app-title-dialog-fs: var(--app-fs-base); /* tiêu đề hộp thông báo */
+  --app-title-dialog-fw: var(--app-fw-semibold);
+
+  /* homebooking-design dùng chung thang chữ này */
+  --homebooking-font-sans: var(--app-font);
+  --homebooking-fw-regular: var(--app-fw-regular);
+  --homebooking-fw-medium: var(--app-fw-medium);
+  --homebooking-fw-semibold: var(--app-fw-semibold);
+  --homebooking-fw-bold: var(--app-fw-bold);
+  --homebooking-fs-3xs: var(--app-fs-3xs);
+  --homebooking-fs-2xs: var(--app-fs-2xs);
+  --homebooking-fs-xs: var(--app-fs-xs);
+  --homebooking-fs-sm: var(--app-fs-sm);
+  --homebooking-fs-md: var(--app-fs-md);
+  --homebooking-fs-base: var(--app-fs-base);
+  --homebooking-fs-h3: var(--app-fs-2xl);
+  --homebooking-fs-h2: var(--app-fs-3xl);
+  --homebooking-fs-display: var(--app-fs-4xl);
+  --homebooking-fs-h1: var(--app-fs-7xl);
+  /* chữ trong mọi ô nhập của homebooking-design (TextField, SearchBar, OTP, Select) = chữ ô nhập của app.
+     KHÔNG nhỏ hơn 16px: iOS tự phóng to trang khi chạm vào ô có chữ < 16px */
+  --homebooking-fs-input: var(--app-field-value-fs);
+}
+
+/*
+ * Format giao diện: đổi ở đây là mọi nút, ô nhập, sheet, card đổi theo.
+ * Thang chung trước, rồi tới từng loại component (component chỉ đọc các biến này).
+ */
+:root {
+  --app-surface: #fff; /* nền trắng của card, sheet, màn */
+  --app-on-accent: #fff; /* chữ trên nền màu đậm */
+
+  /* Ngoại lệ có chủ đích */
+  --app-star: #ffb402;
+  --app-skeleton-dark: #cbd5e1;
+  --app-skeleton-light: #e2e8f0;
+
+  /* Bo góc */
+  /* BO GÓC CHUNG cả app: card, nút, ô nhập, ảnh, card con… đều dùng biến này. Đổi một chỗ là cả app đổi. */
+  --app-radius: 8px;
+  --app-radius-3xs: 2px; /* góc rất nhỏ: phía vạch nhấn của khối lịch */
+  --app-radius-xs: var(--app-radius);
+  --app-radius-sm: var(--app-radius);
+  --app-radius-md: var(--app-radius);
+  --app-radius-lg: var(--app-radius);
+  --app-radius-xl: 16px;
+  --app-radius-full: 999px;
+  --app-logo-radius: 22%; /* bo góc logo (ảnh vuông kiểu icon app): theo % để logo to nhỏ đều bo cùng dáng */
+
+  /* Khoảng cách */
+  --app-space-3xs: 2px;
+  --app-space-2xs: 4px;
+  --app-space-xs: 6px;
+  --app-space-sm: 8px;
+  --app-space-md: 10px;
+  --app-space-lg: 12px;
+  --app-space-xl: 14px;
+  --app-space-2xl: 16px;
+  --app-space-3xl: 20px;
+  --app-space-4xl: 24px;
+  --app-gutter: var(--app-space-2xl); /* lề hai bên màn */
+  --app-section-gap: 5px; /* vạch ngăn khối */
+
+  /* Đổ bóng: chỉ phần nổi, card không đổ bóng */
+  --app-shadow-float: 0 4px 14px rgba(41, 73, 133, 0.16);
+  --app-shadow-bar: 0 -3px 10px rgba(0, 0, 0, 0.06);
+
+  /* Loading toàn màn khi chờ API (shared/ui/LoadingOverlay): thẻ đen trong mờ + 4 cột đỏ nhấp nhô, nền trong suốt */
+  --app-loading-overlay: rgba(15, 23, 42, 0.62); /* lớp phủ tối mờ cả màn, chặn bấm (không thẻ, không bóng) */
+  --app-loading-ring-size: 40px;
+  --app-loading-ring-width: 3px;
+  --app-loading-ring-track: rgba(255, 255, 255, 0.28); /* vòng nền mờ */
+  --app-loading-ring-color: var(--app-primary); /* cung đang chạy: màu chính */
+  --app-loading-text: var(--app-on-accent); /* chữ dưới vòng xoay */
+  --app-loading-speed: 0.8s; /* một vòng quay */
+
+  /* Nút */
+  --app-button-large-height: 44px;
+  --app-button-large-padding: var(--app-space-2xl);
+  --app-button-large-radius: var(--app-radius-md);
+  --app-button-large-fs: var(--app-fs-base);
+  --app-button-large-fw: var(--app-fw-medium);
+  --app-button-medium-height: 36px;
+  --app-button-medium-padding: var(--app-space-xl);
+  --app-button-medium-radius: var(--app-radius-sm);
+  --app-button-medium-fs: var(--app-fs-md);
+  --app-button-medium-fw: var(--app-fw-medium);
+  --app-button-small-height: 32px;
+  --app-button-small-padding: var(--app-space-lg);
+  --app-button-small-radius: var(--app-radius-sm);
+  --app-button-small-fs: var(--app-fs-sm);
+  --app-button-small-fw: var(--app-fw-medium);
+  --app-button-outline-width: 1px; /* độ dày viền nút variant="outline" */
+  --app-icon-button-size: 36px;
+  --app-link-fs: var(--app-fs-sm);
+  --app-link-fw: var(--app-fw-medium);
+  --app-touch-target: 44px; /* vùng chạm tối thiểu của nút nhỏ */
+  --app-tabbar-reserve: 73px; /* phần đáy TabBarView chừa cho thanh tab nổi (chưa tính safe area) */
+  --app-nav-bar-height: 44px; /* cao thanh tiêu đề của homebooking-design (.homebooking-nav-bar-row), dùng khi màn tự vẽ header vào dải này */
+
+  /* Chip lọc và tag trạng thái */
+  --app-chip-height: 30px;
+  --app-chip-padding: var(--app-space-lg);
+  --app-chip-fs: var(--app-fs-sm);
+  --app-chip-fw: var(--app-fw-medium);
+  --app-tag-height: 20px;
+  --app-tag-padding: var(--app-space-sm);
+  --app-tag-fs: var(--app-fs-2xs);
+  --app-tag-fw: var(--app-fw-medium);
+
+  /* Ô nhập (TextField, Select, DateField): nhãn trên ô, ô viền mảnh */
+  --app-field-height: 44px; /* ô nhập mặc định, bằng nút lớn */
+  --app-field-multi-height: 112px;
+  --app-field-radius: var(--app-radius-md);
+  --app-field-padding: var(--app-space-xl);
+  --app-field-border: #dde3ea; /* viền thường: mảnh, nhạt */
+  --app-field-border-width: 0.5px; /* nét mảnh (hairline) trên màn mật độ cao */
+  --app-field-focus-width: 1px; /* viền khi đang nhập / lỗi: mảnh */
+  --app-field-focus-border: var(--app-primary-light); /* viền khi đang nhập: màu chính bản nhạt */
+  --app-field-disabled-bg: var(--app-fill); /* nền ô bị khoá */
+  --app-field-label-gap: var(--app-space-xs); /* nhãn → ô, ô → câu lỗi */
+  --app-field-label-fs: var(--app-fs-sm);
+  --app-field-label-fw: var(--app-fw-medium);
+  --app-field-label-color: var(--app-text-sub);
+  --app-field-label-lh: var(--app-lh-base);
+  --app-field-value-fw: var(--app-fw-regular); /* chữ đã nhập + placeholder: không đậm */
+  --app-field-placeholder: #7b8799; /* chữ gợi ý trong ô: đậm hơn --app-placeholder cho dễ đọc, vẫn nhạt hơn chữ phụ */
+  --app-field-value-fs: var(--app-fs-lg); /* không nhỏ hơn 16px: iOS tự phóng to trang khi chạm */
+  --app-field-message-fs: var(--app-fs-xs);
+  --app-field-select-lh: var(--app-lh-base);
+  --app-field-multi-lh: var(--app-lh-relaxed);
+  --app-search-height: 44px;
+  --app-search-padding: var(--app-space-lg);
+  /* Ô tìm kiếm nhỏ trong thanh công cụ lịch. */
+  --app-search-small-height: 32px;
+  --app-search-small-fs: var(--app-fs-sm);
+  --app-search-small-padding: var(--app-space-md);
+
+  /* Popup (app/styles/popup.css): mọi hộp thông báo, sheet, menu, toast dùng chung */
+  --app-popup-radius: var(--app-radius-xl);
+  --app-popup-gap: var(--app-space-sm); /* khe hở từ thẻ nổi tới mép màn hình */
+
+  /* Hộp thông báo / xác nhận (shared/ui/Alert) */
+  --app-alert-width: 320px;
+  --app-alert-icon-size: 48px; /* icon tròn tô đặc màu theo loại hộp, chữ trắng */
+  --app-alert-button-height: var(--app-button-large-height); /* nút popup = nút lớn, giống nút đáy sheet */
+  --app-alert-button-radius: var(--app-radius-full); /* mọi nút trong popup xác nhận (cả nút chính và Huỷ) bo tròn hẳn */
+  --app-alert-backdrop: rgba(15, 23, 42, 0.4); /* nền tối phía sau hộp */
+  --app-image-scrim: rgba(15, 23, 42, 0.55); /* lớp tối dưới chữ đè lên ảnh (slideshow) */
+  --app-alert-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+
+  /* Sheet */
+  --app-sheet-title-fs: var(--app-fs-base);
+  --app-sheet-title-fw: var(--app-fw-semibold);
+
+  /* Card */
+  --app-card-radius: var(--app-radius-lg);
+  --app-card-padding: var(--app-space-xl);
+
+  /* Lịch công tác (features/office-calendar): dải ngày, trục giờ, khối lịch */
+  --app-cal-day-size: 28px; /* ô số ngày ở dải tuần (cũng là vòng chọn) */
+  --app-cal-range-height: 26px; /* khối khoảng ngày (bấm chọn tuần) */
+  --app-cal-event-dot: 4px; /* chấm đánh dấu ngày có lịch (góc phải trên số ngày) */
+  --app-cal-slide: var(--app-tabbar-slide); /* khối chọn ngày trượt giống viên chọn của thanh tab */
+  --app-cal-hour-col: 44px; /* cột giờ (giờ to + buổi) bên trái trục */
+  --app-cal-axis-x: calc(var(--app-cal-hour-col) + var(--app-space-xl)); /* tâm trục dọc: giữa cột giờ và khối lịch */
+  --app-cal-dot-size: 9px; /* chấm mốc giờ trên trục */
+  --app-cal-divider: var(--app-section-bg); /* vạch ngăn dải ngày với phần dưới */
+  --app-cal-axis: var(--app-border); /* trục dọc */
+  --app-cal-block-bg: #eef5f4; /* nền khối lịch: hồng rất nhạt */
+  --app-cal-past-bg: #f6f7f9; /* nền lịch đã qua / nút "Tất cả" */
+  --app-cal-past-bar: #cbd2dc; /* vạch trái lịch đã qua */
+  --app-card-gap: var(--app-space-lg);
+  --app-subcard-radius: var(--app-radius-sm);
+  --app-subcard-padding: var(--app-space-lg);
+  --app-subcard-gap: var(--app-space-sm);
+}

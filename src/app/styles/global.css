@@ -1,0 +1,59 @@
+/*
+ * Thứ tự layer: reset < homebooking < ui < CSS không nằm trong layer.
+ * - reset: reset của app, phải thấp hơn thư viện, nếu không `* { padding: 0 }` sẽ xoá padding của component.
+ * - homebooking:   toàn bộ CSS của homebooking-design (homebooking-design) (thư viện tự nạp token + style component).
+ * - ui:    format của app trong shared/ui, thắng homebooking-design nhưng vẫn để feature căn vị trí.
+ * - Mọi CSS khác của app (không bọc layer) luôn thắng thư viện → ghi đè bằng selector thường.
+ * File này phải được import đầu tiên trong main.tsx để khai báo thứ tự trước khi CSS thư viện nạp.
+ */
+@layer reset, homebooking, ui;
+
+@layer reset {
+  /* Mobile-native baseline: no tap flash, no font inflation, no pull-to-refresh hijack */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+    /* no double-tap zoom, no 300ms tap delay; pan and pinch still work */
+    touch-action: manipulation;
+  }
+
+  /* Native UI text is not selectable and has no long-press callout; inputs and .selectable are */
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    font-family: var(--app-font);
+    font-size: var(--app-fs-base);
+    font-weight: var(--app-fw-base);
+    background-color: var(--homebooking-color-bg);
+    color: var(--homebooking-color-text);
+    min-height: 100dvh;
+    line-height: var(--app-lh-base);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable],
+  .selectable {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  /* Form controls don't inherit font by default */
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}

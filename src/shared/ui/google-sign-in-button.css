@@ -1,0 +1,55 @@
+/* Nút Sign in with Google: thông số của Google (tokens.css → --app-google-*), không dùng màu / bo góc chung của app */
+@layer ui {
+  .ui-google-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box; /* viền 1px nằm trong 44px, không đổi kích thước */
+    height: var(--app-google-height);
+    padding: 0 var(--app-google-padding);
+    border: 1px solid var(--app-google-border);
+    border-radius: var(--app-google-radius);
+    background: var(--app-google-bg);
+    color: var(--app-google-text);
+    font-family: var(--app-google-font);
+    font-size: var(--app-google-fs);
+    font-weight: var(--app-google-fw);
+    line-height: 20px;
+    letter-spacing: 0.25px;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+  }
+  /* trạng thái nhấn (và đang chờ đăng nhập) theo Google: phủ #1F1F1F 12% */
+  .ui-google-btn:active,
+  .ui-google-btn[aria-busy='true'] {
+    background: color-mix(in srgb, var(--app-google-text) 12%, var(--app-google-bg));
+  }
+  /* tắt theo Google: nền trắng 38%, viền #1F1F1F 12%, chữ + logo 38% */
+  .ui-google-btn:disabled {
+    cursor: default;
+  }
+  .ui-google-btn:disabled:not([aria-busy='true']) {
+    background: rgb(255 255 255 / 0.38);
+    border-color: color-mix(in srgb, var(--app-google-text) 12%, transparent);
+    color: color-mix(in srgb, var(--app-google-text) 38%, transparent);
+  }
+  .ui-google-btn:disabled:not([aria-busy='true']) .ui-google-btn-icon {
+    opacity: 0.38;
+  }
+  .ui-google-btn-icon {
+    display: flex;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    margin-right: var(--app-google-gap);
+  }
+  .ui-google-btn-label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

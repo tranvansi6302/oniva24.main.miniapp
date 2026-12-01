@@ -1,0 +1,52 @@
+{
+  "name": "hb.main",
+  "private": true,
+  "version": "0.1.0",
+  "description": "HomeBooking mini app (SolidJS + HomeBooking UI + REST API)",
+  "ejsc": {
+    "appId": "homebooking.main"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "vite --mode mock",
+    "build": "vite build",
+    "preview": "vite preview --port 5001 --strictPort --host",
+    "zip": "node scripts/zip.js",
+    "deploy:miniapp": "node scripts/deploy.js",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run && node --test scripts/deploy.test.js",
+    "test:watch": "vitest",
+    "check:structure": "node scripts/check-structure.js && node scripts/check-css-imports.js",
+    "gen": "node scripts/generate.js",
+    "verify": "pnpm typecheck && pnpm lint && pnpm check:structure && pnpm test"
+  },
+  "dependencies": {
+    "homebooking-design": "link:../hb.core/packages/design",
+    "homebooking-kit": "link:../hb.core/packages/kit",
+    "solid-js": "^1.9.18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@solidjs/testing-library": "^0.8.10",
+    "@types/node": "^22.20.5",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-solid": "^0.19.0",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.9.10",
+    "typescript": "~5.6.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.7",
+    "vite-plugin-solid": "^2.11.15",
+    "vitest": "^5.1.0"
+  }
+}

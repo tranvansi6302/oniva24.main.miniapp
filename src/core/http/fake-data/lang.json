@@ -1,0 +1,321 @@
+{
+  "statusCode": 200,
+  "isSuccess": true,
+  "data": [
+    {
+      "id": "DEMO_AUTH_LOGIN_TITLE",
+      "vn": "Đăng nhập",
+      "en": "Sign in",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_STUDENT_TITLE_M",
+      "vn": "Đăng nhập sinh viên",
+      "en": "Student sign in",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_LECTURER_TITLE_M",
+      "vn": "Đăng nhập giảng viên",
+      "en": "Lecturer sign in",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_WELCOME_TITLE_M",
+      "vn": "Chào mừng đến với HomeBooking",
+      "en": "Welcome to HomeBooking",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_STUDENT_CODE",
+      "vn": "Mã sinh viên",
+      "en": "Student ID",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_PASSWORD",
+      "vn": "Mật khẩu",
+      "en": "Password",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_STUDENT_CODE_REQUIRED",
+      "vn": "Vui lòng nhập mã sinh viên",
+      "en": "Please enter your student ID",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_PASSWORD_REQUIRED",
+      "vn": "Vui lòng nhập mật khẩu",
+      "en": "Please enter your password",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_LOADING",
+      "vn": "Đang đăng nhập…",
+      "en": "Signing in…",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_HELP_QUESTION",
+      "vn": "Cần trợ giúp đăng nhập?",
+      "en": "Need help signing in?",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_HELP_CONTACT",
+      "vn": "Liên hệ Phòng CNTT",
+      "en": "Contact the IT office",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_INVALID_CREDENTIALS",
+      "vn": "Tài khoản hoặc mật khẩu không chính xác",
+      "en": "Incorrect student ID or password",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_GOOGLE_BTN",
+      "vn": "Đăng nhập bằng Google",
+      "en": "Sign in with Google",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_GOOGLE_NOT_READY_ERROR",
+      "vn": "Đăng nhập Google chưa sẵn sàng. Vui lòng thử lại sau.",
+      "en": "Google sign-in is not available yet. Please try again later.",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_SUCCESS",
+      "vn": "Đăng nhập thành công",
+      "en": "Signed in successfully",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_FAILED",
+      "vn": "Đăng nhập thất bại.",
+      "en": "Sign-in failed.",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_ERR_LOGIN_REQUEST_INVALID",
+      "vn": "Thông tin đăng nhập không hợp lệ, vui lòng kiểm tra lại",
+      "en": "Invalid sign-in information, please check again",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_ERR_UNAUTHORIZED",
+      "vn": "Tài khoản đã bị khoá hoặc không còn hoạt động",
+      "en": "This account is locked or no longer active",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_ERR_SSO_ACCOUNT_NOT_FOUND",
+      "vn": "Tài khoản Google chưa được cấp quyền trong hệ thống.",
+      "en": "This Google account has not been granted access to the system.",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_ERR_SSO_LOGIN_RESULT_INVALID",
+      "vn": "Mã đăng nhập đã hết hạn hoặc đã sử dụng. Vui lòng đăng nhập lại.",
+      "en": "The sign-in code has expired or was already used. Please sign in again.",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_ERR_USER_LOGIN_FAIL",
+      "vn": "Đăng nhập thất bại hoặc đã bị hủy.",
+      "en": "Sign-in failed or was cancelled.",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ADMISSION_TITLE",
+      "vn": "Thông tin tuyển sinh",
+      "en": "Admission information",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_VIEW_ALL",
+      "vn": "Xem tất cả",
+      "en": "View all",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_GREETING_TITLE_M",
+      "vn": "Xin chào!",
+      "en": "Hello!",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_GREETING_DESC_M",
+      "vn": "Chào mừng bạn đến với ứng dụng",
+      "en": "Welcome to the app",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_PROMPT_M",
+      "vn": "Chọn vai trò của bạn",
+      "en": "Choose your role",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_STUDENT_M",
+      "vn": "Sinh viên",
+      "en": "Student",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_STUDENT_DESC_M",
+      "vn": "Tra cứu lịch học, điểm, học phí",
+      "en": "Timetable, grades, tuition",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_LECTURER_M",
+      "vn": "Giảng viên",
+      "en": "Lecturer",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_LECTURER_DESC_M",
+      "vn": "Lịch giảng dạy, điểm danh, lớp học",
+      "en": "Teaching schedule, attendance, classes",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_STUDENT_TAG_M",
+      "vn": "Đăng nhập bằng mã sinh viên",
+      "en": "Sign in with student ID",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_LECTURER_TAG_M",
+      "vn": "Đăng nhập bằng tài khoản Google",
+      "en": "Sign in with Google account",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_VISITING_M",
+      "vn": "Thỉnh giảng",
+      "en": "Visiting lecturer",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ROLE_VISITING_DESC_M",
+      "vn": "Đăng nhập bằng email và mật khẩu",
+      "en": "Sign in with email and password",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_VISITING_TITLE_M",
+      "vn": "Đăng nhập thỉnh giảng",
+      "en": "Visiting lecturer sign in",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_EMAIL",
+      "vn": "Email",
+      "en": "Email",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_EMAIL_REQUIRED",
+      "vn": "Vui lòng nhập email",
+      "en": "Please enter your email",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_AUTH_LOGIN_EMAIL_INVALID",
+      "vn": "Email không hợp lệ",
+      "en": "Invalid email",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ADMISSION_EMPTY_M",
+      "vn": "Chưa có tin tuyển sinh",
+      "en": "No admission news yet",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_ADMISSION_NOT_FOUND_M",
+      "vn": "Không tìm thấy bài viết",
+      "en": "Post not found",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_DOCUMENT_TITLE_M",
+      "vn": "Tài liệu",
+      "en": "Document",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_DOCUMENT_OPEN_BROWSER_M",
+      "vn": "Mở bằng trình duyệt",
+      "en": "Open in browser",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_HOME_DOCUMENT_OPEN_FAILED_M",
+      "vn": "Không mở được tài liệu trong ứng dụng",
+      "en": "Could not open the document in the app",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_TAB_HOME_M",
+      "vn": "Trang chủ",
+      "en": "Home",
+      "isActived": true,
+      "description": null
+    },
+    {
+      "id": "DEMO_TAB_SETTINGS_M",
+      "vn": "Cài đặt",
+      "en": "Settings",
+      "isActived": true,
+      "description": null
+    }
+  ]
+}

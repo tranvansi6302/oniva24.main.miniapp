@@ -1,0 +1,51 @@
+@layer ui {
+  .app-icon-button {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--app-icon-button-size);
+    height: var(--app-icon-button-size);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--app-text-title);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .app-icon-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--app-touch-target);
+    height: var(--app-touch-target);
+    transform: translate(-50%, -50%);
+  }
+
+  .app-icon-button.is-fill {
+    background: var(--app-fill);
+  }
+
+  .app-icon-button.is-outline {
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+  }
+
+  .app-icon-button.tone-danger {
+    background: var(--app-danger-soft);
+    color: var(--app-danger);
+  }
+
+  .app-icon-button:active:not(:disabled) {
+    opacity: 0.6;
+  }
+
+  .app-icon-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}

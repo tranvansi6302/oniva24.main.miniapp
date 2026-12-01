@@ -1,0 +1,321 @@
+{
+  "statusCode": 200,
+  "isSuccess": true,
+  "data": [
+    {
+      "description": "Dấu tích cạnh ngôn ngữ đang chọn",
+      "url": "/assets/images/config_icon/url-DEMO_ACCOUNT_LANGUAGE_CHECK_M.svg",
+      "id": "DEMO_ACCOUNT_LANGUAGE_CHECK_M"
+    },
+    {
+      "description": "Icon quả địa cầu ở dòng chọn ngôn ngữ",
+      "url": "/assets/images/config_icon/url-DEMO_ACCOUNT_LANGUAGE_M.svg",
+      "id": "DEMO_ACCOUNT_LANGUAGE_M"
+    },
+    {
+      "description": "Icon bánh răng ở tiêu đề trang Tài khoản",
+      "url": "/assets/images/config_icon/url-DEMO_ACCOUNT_TITLE_M.svg",
+      "id": "DEMO_ACCOUNT_TITLE_M"
+    },
+    {
+      "description": "Icon lịch nhỏ cạnh ngày đăng ở đầu bài",
+      "url": "/assets/images/config_icon/url-DEMO_ADMISSION_DETAIL_DATE_M.svg",
+      "id": "DEMO_ADMISSION_DETAIL_DATE_M"
+    },
+    {
+      "description": "Icon cảnh báo khi tải bài lỗi",
+      "url": "/assets/images/config_icon/url-DEMO_ADMISSION_DETAIL_ERROR_M.svg",
+      "id": "DEMO_ADMISSION_DETAIL_ERROR_M"
+    },
+    {
+      "description": "Icon lịch nhỏ cạnh ngày đăng mỗi tin",
+      "url": "/assets/images/config_icon/url-DEMO_ADMISSION_NEWS_DATE_M.svg",
+      "id": "DEMO_ADMISSION_NEWS_DATE_M"
+    },
+    {
+      "description": "Icon hộp thư rỗng khi chưa có tin tuyển sinh",
+      "url": "/assets/images/config_icon/url-DEMO_ADMISSION_NEWS_EMPTY_M.svg",
+      "id": "DEMO_ADMISSION_NEWS_EMPTY_M"
+    },
+    {
+      "description": "Icon cảnh báo khi tải danh sách tin lỗi",
+      "url": "/assets/images/config_icon/url-DEMO_ADMISSION_NEWS_ERROR_M.svg",
+      "id": "DEMO_ADMISSION_NEWS_ERROR_M"
+    },
+    {
+      "description": "Icon hiện khi một key chưa được thêm vào API",
+      "url": "/assets/images/config_icon/url-DEMO_DEFAULT_NO_ICON.svg",
+      "id": "DEMO_DEFAULT_NO_ICON"
+    },
+    {
+      "description": "Ảnh nền khối header trang chủ (lời chào, logo)",
+      "url": "/assets/images/config_icon/url-DEMO_HOME_HEADER_BG_M.svg",
+      "id": "DEMO_HOME_HEADER_BG_M"
+    },
+    {
+      "description": "Logo DEMO ở góc header trang chủ",
+      "url": "/assets/images/config_icon/url-DEMO_HOME_LOGO_M.svg",
+      "id": "DEMO_HOME_LOGO_M"
+    },
+    {
+      "description": "Ảnh minh hoạ trong card Giảng viên",
+      "url": "/assets/images/config_icon/url-DEMO_HOME_ROLE_LECTURER_M.svg",
+      "id": "DEMO_HOME_ROLE_LECTURER_M"
+    },
+    {
+      "description": "Nút mũi tên tròn bên phải mỗi card vai trò",
+      "url": "/assets/images/config_icon/url-DEMO_HOME_ROLE_NEXT_M.svg",
+      "id": "DEMO_HOME_ROLE_NEXT_M"
+    },
+    {
+      "description": "Ảnh minh hoạ trong card Sinh viên",
+      "url": "/assets/images/config_icon/url-DEMO_HOME_ROLE_STUDENT_M.svg",
+      "id": "DEMO_HOME_ROLE_STUDENT_M"
+    },
+    {
+      "description": "Ảnh minh hoạ trong card Thỉnh giảng (đang dùng chung ảnh giảng viên, có thể làm ảnh riêng)",
+      "url": "/assets/images/config_icon/url-DEMO_HOME_ROLE_VISITING_M.svg",
+      "id": "DEMO_HOME_ROLE_VISITING_M"
+    },
+    {
+      "description": "Icon báo lỗi khi đăng nhập thất bại",
+      "url": "/assets/images/config_icon/url-DEMO_LOGIN_ERROR_M.svg",
+      "id": "DEMO_LOGIN_ERROR_M"
+    },
+    {
+      "description": "Logo DEMO trên cùng màn đăng nhập",
+      "url": "/assets/images/config_icon/url-DEMO_LOGIN_LOGO_M.svg",
+      "id": "DEMO_LOGIN_LOGO_M"
+    },
+    {
+      "description": "Con mắt gạch: bấm để ẩn mật khẩu",
+      "url": "/assets/images/config_icon/url-DEMO_LOGIN_PASSWORD_HIDE_M.svg",
+      "id": "DEMO_LOGIN_PASSWORD_HIDE_M"
+    },
+    {
+      "description": "Con mắt mở: bấm để hiện mật khẩu",
+      "url": "/assets/images/config_icon/url-DEMO_LOGIN_PASSWORD_SHOW_M.svg",
+      "id": "DEMO_LOGIN_PASSWORD_SHOW_M"
+    },
+    {
+      "description": "Logo DEMO dùng chung toàn app",
+      "url": "/assets/images/config_icon/url-DEMO_LOGO.svg",
+      "id": "DEMO_LOGO"
+    },
+    {
+      "description": "Icon tab Tài khoản khi đang chọn (tô đặc)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_ACCOUNT_ACTIVE_M.svg",
+      "id": "DEMO_NAV_ACCOUNT_ACTIVE_M"
+    },
+    {
+      "description": "Icon tab Tài khoản khi chưa chọn (nét mảnh)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_ACCOUNT_M.svg",
+      "id": "DEMO_NAV_ACCOUNT_M"
+    },
+    {
+      "description": "Icon tab Lịch công tác khi đang chọn (tô đặc)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_CALENDAR_ACTIVE_M.svg",
+      "id": "DEMO_NAV_CALENDAR_ACTIVE_M"
+    },
+    {
+      "description": "Icon tab Lịch công tác khi chưa chọn (nét mảnh)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_CALENDAR_M.svg",
+      "id": "DEMO_NAV_CALENDAR_M"
+    },
+    {
+      "description": "Icon tab Trang chủ khi đang chọn (tô đặc)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_HOME_ACTIVE_M.svg",
+      "id": "DEMO_NAV_HOME_ACTIVE_M"
+    },
+    {
+      "description": "Icon tab Trang chủ khi chưa chọn (nét mảnh)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_HOME_M.svg",
+      "id": "DEMO_NAV_HOME_M"
+    },
+    {
+      "description": "Icon tab Tin tức khi đang chọn (tô đặc)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_NEWS_ACTIVE_M.svg",
+      "id": "DEMO_NAV_NEWS_ACTIVE_M"
+    },
+    {
+      "description": "Icon tab Tin tức khi chưa chọn (nét mảnh)",
+      "url": "/assets/images/config_icon/url-DEMO_NAV_NEWS_M.svg",
+      "id": "DEMO_NAV_NEWS_M"
+    },
+    {
+      "description": "Icon lịch nhỏ cạnh ngày đăng mỗi tin",
+      "url": "/assets/images/config_icon/url-DEMO_NEWS_DATE_M.svg",
+      "id": "DEMO_NEWS_DATE_M"
+    },
+    {
+      "description": "Icon hộp thư rỗng khi chưa có tin",
+      "url": "/assets/images/config_icon/url-DEMO_NEWS_EMPTY_M.svg",
+      "id": "DEMO_NEWS_EMPTY_M"
+    },
+    {
+      "description": "Icon cảnh báo khi tải danh sách tin lỗi",
+      "url": "/assets/images/config_icon/url-DEMO_NEWS_ERROR_M.svg",
+      "id": "DEMO_NEWS_ERROR_M"
+    },
+    {
+      "description": "Icon ảnh thay thế khi tin chưa có ảnh bìa hoặc ảnh lỗi",
+      "url": "/assets/images/config_icon/url-DEMO_NEWS_IMAGE_PLACEHOLDER_M.svg",
+      "id": "DEMO_NEWS_IMAGE_PLACEHOLDER_M"
+    },
+    {
+      "description": "Dấu tích ở mục sắp xếp đang chọn",
+      "url": "/assets/images/config_icon/url-DEMO_NEWS_SORT_CHECK_M.svg",
+      "id": "DEMO_NEWS_SORT_CHECK_M"
+    },
+    {
+      "description": "Nút sắp xếp (hai mũi tên lên xuống) bên phải tiêu đề",
+      "url": "/assets/images/config_icon/url-DEMO_NEWS_SORT_M.svg",
+      "id": "DEMO_NEWS_SORT_M"
+    },
+    {
+      "description": "Icon tờ ghi chú ở tiêu đề trang Tin tức và khung chờ tải",
+      "url": "/assets/images/config_icon/url-DEMO_NEWS_TITLE_M.svg",
+      "id": "DEMO_NEWS_TITLE_M"
+    },
+    {
+      "description": "Icon nhóm người cạnh thành phần tham dự",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_ATTENDEES_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_ATTENDEES_M"
+    },
+    {
+      "description": "Nút X đóng ô tìm kiếm",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_CLOSE_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_CLOSE_M"
+    },
+    {
+      "description": "Icon lịch khi tuần không có sự kiện",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_EMPTY_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_EMPTY_M"
+    },
+    {
+      "description": "Icon cảnh báo khi tải lịch lỗi",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_ERROR_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_ERROR_M"
+    },
+    {
+      "description": "Icon cờ cạnh người phụ trách",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_HOST_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_HOST_M"
+    },
+    {
+      "description": "Icon ghim cạnh địa điểm",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_LOCATION_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_LOCATION_M"
+    },
+    {
+      "description": "Mũi tên sang tuần sau",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_NEXT_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_NEXT_M"
+    },
+    {
+      "description": "Icon ghi chú cạnh phần ghi chú",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_NOTE_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_NOTE_M"
+    },
+    {
+      "description": "Icon người cạnh người chủ trì / lãnh đạo",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_PERSON_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_PERSON_M"
+    },
+    {
+      "description": "Mũi tên sang tuần trước",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_PREV_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_PREV_M"
+    },
+    {
+      "description": "Nút kính lúp mở ô tìm kiếm",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_SEARCH_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_SEARCH_M"
+    },
+    {
+      "description": "Icon lịch ở tiêu đề trang Lịch công tác",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_TITLE_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_TITLE_M"
+    },
+    {
+      "description": "Nút mở sheet chọn tuần",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_CALENDAR_WEEK_VIEW_M.svg",
+      "id": "DEMO_OFFICE_CALENDAR_WEEK_VIEW_M"
+    },
+    {
+      "description": "Mũi tên tuần sau trong sheet",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_WEEK_SHEET_NEXT_M.svg",
+      "id": "DEMO_OFFICE_WEEK_SHEET_NEXT_M"
+    },
+    {
+      "description": "Mũi tên tuần trước trong sheet",
+      "url": "/assets/images/config_icon/url-DEMO_OFFICE_WEEK_SHEET_PREV_M.svg",
+      "id": "DEMO_OFFICE_WEEK_SHEET_PREV_M"
+    },
+    {
+      "description": "Icon cảnh báo khi không mở được tài liệu PDF",
+      "url": "/assets/images/config_icon/url-DEMO_PDF_ERROR_M.svg",
+      "id": "DEMO_PDF_ERROR_M"
+    },
+    {
+      "description": "Avatar mặc định khi chưa có ảnh",
+      "url": "/assets/images/config_icon/url-DEMO_PROFILE_AVATAR_M.svg",
+      "id": "DEMO_PROFILE_AVATAR_M"
+    },
+    {
+      "description": "Icon thư cạnh email",
+      "url": "/assets/images/config_icon/url-DEMO_PROFILE_EMAIL_M.svg",
+      "id": "DEMO_PROFILE_EMAIL_M"
+    },
+    {
+      "description": "Icon người cạnh mã tài khoản",
+      "url": "/assets/images/config_icon/url-DEMO_PROFILE_ID_M.svg",
+      "id": "DEMO_PROFILE_ID_M"
+    },
+    {
+      "description": "Icon trên nút đăng xuất",
+      "url": "/assets/images/config_icon/url-DEMO_PROFILE_LOGOUT_M.svg",
+      "id": "DEMO_PROFILE_LOGOUT_M"
+    },
+    {
+      "description": "Icon đồng hồ cát cạnh hạn phiên",
+      "url": "/assets/images/config_icon/url-DEMO_PROFILE_SESSION_M.svg",
+      "id": "DEMO_PROFILE_SESSION_M"
+    },
+    {
+      "description": "Avatar người dùng đang bị khoá",
+      "url": "/assets/images/config_icon/url-DEMO_RELOCK_AVATAR_M.svg",
+      "id": "DEMO_RELOCK_AVATAR_M"
+    },
+    {
+      "description": "Icon báo lỗi khi mở khoá thất bại",
+      "url": "/assets/images/config_icon/url-DEMO_RELOCK_ERROR_M.svg",
+      "id": "DEMO_RELOCK_ERROR_M"
+    },
+    {
+      "description": "Huy hiệu ổ khoá nhỏ gắn góc logo",
+      "url": "/assets/images/config_icon/url-DEMO_RELOCK_LOCK_M.svg",
+      "id": "DEMO_RELOCK_LOCK_M"
+    },
+    {
+      "description": "Logo DEMO trên cùng màn khoá",
+      "url": "/assets/images/config_icon/url-DEMO_RELOCK_LOGO_M.svg",
+      "id": "DEMO_RELOCK_LOGO_M"
+    },
+    {
+      "description": "Con mắt gạch: bấm để ẩn mật khẩu",
+      "url": "/assets/images/config_icon/url-DEMO_RELOCK_PASSWORD_HIDE_M.svg",
+      "id": "DEMO_RELOCK_PASSWORD_HIDE_M"
+    },
+    {
+      "description": "Con mắt mở: bấm để hiện mật khẩu",
+      "url": "/assets/images/config_icon/url-DEMO_RELOCK_PASSWORD_SHOW_M.svg",
+      "id": "DEMO_RELOCK_PASSWORD_SHOW_M"
+    },
+    {
+      "description": "Icon đăng xuất trong thông báo phiên hết hạn",
+      "url": "/assets/images/config_icon/url-DEMO_SESSION_EXPIRED_M.svg",
+      "id": "DEMO_SESSION_EXPIRED_M"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+/* Ô nhập: TextField, Select, DateField. Số đo, màu lấy từ tokens.css (--app-field-*)
+   Kiểu: nhãn nằm TRÊN ô, ô viền mảnh bo góc; đang nhập → viền màu chính; lỗi → viền đỏ + câu lỗi đỏ dưới ô;
+   khoá → nền xám. Thêm class="is-required" để có dấu * đỏ sau nhãn. */
+@layer ui {
+  .app-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-field-label-gap);
+  }
+
+  /* ---- nhãn ---- */
+  .app-field .homebooking-field-label,
+  .app-field .homebooking-select-label {
+    position: static;
+    padding: 0;
+    font-size: var(--app-field-label-fs);
+    font-weight: var(--app-field-label-fw);
+    line-height: var(--app-field-label-lh);
+    color: var(--app-field-label-color);
+  }
+
+  .app-field.is-required .homebooking-field-label::after,
+  .app-field.is-required .homebooking-select-label::after {
+    content: ' *';
+    color: var(--app-danger);
+  }
+
+  /* ---- khung ô ---- */
+  .app-field .homebooking-field-box,
+  .app-field .homebooking-select-field {
+    position: relative;
+    min-height: var(--app-field-height);
+    align-items: center;
+    gap: var(--app-space-md);
+    padding: 0 var(--app-field-padding);
+    border-radius: var(--app-field-radius);
+    background: var(--app-surface);
+    box-shadow: inset 0 0 0 var(--app-field-border-width) var(--app-field-border);
+    transition: box-shadow 120ms ease-out;
+  }
+
+  .app-field .homebooking-select-field {
+    height: var(--app-field-height);
+  }
+
+  /* đang nhập / đang mở */
+  .app-field.homebooking-field-focused .homebooking-field-box,
+  .app-field.homebooking-select-open .homebooking-select-field {
+    box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-field-focus-border);
+  }
+
+  /* lỗi */
+  .app-field.homebooking-field-invalid .homebooking-field-box,
+  .app-field.homebooking-select-invalid .homebooking-select-field {
+    box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-danger);
+  }
+
+  /* khoá */
+  .app-field.homebooking-field-disabled .homebooking-field-box,
+  .app-field .homebooking-select-field:disabled {
+    background: var(--app-field-disabled-bg);
+    box-shadow: inset 0 0 0 var(--app-field-border-width) var(--app-field-border);
+  }
+
+  .app-field.homebooking-field-disabled .homebooking-field-input {
+    color: var(--app-placeholder);
+  }
+
+  /* ---- chữ trong ô ---- */
+  .app-field .homebooking-field-input {
+    height: 100%;
+    min-height: var(--app-field-height);
+    /* giữ ≥16px: iOS không tự phóng to trang khi chạm vào ô */
+    font-size: var(--app-field-value-fs);
+    color: var(--app-text-title);
+  }
+
+  .app-field .homebooking-field-input,
+  .app-field .homebooking-field-input::placeholder,
+  .app-field .homebooking-select-text,
+  .app-field .homebooking-select-placeholder,
+  .app-date-text,
+  .homebooking-search-input,
+  .homebooking-search-input::placeholder {
+    font-weight: var(--app-field-value-fw);
+  }
+
+  .app-field .homebooking-field-input::placeholder,
+  .app-field .homebooking-select-placeholder {
+    color: var(--app-field-placeholder);
+  }
+
+  .app-field .homebooking-select-text,
+  .app-field .homebooking-select-placeholder {
+    font-size: var(--app-field-value-fs);
+    line-height: var(--app-field-select-lh);
+  }
+
+  .app-field .homebooking-select-caret {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  /* nút hiện / ẩn mật khẩu: giữa mép phải */
+  .app-field .homebooking-field-toggle {
+    display: flex;
+    align-items: center;
+    height: auto;
+    margin: 0;
+    padding: var(--app-space-2xs);
+    color: var(--app-text-sub);
+  }
+
+  /* ---- ô nhiều dòng ---- */
+  .app-field .homebooking-field-box.homebooking-field-multi {
+    min-height: var(--app-field-multi-height);
+    align-items: stretch;
+    padding: var(--app-space-lg) var(--app-field-padding);
+  }
+
+  .app-field textarea.homebooking-field-input {
+    height: auto;
+    min-height: calc(var(--app-field-multi-height) - var(--app-space-lg) * 2);
+    padding: 0;
+    line-height: var(--app-field-multi-lh);
+    resize: none;
+  }
+
+  /* ---- dưới ô: câu lỗi / gợi ý, đếm ký tự ---- */
+  .app-field .homebooking-field-below {
+    padding: 0 var(--app-space-3xs);
+  }
+
+  .app-field .homebooking-field-message,
+  .app-field .homebooking-select-message {
+    padding: 0 var(--app-space-3xs);
+    font-size: var(--app-field-message-fs);
+    color: var(--app-text-sub);
+  }
+
+  .app-field.homebooking-field-invalid .homebooking-field-message,
+  .app-field.homebooking-select-invalid .homebooking-select-message {
+    color: var(--app-danger);
+  }
+
+  .app-field .homebooking-field-count {
+    margin-left: auto;
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+}
+
+/* DateField: cùng kiểu ô với TextField / Select, tự vẽ (không có ở homebooking-design) */
+@layer ui {
+  .app-date-label {
+    font-size: var(--app-field-label-fs);
+    font-weight: var(--app-field-label-fw);
+    line-height: var(--app-field-label-lh);
+    color: var(--app-field-label-color);
+  }
+
+  .app-date.is-required .app-date-label::after {
+    content: ' *';
+    color: var(--app-danger);
+  }
+
+  .app-date-box {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-md);
+    width: 100%;
+    min-height: var(--app-field-height);
+    padding: 0 var(--app-field-padding);
+    border: 0;
+    border-radius: var(--app-field-radius);
+    background: var(--app-surface);
+    box-shadow: inset 0 0 0 var(--app-field-border-width) var(--app-field-border);
+    color: var(--app-text-sub);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow 120ms ease-out;
+    touch-action: manipulation;
+  }
+
+  .app-date.is-open .app-date-box {
+    box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-field-focus-border);
+  }
+
+  .app-date.is-invalid .app-date-box {
+    box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-danger);
+  }
+
+  .app-date-box:disabled {
+    background: var(--app-field-disabled-bg);
+    cursor: default;
+  }
+
+  .app-date-text {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--app-field-value-fs);
+    line-height: var(--app-field-select-lh);
+    color: var(--app-text-title);
+  }
+
+  .app-date-text.is-placeholder {
+    color: var(--app-field-placeholder);
+  }
+  .app-date.is-disabled .app-date-text {
+    color: var(--app-placeholder);
+  }
+
+  .app-date-message {
+    padding: 0 var(--app-space-3xs);
+    font-size: var(--app-field-message-fs);
+    color: var(--app-text-sub);
+  }
+
+  .app-date.is-invalid .app-date-message {
+    color: var(--app-danger);
+  }
+
+  .app-date-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-2xl);
+    padding: 0 var(--app-gutter) var(--app-space-2xl);
+  }
+}
+
+/* nút hiện / ẩn mật khẩu: icon xám nhẹ */
+@layer ui {
+  .app-field .homebooking-field-toggle {
+    color: var(--app-placeholder);
+  }
+}

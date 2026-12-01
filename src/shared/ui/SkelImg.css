@@ -1,0 +1,21 @@
+/* khung chờ ảnh: giữ đúng chỗ (kích thước theo class của ảnh) và nhấp nháy, ảnh thật tải xong thì hiện vào đúng khung đó */
+@layer ui {
+  .skel-img {
+    transition: opacity 0.15s ease;
+  }
+  .skel-img.is-loading {
+    color: transparent; /* ẩn alt khi chưa có ảnh */
+    background: linear-gradient(90deg, var(--app-skeleton-light) 25%, var(--app-skeleton-dark) 50%, var(--app-skeleton-light) 75%) 0 0 / 200% 100%;
+    animation: skel-img-shimmer 1.4s linear infinite;
+  }
+  @keyframes skel-img-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skel-img.is-loading {
+      animation: none;
+    }
+  }
+}

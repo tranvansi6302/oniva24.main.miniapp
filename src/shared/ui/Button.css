@@ -1,0 +1,77 @@
+/* Nút: ba cỡ large, medium, small. Số đo lấy từ tokens.css */
+@layer ui {
+  .homebooking-button-large {
+    height: var(--app-button-large-height);
+    padding: 0 var(--app-button-large-padding);
+    border-radius: var(--app-button-large-radius);
+    font-size: var(--app-button-large-fs);
+    font-weight: var(--app-button-large-fw);
+  }
+
+  .homebooking-button-medium {
+    height: var(--app-button-medium-height);
+    padding: 0 var(--app-button-medium-padding);
+    border-radius: var(--app-button-medium-radius);
+    font-size: var(--app-button-medium-fs);
+    font-weight: var(--app-button-medium-fw);
+  }
+
+  .homebooking-button-small {
+    height: var(--app-button-small-height);
+    padding: 0 var(--app-button-small-padding);
+    border-radius: var(--app-button-small-radius);
+    font-size: var(--app-button-small-fs);
+    font-weight: var(--app-button-small-fw);
+  }
+
+  .homebooking-button-gray {
+    color: var(--app-text-title);
+  }
+
+  /* Cụm nút ở sheet, chân màn */
+  /* Cụm nút trong sheet: nút phụ bên trái 1 phần, nút chính bên phải 2 phần, cách 10 */
+  .app-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--app-space-md);
+  }
+
+  .app-actions.is-even {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app-actions.is-end {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--app-space-sm);
+    margin-top: var(--app-space-sm);
+  }
+
+  /* Nút phụ co theo chữ, nút chính lấp phần còn lại */
+  .app-actions-row {
+    display: flex;
+    gap: var(--app-space-md);
+  }
+
+  .app-actions-row > .homebooking-button-block {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* Kiểu viền (variant="outline"): nền trong suốt, viền + chữ theo màu tone */
+@layer ui {
+  .app-button-outline.homebooking-button-plain {
+    box-shadow: inset 0 0 0 var(--app-button-outline-width) var(--homebooking-button-color);
+  }
+
+  /* viền trung tính: nhẹ và nhạt, không dùng màu chữ đậm làm viền */
+  .app-button-outline.is-neutral.homebooking-button-plain {
+    box-shadow: inset 0 0 0 var(--app-button-outline-width) var(--app-border);
+  }
+
+  /* icon phải (iconRight) cách chữ một khoảng như icon trái */
+  .app-button-icon-right .homebooking-button-content {
+    gap: var(--app-space-xs);
+  }
+}

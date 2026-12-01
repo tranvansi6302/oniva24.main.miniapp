@@ -1,0 +1,51 @@
+@layer ui {
+  .app-link-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-2xs);
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--app-link-fs);
+    font-weight: var(--app-link-fw);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .app-link-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: var(--app-touch-target);
+    transform: translateY(-50%);
+  }
+
+  .app-link-button.tone-primary {
+    color: var(--app-primary);
+  }
+
+  .app-link-button.tone-sub {
+    color: var(--app-text-sub);
+  }
+
+  .app-link-button.tone-danger {
+    color: var(--app-danger);
+  }
+
+  .app-link-button.tone-info {
+    color: var(--app-info);
+  }
+
+  .app-link-button:active:not(:disabled) {
+    opacity: 0.6;
+  }
+
+  .app-link-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}

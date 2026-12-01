@@ -1,0 +1,24 @@
+@layer ui {
+  .ui-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--app-primary-soft);
+    color: var(--app-primary);
+    font-weight: var(--app-fw-semibold);
+  }
+
+  .ui-avatar.is-solid {
+    background: var(--app-primary);
+    color: var(--app-surface);
+  }
+
+  .ui-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
