@@ -120,7 +120,8 @@ for (const abs of walk(SRC)) {
           .replace(/^type\s+/, '')
           .split(/\s+/)[0]
         if (HOMEBOOKING_SHELL.includes(id) && layer !== 'app') err(file, `${id} chỉ dùng trong app/`)
-        if (HOMEBOOKING_VISUAL.includes(id) && !file.startsWith('shared/ui/')) err(file, `dùng @/shared/ui/${id} thay vì import ${id} trực tiếp từ homebooking-design`)
+        if (HOMEBOOKING_VISUAL.includes(id) && !file.startsWith('shared/ui/'))
+          err(file, `dùng @/shared/ui/${id} thay vì import ${id} trực tiếp từ homebooking-design`)
       }
     }
     // REST: chỉ core/http gọi mạng

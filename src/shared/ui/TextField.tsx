@@ -14,11 +14,5 @@ import './field.css'
  */
 export default function TextField(p: ComponentProps<typeof HomeBookingTextField>) {
   const [own, rest] = splitProps(p, ['class', 'reveal'])
-  return (
-    <HomeBookingTextField
-      {...rest}
-      reveal={own.reveal ?? ((shown) => <EyeIcon off={shown} />)}
-      class={`app-field ${own.class ?? ''}`}
-    />
-  )
+  return <HomeBookingTextField {...rest} reveal={own.reveal ?? ((shown) => <EyeIcon off={shown} />)} class={`app-field ${own.class ?? ''}`} />
 }

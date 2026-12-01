@@ -25,7 +25,6 @@ export const screen = <P extends object>(load: () => Promise<{ default: Componen
   return C
 }
 
-
 /**
  * Tải sẵn mã của mọi màn push khi máy rảnh sau lần vẽ đầu (main.tsx). Lần đầu mở màn khỏi chờ tải chunk: không còn
  * cảnh màn trống trượt vào rồi nội dung mới hiện giữa chừng (nháy trắng, khựng).

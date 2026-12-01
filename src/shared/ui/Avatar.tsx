@@ -6,7 +6,10 @@ import './Avatar.css'
 export default function Avatar(p: { src?: string | null; name?: string; size: number; solid?: boolean; class?: string; icon?: string }) {
   const initial = () => p.name?.trim().split(/\s+/).pop()?.[0]?.toUpperCase()
   return (
-    <span class={`ui-avatar ${p.solid ? 'is-solid' : ''} ${p.class ?? ''}`} style={{ width: `${p.size}px`, height: `${p.size}px`, 'font-size': `${Math.round(p.size * 0.4)}px` }}>
+    <span
+      class={`ui-avatar ${p.solid ? 'is-solid' : ''} ${p.class ?? ''}`}
+      style={{ width: `${p.size}px`, height: `${p.size}px`, 'font-size': `${Math.round(p.size * 0.4)}px` }}
+    >
       <Img src={p.src} fallback={initial() ?? <PersonIcon size={Math.round(p.size * 0.55)} icon={p.icon ?? 'DEMO_PROFILE_AVATAR_M'} />} />
     </span>
   )

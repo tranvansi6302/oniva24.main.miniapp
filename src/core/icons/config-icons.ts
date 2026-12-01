@@ -32,7 +32,8 @@ const [entries, setEntries] = createRoot(() => createSignal<Entries>({}))
 const isSvg = (url: string) => /\.svg(?:[?#]|$)/i.test(url)
 
 /** Markup đăng ký vào bộ icon: nội dung svg; chưa tải được nội dung (vd. CORS) thì nhúng file như ảnh (không đổi màu được). */
-const markupOf = (e: Entry) => e.svg ?? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><image href="${e.url.replace(/"/g, '%22')}" width="24" height="24"/></svg>`
+const markupOf = (e: Entry) =>
+  e.svg ?? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><image href="${e.url.replace(/"/g, '%22')}" width="24" height="24"/></svg>`
 
 /** Blob → URL tạm (`src`): giữ một URL cho mỗi blob, blob đổi thì thu hồi URL cũ. */
 const blobUrls = new Map<string, { blob: Blob; url: string }>()
@@ -47,7 +48,8 @@ const srcOf = (id: string, blob: Blob): string => {
 }
 
 /** Bản lưu vào IndexedDB: bỏ URL tạm (`src`), giữ blob. */
-const persistable = (all: Entries): Entries => Object.fromEntries(Object.entries(all).map(([id, e]) => [id, { url: e.url, svg: e.svg, ver: e.ver, tag: e.tag, rev: e.rev, blob: e.blob }]))
+const persistable = (all: Entries): Entries =>
+  Object.fromEntries(Object.entries(all).map(([id, e]) => [id, { url: e.url, svg: e.svg, ver: e.ver, tag: e.tag, rev: e.rev, blob: e.blob }]))
 
 /** Đưa bộ icon mới vào app: chỉ đăng ký lại icon svg nào đổi. */
 const apply = (next: Entries, prev: Entries) => {
@@ -116,7 +118,9 @@ const load = async () => {
   await setItem(STORE_KEY, persistable(next))
   // ghi vào IndexedDB lỗi thì lần mở sau lại hiện bản cũ trước: báo ra console để biết
   const back = await getItem<Entries>(STORE_KEY)
-  const lost = Object.entries(next).filter(([id, e]) => e.blob && !back?.[id]?.blob).map(([id]) => id)
+  const lost = Object.entries(next)
+    .filter(([id, e]) => e.blob && !back?.[id]?.blob)
+    .map(([id]) => id)
   if (lost.length) console.warn('[config-icons] không lưu được ảnh vào IndexedDB:', lost.join(', '))
 }
 

@@ -57,7 +57,10 @@ const bootShell = (): Plugin => ({
       .trim()
     // chạy đồng bộ ngay sau khung, trước lần vẽ đầu: lấy chữ app đã lưu (localStorage `boot-texts`, main.tsx ghi) thay vào khung
     const fillTexts = `<script>try{var m=JSON.parse(localStorage.getItem('boot-texts')||'{}');document.querySelectorAll('#boot [data-boot-t]').forEach(function(e){var v=m[e.getAttribute('data-boot-t')];if(v)e.textContent=v})}catch(e){}</script>`
-    return html.replace('<div id="root"></div>', `<div id="boot" class="app-boot" aria-hidden="true">${shell}</div>\n    ${fillTexts}\n    <div id="root"></div>`)
+    return html.replace(
+      '<div id="root"></div>',
+      `<div id="boot" class="app-boot" aria-hidden="true">${shell}</div>\n    ${fillTexts}\n    <div id="root"></div>`,
+    )
   },
 })
 

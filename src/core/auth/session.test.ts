@@ -117,7 +117,11 @@ describe('một phiên đăng nhập trên máy', () => {
       return { ok: true, data: names[0] === 'getUserInfo' ? stored : {} }
     })
 
-    for (const [role, token] of [['customer', 'student-1'], ['partner', 'lecturer-1'], ['customer', 'student-2']] as const) {
+    for (const [role, token] of [
+      ['customer', 'student-1'],
+      ['partner', 'lecturer-1'],
+      ['customer', 'student-2'],
+    ] as const) {
       await saveSession({ accessToken: token }, role)
       expect(sessionFor(role)?.accessToken).toBe(token)
       await expect(initSession()).resolves.toMatchObject({ role, session: { accessToken: token } })
