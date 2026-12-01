@@ -1,6 +1,6 @@
 # hb.main (mini app chính)
 
-> Hiện chỉ có 2 tab (Trang chủ, Cài đặt); bản dịch và icon dùng API giả (`src/core/http/fake-config-api.ts`). Chưa mang qua: đăng nhập / SSO, màn khoá, tin tức, lịch công tác, thông báo, PDF. Các đoạn bên dưới nói về những phần đó là tài liệu gốc, chỉ để tham khảo. `homebooking-design`, `homebooking-kit` link thẳng `../hb.core`, không qua npm và không có bản vá.
+> Hiện chỉ có 2 tab (Trang chủ, Cài đặt); bản dịch và icon dùng API giả (`src/core/http/fake-config-api.ts`). Chưa mang qua: đăng nhập / SSO, màn khoá, tin tức, lịch công tác, thông báo, PDF. Các đoạn bên dưới nói về những phần đó là tài liệu gốc, chỉ để tham khảo. `homebooking-design` và `homebooking-kit` lấy từ npm (không có bản vá).
 
 Mini app chính của HomeBooking, chạy trong WebView của SuperApp. Đây là cửa vào của cả hệ thống: trang chủ công khai (tin tức, lịch công tác), **đăng nhập theo vai trò** (Sinh viên / Giảng viên) và **màn khoá app**. Đăng nhập xong, app này mở mini app của vai trò (`homebooking.customer` hoặc `homebooking.partner`) qua bridge của SuperApp.
 
@@ -487,7 +487,7 @@ Nút gửi `disabled` khi đang gửi để chặn bấm lặp.
 
 - Thư viện giao diện: `homebooking-design` (mã nguồn ở `../hb.core/packages/design`; xem thử component bằng `pnpm dev` trong `../hb.core`). Phần nền không giao diện: `homebooking-kit` (`../hb.core/packages/kit`).
 - Mọi giá trị màu, chữ, bo góc, khoảng cách nằm trong `src/app/styles/tokens.css`. Không viết số trực tiếp trong CSS của feature.
-- Màu chỉ dùng biến `--app-*`. Màu chính đỏ HomeBooking `#D50027`, nhấn cam `#F37021`, nền `#F6F7F9`, chữ `#333333`. Bo góc `--app-radius` (8px), viên tròn `--app-radius-full`.
+- Màu chỉ dùng biến `--app-*`. Màu chính xanh rêu `#003F3C`, nhấn cam `#F4A263`, nền `#F6F7F9`, chữ `#333333`. Bo góc `--app-radius` (8px), viên tròn `--app-radius-full`.
 - Thứ tự layer CSS: `reset < homebooking < ui < CSS của feature`. CSS trong `shared/ui` bọc `@layer ui { … }`. Bố cục màn dùng `shared/styles/screen.css`.
 - Chữ trong ô nhập ≥ 16px (tránh iOS tự zoom). Animation chỉ đổi `transform` / `opacity`.
 
@@ -523,7 +523,7 @@ flowchart LR
 
 ## Thư viện homebooking-design / homebooking-kit
 
-- Cài từ npm: `"homebooking-design": "^1.0.1"`, `"homebooking-kit": "^0.1.0"`. Mã nguồn ở repo `hb.core` (`packages/design`, `packages/kit`). Sửa thư viện: sửa trong `hb.core`, tăng version, `npm publish`, rồi `pnpm up` ở đây.
-- `patches/homebooking-design@1.0.1.patch` và `patches/homebooking-kit@0.1.0.patch` đưa phần API mới từ mã nguồn `hb.core` vào bản npm (vd. `registerIcons`). `pnpm-workspace.yaml` khai báo `patchedDependencies` nên `pnpm install` tự áp dụng; `pnpm-lock.yaml` khoá đúng bản đã vá. Khi bản npm có sẵn các API này thì bỏ bản vá.
+- Cài từ npm: `"homebooking-design": "^1.0.0"`, `"homebooking-kit": "^0.1.0"`. Mã nguồn ở repo `hb.core` (`packages/design`, `packages/kit`). Sửa thư viện: sửa trong `hb.core`, tăng version, `npm publish`, rồi `pnpm up` ở đây.
+- Không có thư mục `patches`: bản `homebooking-design` 1.0.0 và `homebooking-kit` 0.1.0 trên npm đã gồm sẵn các API mới (vd. `registerIcons`).
 - Muốn sửa thư viện và thấy ngay lúc dev: tạm đổi sang `"link:../hb.core/packages/design"`, thêm `server.fs.allow: ['..']` trong `vite.config.ts`. **Đổi lại bản npm trước khi commit** (môi trường build không có thư mục `hb.core`).
 - Cấu hình bắt buộc khi dùng homebooking-design (đã có sẵn): `resolve.dedupe: ['solid-js']`, `optimizeDeps.exclude: ['homebooking-design']`, `index.html` khai báo `@layer reset, homebooking, ui;` trước mọi stylesheet.
