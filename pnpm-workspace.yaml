@@ -1,2 +1,8 @@
 packages:
   - .
+
+# TẠM THỜI: oniva-design / oniva-kit chưa publish lên npm nên nối thẳng tới mã nguồn trong oniva24.core.
+# Sau khi chạy apps/publish-core.cmd thì XOÁ khối overrides này rồi chạy `pnpm install` lại.
+overrides:
+  oniva-design: link:../oniva24.core/packages/design
+  oniva-kit: link:../oniva24.core/packages/kit

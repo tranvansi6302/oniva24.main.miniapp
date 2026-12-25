@@ -1,0 +1,26 @@
+@layer ui {
+  .ui-search-pill {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-sm);
+    width: 100%;
+    min-width: 0;
+    height: var(--app-field-height);
+    padding: 0 var(--app-space-lg);
+    border: 0;
+    border-radius: var(--app-radius-full);
+    background: var(--app-fill);
+    font: inherit;
+    font-size: var(--app-fs-md);
+    color: var(--app-placeholder);
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .ui-search-pill-text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

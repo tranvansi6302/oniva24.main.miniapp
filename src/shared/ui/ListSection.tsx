@@ -1,1 +1,1 @@
-export { ListSection as default } from 'homebooking-design'
+export { ListSection as default } from 'oniva-design'

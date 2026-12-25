@@ -1,0 +1,739 @@
+/* Chợ: danh sách, chi tiết, form gửi yêu cầu, đặt xe, cộng đồng */
+.market-post {
+  position: fixed;
+  right: var(--app-gutter);
+  bottom: calc(var(--app-safe-bottom) + var(--app-space-lg));
+  z-index: 5;
+}
+.market-screen.has-fab {
+  padding-bottom: 72px;
+  background: var(--app-surface);
+}
+/* card 2 cột như ngoài trang chủ */
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--app-space-lg) var(--app-space-md);
+}
+@media (min-width: 600px) {
+  .market-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* banner tràn hết bề ngang: bù lại lề của khối */
+.market-banner {
+  display: block;
+  flex-shrink: 0;
+  width: calc(100% + 2 * var(--app-gutter));
+  max-width: none;
+  margin-inline: calc(-1 * var(--app-gutter));
+  aspect-ratio: 1913 / 822;
+  object-fit: cover;
+}
+.market-banner.is-tall {
+  aspect-ratio: 1729 / 910;
+}
+.food-banner {
+  margin-inline: calc(-1 * var(--app-gutter));
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.food-banner > .market-banner {
+  width: 100%;
+  margin-inline: 0;
+}
+.food-banner:active {
+  opacity: 0.8;
+}
+.market-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+}
+.market-chips {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--app-space-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.market-chips > * {
+  flex-shrink: 0;
+}
+.market-chips.is-wrap {
+  flex-wrap: wrap;
+}
+.market-row {
+  display: flex;
+  gap: var(--app-space-md);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.market-row:active {
+  opacity: 0.7;
+}
+.market-row-art {
+  width: 96px;
+  height: 96px;
+}
+.market-row-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-xs);
+  min-width: 0;
+}
+.market-row-title {
+  font-size: var(--app-fs-base);
+  font-weight: var(--app-fw-semibold);
+  line-height: var(--app-lh-snug);
+  color: var(--app-text-title);
+}
+.market-row-by {
+  font-size: var(--app-fs-sm);
+  color: var(--app-text-sub);
+}
+.market-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-md);
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+.market-rating,
+.market-row-place {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-xs);
+}
+.market-rating {
+  color: var(--app-star);
+}
+.market-price {
+  font-size: var(--app-fs-md);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-primary);
+}
+.market-price.is-large {
+  font-size: var(--app-fs-xl);
+}
+
+.market-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  color: var(--app-text);
+}
+.market-hero {
+  flex-shrink: 0;
+  width: 100%;
+  height: calc(var(--app-safe-top) + 240px);
+  border-radius: 0;
+}
+.market-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-xs);
+}
+.market-title {
+  margin: 0;
+  font-size: var(--app-title-page-fs);
+  font-weight: var(--app-title-page-fw);
+  color: var(--app-text-title);
+}
+.market-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.market-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-xs);
+  padding: var(--app-space-xs) var(--app-space-md);
+  border-radius: var(--app-radius-full);
+  background: var(--app-fill);
+  font-size: var(--app-fs-xs);
+}
+.market-desc {
+  margin: 0;
+  font-size: var(--app-fs-md);
+  line-height: var(--app-lh-relaxed);
+}
+.market-dish,
+.market-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-md);
+}
+.market-dish-art {
+  width: 56px;
+  height: 56px;
+}
+.market-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+}
+.market-qty-value {
+  min-width: 20px;
+  text-align: center;
+  font-weight: var(--app-fw-semibold);
+}
+.market-footer-note {
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+.market-footer-main {
+  flex: 1;
+}
+
+.market-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-md);
+  width: 100%;
+  padding: var(--app-space-md);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.market-option.is-on {
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+.market-done {
+  align-items: center;
+  text-align: center;
+}
+.market-done-icon {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+.market-done-title {
+  margin: 0;
+  font-size: var(--app-title-page-fs);
+  font-weight: var(--app-title-page-fw);
+  color: var(--app-text-title);
+}
+.market-done-desc {
+  margin: 0;
+  color: var(--app-text-sub);
+  line-height: var(--app-lh-relaxed);
+}
+.market-done-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-xs);
+  width: 100%;
+  text-align: left;
+}
+.market-done-line {
+  font-size: var(--app-fs-sm);
+}
+
+@media (min-width: 900px) {
+  .market-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .market-list > :not(.market-row) {
+    grid-column: 1 / -1;
+  }
+  .market-page:not(.market-trip) {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+}
+
+/* ---- đặt xe / giao hàng ---- */
+.market-vehicles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--app-space-sm);
+}
+.market-vehicle {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+  min-width: 0;
+  padding: var(--app-space-sm);
+  font: inherit;
+  text-align: left;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  font: inherit;
+  color: inherit;
+  text-align: center;
+}
+.market-vehicle.is-on {
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+/* ---- chọn địa điểm nhận đồ ăn ---- */
+.market-places {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  padding: 0 var(--app-gutter) var(--app-space-lg);
+}
+.market-place {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-md);
+  width: 100%;
+  min-height: var(--app-touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.market-place-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  color: var(--app-primary);
+}
+.market-place-name {
+  font-weight: var(--app-fw-medium);
+}
+.market-place-address {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--app-fs-sm);
+  color: var(--app-text-sub);
+}
+
+/* ---- nền trắng, khối cách nhau bằng dải xám như trang chủ ---- */
+.oniva-nav-page:has(.market-page, .market-screen, .market-food) {
+  background: var(--app-surface);
+}
+.market-blocks {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  background: var(--app-section-bg);
+}
+.market-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  padding: var(--app-space-lg) var(--app-gutter);
+  background: var(--app-surface);
+}
+.market-block:last-child {
+  flex: 1;
+}
+/* lịch sử địa điểm: dòng sát nhau cho gọn */
+.market-block.is-compact {
+  gap: var(--app-space-2xs);
+  padding-block: var(--app-space-md);
+}
+.market-trip-banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1729 / 910;
+  border-radius: var(--app-radius);
+  object-fit: cover;
+}
+.market-vehicle-art {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: var(--app-radius-full);
+}
+.market-vehicle-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.market-vehicle-name {
+  font-size: var(--app-fs-md);
+  font-weight: var(--app-fw-medium);
+  color: var(--app-text-title);
+}
+.market-vehicle-hint {
+  font-size: var(--app-fs-xs);
+  line-height: var(--app-lh-snug);
+  color: var(--app-text-sub);
+}
+.market-vehicle-price {
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-primary);
+}
+
+/* chân màn luôn nằm sát đáy, kể cả khi nội dung ngắn */
+.oniva-nav-content:has(> .market-page) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.oniva-nav-content > .market-page {
+  flex: 1;
+}
+
+/* điểm đón / điểm đến: hai icon nối nét đứt */
+.market-route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-lg);
+  padding: var(--app-space-xs) var(--app-gutter) var(--app-space-lg);
+}
+.market-route-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-md);
+}
+.market-route-row:first-child::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + 14px);
+  left: 10px;
+  height: calc(100% + var(--app-space-lg) - 28px);
+  border-left: 2px dashed var(--app-border);
+}
+.market-route-icon {
+  flex-shrink: 0;
+}
+.market-route-icon.is-from {
+  color: var(--app-info);
+}
+.market-route-icon.is-to {
+  color: var(--app-primary);
+}
+.market-route-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Giao đồ ăn: kiểu riêng, nền trắng, khối cách nhau bằng dải xám */
+.food {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--app-section-bg);
+  color: var(--app-text);
+}
+.food-place {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 68%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.food-place-label {
+  font-size: var(--app-fs-2xs);
+  opacity: 0.85;
+}
+.food-place-line {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-xs);
+  max-width: 100%;
+  font-size: var(--app-fs-md);
+  font-weight: var(--app-fw-semibold);
+}
+.food-place-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.food-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-lg);
+  padding: var(--app-space-lg) var(--app-gutter);
+  background: var(--app-surface);
+}
+/* dải xám chỉ giữa các khối; khối đầu liền với header */
+.food-block + .food-block {
+  margin-top: var(--app-space-sm);
+}
+.app-screen-header + .food-block {
+  padding-top: var(--app-space-xs);
+}
+/* khối trắng đè nhẹ lên đáy ảnh header, như trang chủ */
+.app-screen-header.is-hero + .food-block {
+  position: relative;
+  z-index: 2;
+  margin-top: -20px;
+  padding-top: var(--app-space-lg);
+  background: linear-gradient(to bottom, transparent, var(--app-surface) 22px);
+}
+.food-block.is-flush {
+  gap: 0;
+  padding-inline: 0;
+}
+.food-block:last-of-type {
+  flex: 1;
+}
+.food-title {
+  margin: 0;
+  font-size: var(--app-fs-lg);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+/* loại món: ô vuông bo góc nền nhạt, icon nét */
+.food-cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: var(--app-space-md);
+}
+.food-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-space-xs);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.food-cat:active {
+  opacity: 0.7;
+}
+.food-cat-art {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.food-cat-name {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--app-fs-xs);
+}
+/* ô tìm kiểu trang chủ: không khung, chữ lớn, nằm trên ảnh header */
+.food-search {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-md);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--app-fs-xl);
+  color: var(--app-text-sub);
+  text-align: left;
+}
+.market-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  padding: 0 var(--app-gutter);
+  background: var(--app-surface);
+}
+.market-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  border-bottom: 1px solid var(--app-border);
+}
+.market-tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-space-3xs);
+  min-width: 0;
+  padding: var(--app-space-xs) 0 var(--app-space-sm);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+.market-tab-art {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.market-tab[aria-pressed='true'] {
+  border-bottom-color: var(--app-primary);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-primary);
+}
+
+/* quán */
+.food-row {
+  display: flex;
+  gap: var(--app-space-md);
+  padding: 0 var(--app-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.food-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-lg);
+}
+
+/* tiêu đề danh sách + chip lọc */
+.market-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+}
+.market-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--app-space-sm);
+}
+.market-heading-count {
+  flex-shrink: 0;
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+
+/* ---- iPad ngang: đầu màn và banner tràn hết viền, danh sách nằm trong cột 1040px ở giữa ---- */
+@media (min-width: 900px) {
+  .food > .food-block,
+  .food > .market-tools {
+    padding-inline: max(var(--app-gutter), calc((100% - 1040px) / 2));
+  }
+  .food > .food-block.is-flush {
+    padding-inline: max(0px, calc((100% - 1040px) / 2 - var(--app-gutter)));
+  }
+  .food-block > .market-banner,
+  .food-block > .market-banner.is-tall,
+  .food-block > .food-banner {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+  }
+  .market-banner,
+  .market-banner.is-tall {
+    aspect-ratio: 2.8;
+  }
+  .food-cats {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .food-row > .food-card.is-wide {
+    flex: 1 0 220px;
+  }
+  .food-row > .food-card.is-wide .food-card-art {
+    width: 100%;
+    height: 160px;
+  }
+  .food-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .market-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .market-grid .ui-mcard-art {
+    aspect-ratio: 2 / 1;
+  }
+
+  /* đặt xe / giao hàng: điểm đi đến bên trái, lịch sử bên phải, banner tràn viền bên dưới */
+  .market-trip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px) minmax(0, 520px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--app-space-2xl);
+  }
+  .market-trip > .app-screen-header,
+  .market-trip > .screen-footer {
+    grid-column: 1 / -1;
+  }
+  .market-trip > .screen-footer {
+    grid-row: 4;
+    justify-content: center;
+  }
+  .market-trip > .screen-footer > .market-footer-main {
+    flex: 0 1 520px;
+  }
+  .market-trip > .market-route {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+  .market-trip > .market-blocks {
+    display: contents;
+  }
+  .market-trip .market-block.is-compact {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .market-trip .market-block:not(.is-compact) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: end;
+    padding: 0;
+  }
+  .market-trip .market-trip-banner {
+    aspect-ratio: 2.8;
+    border-radius: 0;
+  }
+}
+
+/* báo mã ưu đãi sẽ áp cho đơn */
+.market-offer-note {
+  margin: 0;
+  padding: var(--app-space-sm) var(--app-space-md);
+  border: 1px dashed var(--app-primary);
+  border-radius: var(--app-radius);
+  font-size: var(--app-fs-sm);
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+/* chọn loại xe / kiểu giao trong sheet đặt */
+.market-sheet-vehicles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  /* vạch nét đứt ngăn phần chọn xe với thông tin liên hệ */
+  margin-bottom: var(--app-space-sm);
+  padding-bottom: var(--app-space-lg);
+  border-bottom: 1px dashed var(--app-border);
+}
+.market-sheet-vehicles .screen-section-title {
+  margin: 0;
+}
+
+.market-count {
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}

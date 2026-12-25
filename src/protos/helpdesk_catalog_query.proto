@@ -1,0 +1,31 @@
+syntax = "proto3";
+import "result.proto";
+import "google/protobuf/wrappers.proto";
+package HelpdeskCatalog;
+
+service HelpdeskCatalogQuery {
+	rpc GetAllHelpdeskCatalogsActived(GetAllHelpdeskCatalogsActivedRequest) returns (CommonResult);
+    rpc AdminGetAllHelpdeskCatalogs(AdminGetAllHelpdeskCatalogsRequest) returns (CommonResult);
+    rpc GetDetailHelpdeskCatalog(GetDetailHelpdeskCatalogRequest) returns (CommonResult);
+    rpc GetDetailHelpdeskCatalogByKeyCatalog(GetDetailHelpdeskCatalogByKeyCatalogRequest) returns (CommonResult);
+}
+
+message GetDetailHelpdeskCatalogRequest {
+        google.protobuf.Int32Value Id = 1;
+}
+
+message GetAllHelpdeskCatalogsActivedRequest{
+        optional google.protobuf.StringValue KeyCatalog = 1;
+        optional google.protobuf.StringValue Search = 2;
+}
+
+message AdminGetAllHelpdeskCatalogsRequest {
+        optional google.protobuf.StringValue KeyCatalog = 1;
+        optional google.protobuf.StringValue Search = 2;
+        optional google.protobuf.BoolValue IsActived = 3;
+
+}
+
+message GetDetailHelpdeskCatalogByKeyCatalogRequest {
+        optional google.protobuf.StringValue KeyCatalog = 1;
+}

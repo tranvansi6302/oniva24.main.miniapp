@@ -1,9 +1,9 @@
 services:
-  homebooking-main-miniapp:
+  oniva-main-miniapp:
     build:
       context: .
       dockerfile: Dockerfile
-    image: homebooking-main-miniapp-v20261128
+    image: oniva-main-miniapp-v20261128
     ports:
       - '36002:80'
     restart: always

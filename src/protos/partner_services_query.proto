@@ -1,0 +1,40 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "result.proto";
+import "common.proto";
+package PartnerServices;
+
+service PartnerServicesQuery {
+  rpc GetAllPartnerServices(GetAllPartnerServicesRequest) returns (CommonResult);
+  rpc GetDetailPartnerServices(GetDetailPartnerServicesRequest) returns (CommonResult);
+  rpc AdminGetAllPartnerServices(GetAllPartnerServicesRequest) returns (CommonResult);
+  rpc AdminGetDetailPartnerServices(GetDetailPartnerServicesRequest) returns (CommonResult);
+  rpc GetAllPartnerServicesApprove(GetAllPartnerServicesApproveRequest) returns (CommonResult);
+}
+
+message GetAllPartnerServicesRequest {
+      optional SkipTakeOption SkipTakeOption = 1;
+      optional PagingOption PagingOption = 2;
+      //repeated FilterOption Filter = 3;
+      //repeated OrderByOption OrderBy = 4;
+      optional google.protobuf.Int32Value PartnerId = 3;
+      optional google.protobuf.Int32Value ServiceId = 4;
+      optional google.protobuf.Int32Value IsActived = 5;
+      optional google.protobuf.Int32Value PartnerIsVerified = 6;
+      optional google.protobuf.StringValue Search = 7;
+}
+
+message GetAllPartnerServicesApproveRequest {
+      optional SkipTakeOption SkipTakeOption = 1;
+      optional PagingOption PagingOption = 2;
+      optional google.protobuf.Int32Value PartnerId = 3;
+      optional google.protobuf.Int32Value ServiceId = 4;
+      optional google.protobuf.StringValue PartnerCode = 5;
+      optional google.protobuf.StringValue SerName = 6;
+      optional google.protobuf.StringValue SpName = 7;
+      optional google.protobuf.StringValue Search = 8;
+}
+
+message GetDetailPartnerServicesRequest {
+      optional google.protobuf.Int32Value Id = 1;
+}

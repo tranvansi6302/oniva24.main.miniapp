@@ -2,10 +2,10 @@ import { createSignal } from 'solid-js'
 import { env } from '@/core/config/env'
 import { accessToken, clearSession, initSession, saveSession, session, sessionRole } from '@/core/auth/session'
 import { locale } from '@/core/i18n/i18n'
-import { createHttpClient } from 'homebooking-kit/http/http-client'
-import { type HttpError } from 'homebooking-kit/http/http-error'
-import { createMockFetch } from 'homebooking-kit/http/mock'
-import { unwrapEnvelope } from 'homebooking-kit/http/envelope'
+import { createHttpClient } from 'oniva-kit/http/http-client'
+import { type HttpError } from 'oniva-kit/http/http-error'
+import { createMockFetch } from 'oniva-kit/http/mock'
+import { unwrapEnvelope } from 'oniva-kit/http/envelope'
 import { toSessionPayload, type AuthResultDto } from '@/core/auth/session-payload'
 
 /**
@@ -24,15 +24,27 @@ export const api = createHttpClient({
   timeout: env.apiTimeout,
   // `import.meta.env.DEV` viết thẳng ở đây để bản build bỏ hẳn code mock
   fetch: import.meta.env.DEV && env.apiMock ? createMockFetch(env.apiBaseUrl) : undefined,
-  unwrap: (body, c) => unwrapEnvelope(body, { method: c.method, url: c.path }),
+  unwrap: (body, c) => parseJsonData(unwrapEnvelope(body, { method: c.method, url: c.path })),
 })
+
+/** Backend Oniva có API trả `data` của envelope là chuỗi JSON (`"{\"Items\":[…]}"`): parse ra object; chuỗi thường giữ nguyên. */
+export function parseJsonData(data: unknown): unknown {
+  if (typeof data !== 'string') return data
+  const s = data.trim()
+  if (!/^[[{]/.test(s)) return data
+  try {
+    return JSON.parse(s) as unknown
+  } catch {
+    return data
+  }
+}
 
 // ---- header ----
 api.interceptors.request((c) => {
   c.headers['Accept-Language'] ??= locale()
   const token = accessToken()
-  // backend HomeBooking nhận access token THÔ trong Authorization, KHÔNG có tiền tố "Bearer " (có "Bearer" thì trả 500
-  // "JWT is not well formed"). Bản web HomeBooking cũng gửi như vậy.
+  // backend Oniva nhận access token THÔ trong Authorization, KHÔNG có tiền tố "Bearer " (có "Bearer" thì trả 500
+  // "JWT is not well formed"). Bản web Oniva cũng gửi như vậy.
   if (c.auth !== false && token) c.headers.Authorization ??= token
   return c
 })

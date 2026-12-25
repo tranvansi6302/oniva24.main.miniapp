@@ -15,7 +15,7 @@ import './sheet.css'
  * Đã lo sẵn:
  * - Cao vừa nội dung; dài quá thì dừng dưới capsule của SuperApp, các ô tự cuộn bên trong.
  * - Nút Huỷ / Lưu cố định ở đáy, chừa vùng an toàn dưới; bàn phím mở thì nằm ngay trên bàn phím.
- * - Phím Next của bàn phím sang ô kế tiếp, tới ô chọn (Select, ngày) thì tự mở; ô cuối là Done (homebooking-design).
+ * - Phím Next của bàn phím sang ô kế tiếp, tới ô chọn (Select, ngày) thì tự mở; ô cuối là Done (oniva-design).
  * - onSubmit trả Promise: nút Lưu hiện đang xử lý, chặn bấm lại tới khi xong. Lỗi nhập: tự set `error` cho ô
  *   rồi return (không đóng sheet). Đóng sheet khi lưu xong: gọi onClose trong onSubmit.
  */
@@ -44,7 +44,7 @@ export default function FormSheet(p: {
       setBusy(false)
     }
   }
-  const cancelText = () => p.cancelText ?? t('common.cancel')
+  const cancelText = () => p.cancelText ?? t('COMMON_CANCEL_M')
   return (
     <BottomSheet
       visible={p.visible}
@@ -60,7 +60,7 @@ export default function FormSheet(p: {
           ) : null}
           {/* không vòng xoay trên nút: loading chung của API đã phủ màn; khoá nút khi đang gửi */}
           <Button size="large" disabled={busy() || p.submitDisabled} onClick={submit}>
-            {p.submitText ?? t('common.save')}
+            {p.submitText ?? t('COMMON_SAVE_M')}
           </Button>
         </>
       }

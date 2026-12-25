@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import * as host from 'homebooking-kit/native/host'
+import * as host from 'oniva-kit/native/host'
 import { openRoleApp } from './mini-app'
 
 afterEach(() => {
-  delete (window as unknown as { ejsc?: unknown }).ejsc
+  delete (window as unknown as { atcorp?: unknown }).atcorp
   vi.restoreAllMocks()
 })
 
@@ -19,21 +19,21 @@ describe('mở mini app qua host', () => {
 
   it('bridge trả void vẫn coi là đã gửi lệnh mở mini app', async () => {
     const openDeeplink = vi.fn(() => undefined)
-    ;(window as unknown as { ejsc?: unknown }).ejsc = { openDeeplink }
+    ;(window as unknown as { atcorp?: unknown }).atcorp = { openDeeplink }
 
     await expect(openRoleApp('partner')).resolves.toEqual({ kind: 'opened' })
-    expect(openDeeplink).toHaveBeenCalledWith(expect.objectContaining({ url: 'homebooking://mini-app/open?id=homebooking.partner&replace=true' }))
+    expect(openDeeplink).toHaveBeenCalledWith(expect.objectContaining({ url: 'oniva://mini-app/open?id=oniva.partner&replace=true' }))
   })
 
   it('trả lỗi khi host báo không mở được app', async () => {
-    ;(window as unknown as { ejsc?: unknown }).ejsc = { openDeeplink: () => Promise.resolve({ success: false, error: 'not found' }) }
+    ;(window as unknown as { atcorp?: unknown }).atcorp = { openDeeplink: () => Promise.resolve({ success: false, error: 'not found' }) }
     await expect(openRoleApp('customer')).resolves.toEqual({ kind: 'failed', reason: 'not found' })
   })
 
   it('đọc lỗi object do host từ chối thay vì hiện [object Object]', async () => {
-    ;(window as unknown as { ejsc?: unknown }).ejsc = {
-      openDeeplink: () => Promise.reject({ code: 'MINI_APP_NOT_FOUND', message: 'Không tìm thấy homebooking.customer' }),
+    ;(window as unknown as { atcorp?: unknown }).atcorp = {
+      openDeeplink: () => Promise.reject({ code: 'MINI_APP_NOT_FOUND', message: 'Không tìm thấy oniva.customer' }),
     }
-    await expect(openRoleApp('customer')).resolves.toEqual({ kind: 'failed', reason: 'Không tìm thấy homebooking.customer (MINI_APP_NOT_FOUND)' })
+    await expect(openRoleApp('customer')).resolves.toEqual({ kind: 'failed', reason: 'Không tìm thấy oniva.customer (MINI_APP_NOT_FOUND)' })
   })
 })

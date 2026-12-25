@@ -1,0 +1,87 @@
+/* Ô số điện thoại có mã vùng (PhoneField) + danh sách chọn nước. Số đo, màu lấy từ tokens.css */
+@layer ui {
+  /* nút mã vùng nằm sát mép trái ô, ngăn với số bằng đường kẻ dọc mảnh */
+  .app-phone .app-phone-country {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--app-space-2xs);
+    align-self: stretch;
+    width: var(--app-phone-prefix-w);
+    margin-left: calc(var(--app-field-padding) * -1);
+    padding: 0 0 0 var(--app-field-padding);
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--app-field-value-fs);
+    color: var(--app-text-title);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .app-phone .app-phone-country:disabled {
+    cursor: default;
+    color: var(--app-placeholder);
+  }
+
+  .app-phone .app-phone-dial {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* nhãn nổi nằm sau nút mã vùng khi ô còn trống; nổi lên thì về đầu ô (cùng chỗ với ô không có mã vùng) */
+  .app-field.is-floating.app-phone .oniva-field-label {
+    left: calc(var(--app-phone-prefix-w) + var(--app-space-md) - var(--app-space-2xs));
+  }
+
+  .app-field.is-floating.app-phone.oniva-field-focused .oniva-field-label,
+  .app-field.is-floating.app-phone.has-value .oniva-field-label {
+    transform: translate(calc(var(--app-phone-prefix-w) * -1 + var(--app-field-padding) - var(--app-space-md)), calc(var(--app-field-height) / -2 - 50%))
+      scale(0.78);
+  }
+
+  /* danh sách nước */
+  .app-phone-list {
+    margin: 0;
+    padding: 0 var(--app-gutter) var(--app-space-lg);
+    list-style: none;
+  }
+
+  .app-phone-row {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-lg);
+    width: 100%;
+    min-height: var(--app-touch-target);
+    padding: var(--app-space-sm) 0;
+    border: 0;
+    border-bottom: var(--app-field-border-width) solid var(--app-border);
+    background: transparent;
+    font: inherit;
+    font-size: var(--app-fs-base);
+    text-align: left;
+    color: var(--app-text-title);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .app-phone-row-name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-phone-row-dial {
+    color: var(--app-text-sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .app-phone-row-check {
+    display: inline-flex;
+    width: 18px;
+    color: var(--app-primary);
+  }
+
+  .app-phone-row.is-selected .app-phone-row-name {
+    font-weight: var(--app-fw-medium);
+  }
+}

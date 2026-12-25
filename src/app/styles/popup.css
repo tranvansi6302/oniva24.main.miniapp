@@ -6,23 +6,23 @@
  * File này giống hệt nhau ở ba app: sửa thì sửa cả ba.
  */
 @layer ui {
-  .homebooking-sheet,
-  .homebooking-drawer {
+  .oniva-sheet,
+  .oniva-drawer {
     --app-popup-bottom: calc(var(--app-safe-bottom) + var(--app-popup-gap));
   }
   /* bàn phím đã che vùng an toàn dưới */
-  html.homebooking-keyboard-open .homebooking-sheet,
-  html.homebooking-keyboard-open .homebooking-drawer {
+  html.oniva-keyboard-open .oniva-sheet,
+  html.oniva-keyboard-open .oniva-drawer {
     --app-popup-bottom: var(--app-popup-gap);
   }
 
   /*
    * Sheet / drawer đáy: tràn hết bề ngang, sát đáy màn (không hở hai bên), chỉ bo hai góc trên. Vùng an toàn dưới là viền
-   * trong suốt được tô cùng nền tấm (background-clip: border-box), không phải padding: chiều cao và vị trí trượt homebooking-design đo
+   * trong suốt được tô cùng nền tấm (background-clip: border-box), không phải padding: chiều cao và vị trí trượt oniva-design đo
    * bằng JS giữ nguyên, đóng là trượt khuất hẳn. Bàn phím mở thì không chừa vùng an toàn nữa.
    */
-  .homebooking-sheet-panel,
-  .homebooking-drawer-bottom:not(.homebooking-drawer-full) .homebooking-drawer-panel {
+  .oniva-sheet-panel,
+  .oniva-drawer-bottom:not(.oniva-drawer-full) .oniva-drawer-panel {
     --app-sheet-bottom: var(--app-safe-bottom);
     border: solid transparent;
     border-width: 0 0 var(--app-sheet-bottom);
@@ -30,12 +30,12 @@
     background-clip: border-box;
     box-shadow: none;
   }
-  html.homebooking-keyboard-open .homebooking-sheet-panel,
-  html.homebooking-keyboard-open .homebooking-drawer-bottom:not(.homebooking-drawer-full) .homebooking-drawer-panel {
+  html.oniva-keyboard-open .oniva-sheet-panel,
+  html.oniva-keyboard-open .oniva-drawer-bottom:not(.oniva-drawer-full) .oniva-drawer-panel {
     --app-sheet-bottom: 0px;
   }
-  .homebooking-drawer-left:not(.homebooking-drawer-full) .homebooking-drawer-panel,
-  .homebooking-drawer-right:not(.homebooking-drawer-full) .homebooking-drawer-panel {
+  .oniva-drawer-left:not(.oniva-drawer-full) .oniva-drawer-panel,
+  .oniva-drawer-right:not(.oniva-drawer-full) .oniva-drawer-panel {
     --r: var(--app-popup-radius);
     --x: calc(var(--r) + var(--app-popup-gap));
     --t: calc(var(--r) + var(--app-safe-top) + var(--app-popup-gap));
@@ -48,46 +48,46 @@
   }
 
   /* vùng an toàn dưới đã nằm ngoài thẻ: bên trong không chừa lần nữa */
-  .homebooking-sheet-content,
-  .homebooking-drawer:not(.homebooking-drawer-full) .homebooking-drawer-content {
+  .oniva-sheet-content,
+  .oniva-drawer:not(.oniva-drawer-full) .oniva-drawer-content {
     padding-bottom: var(--app-space-sm);
   }
-  .homebooking-sheet-footer,
-  html.homebooking-keyboard-open .homebooking-sheet-footer {
+  .oniva-sheet-footer,
+  html.oniva-keyboard-open .oniva-sheet-footer {
     padding-bottom: var(--app-space-lg);
   }
-  html.homebooking-keyboard-open .homebooking-sheet-content,
-  html.homebooking-keyboard-open .homebooking-drawer-content {
-    padding-bottom: var(--homebooking-keyboard-gap);
+  html.oniva-keyboard-open .oniva-sheet-content,
+  html.oniva-keyboard-open .oniva-drawer-content {
+    padding-bottom: var(--oniva-keyboard-gap);
   }
-  .homebooking-sheet-has-footer .homebooking-sheet-content,
-  html.homebooking-keyboard-open .homebooking-sheet-has-footer .homebooking-sheet-content {
+  .oniva-sheet-has-footer .oniva-sheet-content,
+  html.oniva-keyboard-open .oniva-sheet-has-footer .oniva-sheet-content {
     padding-bottom: 0;
   }
 
-  .homebooking-sheet-title,
-  .homebooking-drawer-title {
+  .oniva-sheet-title,
+  .oniva-drawer-title {
     font-size: var(--app-sheet-title-fs);
     font-weight: var(--app-sheet-title-fw);
     letter-spacing: 0;
   }
 
   /* Menu đáy, menu thả, menu nhấn giữ, hộp thông báo, toast */
-  .homebooking-alert-box,
-  .homebooking-action-sheet-group,
-  .homebooking-select-menu,
-  .homebooking-context-menu-card,
-  .homebooking-context-menu-menu,
-  .homebooking-toast-pill {
+  .oniva-alert-box,
+  .oniva-action-sheet-group,
+  .oniva-select-menu,
+  .oniva-context-menu-card,
+  .oniva-context-menu-menu,
+  .oniva-toast-pill {
     /* máy chạy chế độ nhẹ (Android) tô popup bằng biến này: cùng nền trắng với iOS */
-    --homebooking-color-bar-solid: var(--app-surface);
+    --oniva-color-bar-solid: var(--app-surface);
     border-radius: var(--app-popup-radius);
     background-color: var(--app-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   /* Toast: câu dài xuống dòng (tối đa 2), không cắt mất chữ */
-  .homebooking-toast-message {
+  .oniva-toast-message {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -95,17 +95,17 @@
     letter-spacing: 0;
     white-space: normal;
   }
-  .homebooking-action-sheet-panel {
+  .oniva-action-sheet-panel {
     left: var(--app-popup-gap);
     right: var(--app-popup-gap);
     bottom: calc(var(--app-safe-bottom) + var(--app-popup-gap));
     gap: var(--app-popup-gap);
   }
   /* Mọi nút trong hộp thông báo / xác nhận (nút chính và Huỷ): bo tròn hẳn theo --app-alert-button-radius */
-  .homebooking-alert-action {
+  .oniva-alert-action {
     border-radius: var(--app-alert-button-radius);
   }
-  .homebooking-context-menu-backdrop {
+  .oniva-context-menu-backdrop {
     background-color: var(--app-alert-backdrop);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

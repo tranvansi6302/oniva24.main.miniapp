@@ -1,18 +1,23 @@
 import { createRoot, createSignal } from 'solid-js'
-import { callHostFn, hasHostFn, hostWindow, isNative } from 'homebooking-kit/native/host'
-import { isExpired, toSession, type Session } from 'homebooking-kit/auth/session'
+import { callHostFn, hasHostFn, hostWindow, isNative } from 'oniva-kit/native/host'
+import { isExpired, toSession, type Session } from 'oniva-kit/auth/session'
+import { env } from '@/core/config/env'
+import { createMockSession } from './mock-session'
 import { isLoginRole, LOGIN_ROLES, type LoginRole } from './role'
 
 type Raw = Record<string, unknown>
 type Stored = { role: LoginRole; session: Session }
 
+/** Phiên lưu ở host khi chạy trong SuperApp (hoặc host chỉ gắn `window.atcorp` có `saveAuth`). */
+const hasNativeSession = () => isNative() || hasHostFn('saveAuth')
+
 /**
  * Một máy chỉ giữ MỘT phiên đăng nhập (khách HOẶC đối tác), dùng chung cho mini app chính và mini app theo vai trò.
- * Phiên chỉ sống trong một lần dùng app: host tự xoá khi thoát hẳn; mở lại Main sau khi Back từ app vai trò vẫn giữ phiên.
- * - SuperApp: phiên lưu ở host (`ejsc.saveAuth` / `getUserInfo` / `logout`), payload kèm `sessionRole` để biết vai trò;
- *   mini app vai trò đọc phiên này. Host thử nghiệm (Ejsc Dev) tách kho theo `sessionRole`, nên lưu vai trò mới thì xoá
+ * Phiên được giữ giữa các lần mở app: mở app là đọc lại (`getUserInfo` trong SuperApp), chỉ mất khi đăng xuất.
+ * - SuperApp: phiên lưu ở host (`atcorp.saveAuth` / `getUserInfo` / `logout`), payload kèm `sessionRole` để biết vai trò;
+ *   mini app vai trò đọc phiên này. Host thử nghiệm (Atcorp Dev) tách kho theo `sessionRole`, nên lưu vai trò mới thì xoá
  *   kho của vai trò còn lại.
- * - Trình duyệt: sessionStorage (đóng tab là mất), một key duy nhất.
+ * - Ngoài SuperApp: localStorage, một key duy nhất.
  * Đăng nhập vai trò khác phải đăng xuất trước; lỡ lưu đè thì phiên cũ cũng bị xoá.
  *
  * SuperApp bản có khoá app (Android, `hostManagesSession()`): native tự xoá phiên mỗi lần mở app, có màn khoá
@@ -20,26 +25,26 @@ type Stored = { role: LoginRole; session: Session }
  * đóng mọi mini-app, về màn gốc). Mọi WebView đọc lại phiên khi native báo phiên đổi (`watchHostSession`).
  * Xem AUTH_LOCK_FLOW.md của native.
  */
-const STORAGE_KEY = 'homebooking_session'
-/** Key localStorage của các bản cũ (lưu lâu dài): luôn xoá. */
-const LEGACY_KEYS = [STORAGE_KEY, ...LOGIN_ROLES.map((role) => `${STORAGE_KEY}_${role}`)]
+const STORAGE_KEY = 'oniva_session'
+/** Key localStorage tách theo vai trò của các bản cũ: luôn xoá. */
+const LEGACY_KEYS = LOGIN_ROLES.map((role) => `${STORAGE_KEY}_${role}`)
 
 const [current, setCurrent] = createRoot(() => createSignal<Stored | null>(null))
 /** Mốc native báo đăng xuất hẳn (`user_logout`): đổi mỗi lần, kể cả khi trước đó đã không có phiên trong bộ nhớ. */
 const [hostLoggedOutAt, setHostLoggedOutAt] = createRoot(() => createSignal(0))
 export const hostLoggedOut = hostLoggedOutAt
 
-/** Host thử nghiệm Ejsc Dev (Flutter): tách kho phiên; SuperApp có khoá cũng dùng Flutter nhưng chỉ có một kho. */
-const isEjscDev = () => !!(hostWindow() as Window & { flutter_inappwebview?: unknown }).flutter_inappwebview && !hostManagesSession()
+/** Host thử nghiệm Atcorp Dev (Flutter): tách kho phiên; SuperApp có khoá cũng dùng Flutter nhưng chỉ có một kho. */
+const isAtcorpDev = () => !!(hostWindow() as Window & { flutter_inappwebview?: unknown }).flutter_inappwebview && !hostManagesSession()
 
 /**
  * SuperApp tự quản phiên: xoá phiên khi mở app, khoá app khi chuyển nền (có bridge `reportUnlockFailed`).
- * Khi đó mini-app KHÔNG tự xoá phiên lúc khởi động (main.tsx) — màn khoá là một WebView `homebooking.main` mới, xoá là mất phiên.
+ * Khi đó mini-app KHÔNG tự xoá phiên lúc khởi động (main.tsx) — màn khoá là một WebView `oniva.main` mới, xoá là mất phiên.
  */
 export const hostManagesSession = () => isNative() && hasHostFn('reportUnlockFailed')
 
 // ---- mã đăng nhập (mã SV / email) cho màn khoá: API làm mới token không trả, nên nhớ lại để lần lưu sau vẫn có ----
-const LOGIN_ID_KEY = 'homebooking_last_login_id'
+const LOGIN_ID_KEY = 'oniva_last_login_id'
 type LoginId = { role: LoginRole; id: string }
 
 const readLoginId = (): LoginId | null => {
@@ -84,7 +89,7 @@ const usable = (value: Session | null) => (value && (!isExpired(value.accessToke
 
 const readStorage = (): Stored | null => {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(STORAGE_KEY)
     const data = raw ? (JSON.parse(raw) as Raw) : null
     const value = data && usable(toSession(data.session as Raw))
     return value && isLoginRole(data.role) ? { role: data.role, session: value } : null
@@ -95,8 +100,8 @@ const readStorage = (): Stored | null => {
 
 const writeStorage = (value: Stored | null) => {
   try {
-    if (value) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value))
-    else sessionStorage.removeItem(STORAGE_KEY)
+    if (value) localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+    else localStorage.removeItem(STORAGE_KEY)
     for (const key of LEGACY_KEYS) localStorage.removeItem(key)
   } catch {
     // Chế độ riêng tư: phiên vẫn được giữ trong bộ nhớ đến khi đóng app.
@@ -113,7 +118,7 @@ const readHost = async (role: LoginRole): Promise<Stored | null> => {
 const logoutHost = (role: LoginRole) => callHostFn(['logout', 'removeAuth'], { sessionRole: role }, 3000)
 
 const readNative = async (): Promise<Stored | null> => {
-  // Host thật có một kho; Ejsc Dev tách kho. Ưu tiên vai trò đăng nhập gần nhất để không chọn nhầm kho cũ.
+  // Host thật có một kho; Atcorp Dev tách kho. Ưu tiên vai trò đăng nhập gần nhất để không chọn nhầm kho cũ.
   // Đọc phiên không bao giờ được gọi logout: getUserInfo thất bại tạm thời không đồng nghĩa người dùng đăng xuất.
   const preferred = readLoginId()?.role ?? 'customer'
   for (const delay of [0, 200, 500]) {
@@ -131,13 +136,14 @@ let first: Promise<Stored | null> | null = null
 let pendingRevision = -1
 let revision = 0
 
-/** Đọc phiên duy nhất từ host hoặc sessionStorage (mở app, app quay lại). */
+/** Đọc phiên duy nhất từ host hoặc localStorage (mở app, app quay lại). */
 export const initSession = () => {
   if (pending && pendingRevision === revision) return pending
   const readRevision = revision
   pendingRevision = readRevision
   const task = (async () => {
-    const next = isNative() ? await readNative() : readStorage()
+    const stored = hasNativeSession() ? await readNative() : readStorage()
+    const next = stored ?? (import.meta.env.DEV && env.mockAuth ? createMockSession() : null)
     if (readRevision === revision && (next || !current())) setCurrent(next)
     return next
   })()
@@ -156,12 +162,12 @@ export const sessionReady = () => first ?? initSession()
 export const saveSession = async (payload: Raw | Session, role: LoginRole) => {
   const value = toSession(payload as Raw)
   if (!value) throw new Error('Phiên đăng nhập không hợp lệ')
-  if (isNative()) {
-    // chỉ Ejsc Dev tách kho theo vai trò mới cần xoá kho kia; SuperApp chỉ có một kho, `saveAuth` ghi đè
-    if (isEjscDev()) for (const other of LOGIN_ROLES) if (other !== role) await logoutHost(other)
+  if (hasNativeSession()) {
+    // chỉ Atcorp Dev tách kho theo vai trò mới cần xoá kho kia; SuperApp chỉ có một kho, `saveAuth` ghi đè
+    if (isAtcorpDev()) for (const other of LOGIN_ROLES) if (other !== role) await logoutHost(other)
     const body = withLoginId(payload as Raw, role)
-    const { ok, data } = await callHostFn(['saveAuth', 'saveLoginSession', 'setAuthSession'], { ...body, sessionRole: role }, 5000)
-    if (!ok) throw new Error('Không lưu được phiên đăng nhập vào ứng dụng')
+    const { ok, data } = await callHostFn(['saveAuth', 'saveLoginSession', 'loginSuccess', 'setAuthSession'], { ...body, sessionRole: role }, 5000)
+    if (!ok || data.saved === false) throw new Error('Không lưu được phiên đăng nhập vào ứng dụng')
     // đang khoá mà đăng nhập bằng tài khoản khác: native không lưu, tự đăng xuất hẳn
     if (data.loggedOut === true) {
       setCurrent(null)
@@ -176,8 +182,8 @@ export const saveSession = async (payload: Raw | Session, role: LoginRole) => {
 /** Đăng xuất: xoá sạch phiên ở máy (mọi vai trò). */
 export const clearSession = async () => {
   revision++
-  if (isEjscDev()) for (const role of LOGIN_ROLES) await logoutHost(role)
-  else if (isNative()) await logoutHost(sessionRole() ?? 'customer')
+  if (isAtcorpDev()) for (const role of LOGIN_ROLES) await logoutHost(role)
+  else if (hasNativeSession()) await logoutHost(sessionRole() ?? 'customer')
   writeStorage(null)
   setCurrent(null)
 }
@@ -189,7 +195,7 @@ export const clearSession = async () => {
  */
 export const watchHostSession = () => {
   if (!isNative()) return
-  window.addEventListener('ejsc:native-event', (e) => {
+  window.addEventListener('atcorp:native-event', (e) => {
     const name = (e as CustomEvent<{ eventName?: string }>).detail?.eventName
     // đăng xuất hẳn (tài khoản khác ở màn khoá, sai quá số lần…): xoá phiên + báo về màn gốc (M4). Không chỉ đọc lại:
     // trang tải lại lúc đang khoá đã không có phiên (native trả "App is locked") → đọc lại không đổi gì → kẹt ở màn trống

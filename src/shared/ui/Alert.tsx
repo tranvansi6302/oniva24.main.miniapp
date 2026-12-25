@@ -1,5 +1,5 @@
 import { splitProps, type ComponentProps } from 'solid-js'
-import { Alert as HomeBookingAlert } from 'homebooking-design'
+import { Alert as OnivaAlert } from 'oniva-design'
 import { resolveIconName } from '@/core/icons/config-icons'
 import './alert.css'
 
@@ -15,7 +15,7 @@ const ICON: Record<AlertTone, string> = {
 }
 
 /**
- * Hộp thông báo / xác nhận của app (kế thừa Alert của homebooking-design, giữ nguyên prop: visible, title, message, icon, actions,
+ * Hộp thông báo / xác nhận của app (kế thừa Alert của oniva-design, giữ nguyên prop: visible, title, message, icon, actions,
  * onAction, onClose). Kiểu hiện đại: icon tròn tô đặc màu theo tone (chữ trắng), tiêu đề, nội dung; nút chính bo
  * tròn hẳn full ngang ở trên, nút "Huỷ" (style: 'cancel') là chữ xám bên dưới. CSS: alert.css, số đo --app-alert-*.
  *
@@ -27,17 +27,17 @@ const ICON: Record<AlertTone, string> = {
  *   // cảnh báo / thành công / thông tin: tone="warning" | "success" | "info" (icon mặc định theo tone)
  *   <Alert visible={…} tone="warning" title="Sắp hết hạn nộp" actions={[{ text: 'Đã hiểu' }]} … />
  *
- * Quy tắc chữ: popup hỏi lại (gửi, xoá, đăng xuất…) thì nút chính luôn ghi t('common.confirm') ("Xác nhận"),
+ * Quy tắc chữ: popup hỏi lại (gửi, xoá, đăng xuất…) thì nút chính luôn ghi t('COMMON_CONFIRM_M') ("Xác nhận"),
  * việc cụ thể nằm ở tiêu đề ("Xoá học sinh?"). Popup chỉ báo tin: "Đã hiểu" / "Đóng".
  * Quy tắc màu: có nút `destructive` → danger (đỏ). Không thì theo `tone`, mặc định `info` (xanh dương).
  * Màu chính của app là đỏ, dễ bị đọc thành lỗi / nguy hiểm, nên KHÔNG dùng cho thông báo, xác nhận thường;
  * chỉ truyền `tone="primary"` khi thật sự muốn màu thương hiệu.
  */
-export default function Alert(p: ComponentProps<typeof HomeBookingAlert> & { tone?: AlertTone }) {
+export default function Alert(p: ComponentProps<typeof OnivaAlert> & { tone?: AlertTone }) {
   const [own, rest] = splitProps(p, ['tone', 'icon', 'iconColor', 'class'])
   const tone = (): AlertTone => (p.actions.some((a) => a.style === 'destructive') ? 'danger' : (own.tone ?? 'info'))
   return (
-    <HomeBookingAlert
+    <OnivaAlert
       {...rest}
       icon={resolveIconName(own.icon ?? ICON[tone()])}
       iconColor={own.iconColor ?? 'var(--app-on-accent)'}

@@ -1,0 +1,117 @@
+@layer ui {
+  .ui-comments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-md);
+    padding: var(--app-space-sm) var(--app-gutter) var(--app-space-lg);
+  }
+  .ui-comment {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--app-space-sm);
+  }
+  .ui-comment-replies {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-md);
+    margin-left: 40px;
+  }
+  .ui-comment-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .ui-comment-bubble {
+    display: flex;
+    flex-direction: column;
+    padding: var(--app-space-sm) var(--app-space-md);
+    border-radius: var(--app-radius-xl);
+    background: var(--app-fill);
+    overflow-wrap: anywhere;
+  }
+  .ui-comment-author {
+    font-size: var(--app-fs-sm);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-text-title);
+  }
+  .ui-comment-text {
+    font-size: var(--app-fs-md);
+    line-height: var(--app-lh-base);
+  }
+  .ui-comment-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-lg);
+    padding-left: var(--app-space-md);
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+  .ui-comment-actions button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: var(--app-fw-semibold);
+    color: inherit;
+  }
+  .ui-comment-actions button.is-liked {
+    color: var(--app-primary);
+  }
+  .ui-comment-likes {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-2xs);
+  }
+  .ui-comment-compose {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--app-space-xs);
+    min-width: 0;
+  }
+  .ui-comment-replying {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+  .ui-comment-replying button,
+  .ui-comment-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .ui-comment-send {
+    flex-shrink: 0;
+    color: var(--app-primary);
+  }
+  .ui-comment-send:disabled {
+    color: var(--app-placeholder);
+  }
+  .ui-comment-row {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-sm);
+  }
+  .ui-comment-input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 var(--app-space-lg);
+    border: 0;
+    border-radius: var(--app-radius-full);
+    outline: 0;
+    background: var(--app-fill);
+    font: inherit;
+    font-size: var(--app-fs-base);
+    color: var(--app-text);
+  }
+}

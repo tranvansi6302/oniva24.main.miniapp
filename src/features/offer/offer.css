@@ -1,0 +1,9 @@
+/* Màn Ưu đãi: nền trắng, thanh lọc dính trên đầu + danh sách phiếu (shared/ui/VoucherTicket) */
+.oniva-nav-page:has(.offer-page) {
+  background: var(--app-surface);
+}
+
+.offer-filter {
+  flex: 1;
+  min-width: 0;
+}

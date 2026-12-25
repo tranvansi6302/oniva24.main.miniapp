@@ -1,5 +1,6 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from 'solid-js'
-import { prefersReducedMotion, useScreenActive } from 'homebooking-design'
+import { prefersReducedMotion, useScreenActive } from 'oniva-design'
+import { keepSideways } from '@/shared/gesture/keep-sideways'
 import Img from './Img'
 import Skeleton from './Skeleton'
 import './Slideshow.css'
@@ -142,6 +143,7 @@ export default function Slideshow(p: {
   })
 
   onMount(() => {
+    keepSideways(track)
     if (hasScrollEnd) track.addEventListener('scrollend', settle)
     // đổi kích thước (xoay máy, tab hiện ra lần đầu khi trước đó rộng 0): giữ đúng ảnh đang xem
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => jump(pos)) : undefined
@@ -191,6 +193,10 @@ export default function Slideshow(p: {
     requestAnimationFrame(settle)
   }
 
+  // chạm tay: trình duyệt bắn pointercancel ngay khi bắt đầu cuộn dù ngón còn trên màn, coi là nhả tay thì ảnh bị
+  // nhảy giữa chừng. Ngón tay để touchend / touchcancel lo.
+  const releaseMouse = (e: PointerEvent) => e.pointerType !== 'touch' && release()
+
   return (
     <div class={`ui-slideshow ${p.class ?? ''}`}>
       <div
@@ -199,8 +205,8 @@ export default function Slideshow(p: {
         onScroll={onScroll}
         onPointerDown={press}
         onPointerUp={release}
-        onPointerCancel={release}
-        onLostPointerCapture={release}
+        onPointerCancel={releaseMouse}
+        onLostPointerCapture={releaseMouse}
         onTouchEnd={(e) => e.touches.length === 0 && release()}
         onTouchCancel={release}
       >
@@ -219,7 +225,7 @@ export default function Slideshow(p: {
               onClick={() => s.onClick?.()}
               tabIndex={s.onClick ? 0 : -1}
             >
-              <Img src={s.image} class="ui-slide-img" alt={s.title} eager={i() === first()} fallback={<span class="ui-slide-img is-empty" />} />
+              <Img src={s.image} class="ui-slide-img" alt={s.title} eager fallback={<span class="ui-slide-img is-empty" />} />
               <Show when={p.showTitle !== false && s.title}>
                 <span class="ui-slide-title">{s.title}</span>
               </Show>

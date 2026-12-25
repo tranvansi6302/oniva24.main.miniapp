@@ -1,5 +1,5 @@
 import { createMemo, createSignal } from 'solid-js'
-import { checkedKey, getItem } from 'homebooking-kit/cache/storage'
+import { checkedKey, getItem } from 'oniva-kit/cache/storage'
 import type { Cached, SourceName, SyncResult } from './sources'
 
 /**
@@ -10,7 +10,7 @@ import type { Cached, SourceName, SyncResult } from './sources'
  *    Giống nhau: không làm gì. Khác: ghi đè bản lưu và áp dụng luôn, t() đổi chữ ngay trên màn đang mở.
  * 3. Quay lại app từ nền (sau ít nhất FOREGROUND_RECHECK_MS): kiểm tra lại như bước 2, để sửa bản dịch
  *    trên server là thấy mà không cần build lại hay mở lại app.
- * Lần đầu chưa có bản lưu thì chờ tải rồi dùng.
+ * Lúc mở app không bao giờ chờ mạng: chưa có bản lưu thì dùng chữ trong app, bản của server về sau tự áp dụng.
  */
 
 /** cached: đang dùng bản lưu · loading: đang tải · fresh: bản đang dùng là mới nhất ·
@@ -19,9 +19,6 @@ export type CacheStatus = 'empty' | 'cached' | 'loading' | 'fresh' | 'saved' | '
 
 // quay lại app liên tục (chuyển qua lại giữa các mini app) không tải lại quá dày
 const FOREGROUND_RECHECK_MS = 60 * 1000
-/** Mở app: chờ server trả lời tối đa ngần này (ms) trước khi vẽ — có bản lưu / lần đầu chưa có gì. */
-const FIRST_PAINT_WAIT_MS = 2000
-const FIRST_LOAD_WAIT_MS = 3000
 
 // ---- worker: tải + hash + ghi cache ngoài luồng chính ----
 // Mỗi lần mở app chỉ dùng một lần → tạo khi cần, xong là tắt, không giữ một luồng nằm không.
@@ -98,15 +95,12 @@ export const createCachedList = <T, K>(name: SourceName, keyOf: (item: T) => K) 
   const init = () =>
     (started ??= getItem<Cached>(name).then(async (cached) => {
       watchForeground()
-      // chờ server trả lời một lúc ngắn trước khi vẽ lần đầu (khung vẽ sẵn vẫn che màn): bản dịch đổi thì vẽ luôn bản mới, không hiện chữ cũ rồi mới đổi;
-      // chậm quá thì bỏ chờ, bản mới tới sau tự áp dụng
-      const waitFor = (p: Promise<unknown>, ms: number) => Promise.race([p, new Promise((r) => setTimeout(r, ms))])
-      if (!cached?.raw) return void (await waitFor(refresh(true), FIRST_LOAD_WAIT_MS))
+      if (!cached?.raw) return void refresh(true)
       show(cached.raw, cached.hash)
       setCheckedAt(Math.max(cached.checkedAt, (await getItem<number>(checkedKey(name))) ?? 0))
       setStatus('cached')
-      // luôn lấy bản mới khi mở app; worker lo phần nặng nên không cần đợi lúc rảnh
-      await waitFor(refresh(true), FIRST_PAINT_WAIT_MS)
+      // luôn lấy bản mới khi mở app, chạy nền: worker lo phần nặng nên không cần đợi lúc rảnh
+      void refresh(true)
     }))
 
   return { items, status, checkedAt, byKey, refresh, init }

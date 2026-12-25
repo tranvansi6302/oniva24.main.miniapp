@@ -1,0 +1,141 @@
+@layer ui {
+  .ui-voucher-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-md);
+  }
+
+  .ui-voucher {
+    display: flex;
+    align-items: stretch;
+    gap: var(--app-space-sm);
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+  }
+
+  .ui-voucher:active {
+    opacity: 0.75;
+  }
+
+  /* cuống: chỉ có ảnh, không nền không viền */
+  .ui-voucher-stub {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    color: var(--app-primary);
+  }
+
+  .ui-voucher-art {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+  }
+
+  .ui-voucher-body {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-3xs);
+    padding: var(--app-space-md) var(--app-space-lg) var(--app-space-md) var(--app-space-xl);
+    background: var(--app-fill);
+  }
+
+  /* hai mép cắt răng cưa: dãy nửa vòng tròn màu nền trang */
+  .ui-voucher-body::before,
+  .ui-voucher-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background-size: 5px 12px;
+    background-repeat: no-repeat round;
+  }
+
+  .ui-voucher-body::before {
+    left: 0;
+    background-image: radial-gradient(circle at 0 50%, var(--app-surface) 0 4.5px, transparent 5px);
+  }
+
+  .ui-voucher-body::after {
+    right: 0;
+    background-image: radial-gradient(circle at 100% 50%, var(--app-surface) 0 4.5px, transparent 5px);
+  }
+
+  .ui-voucher-title,
+  .ui-voucher-sub,
+  .ui-voucher-meta {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-voucher-title {
+    font-size: var(--app-fs-base);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-text-title);
+  }
+
+  .ui-voucher-sub,
+  .ui-voucher-meta {
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+
+  .ui-voucher-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--app-space-sm);
+    margin-top: var(--app-space-xs);
+  }
+
+  .ui-voucher-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--app-space-2xs);
+    min-width: 0;
+  }
+
+  .ui-voucher-code {
+    padding: 0 var(--app-space-xs);
+    border: 1px dashed var(--app-primary);
+    border-radius: var(--app-radius-3xs);
+    font-size: var(--app-fs-2xs);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-primary);
+  }
+
+  .ui-voucher-claim {
+    flex: none;
+    padding: var(--app-space-xs) var(--app-space-lg);
+    border-radius: var(--app-radius-full);
+    background: var(--app-primary);
+    font-size: var(--app-fs-sm);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-surface);
+  }
+
+  .ui-voucher-taken {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-2xs);
+    padding: var(--app-space-xs) 0;
+    font-size: var(--app-fs-sm);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-success);
+  }
+}

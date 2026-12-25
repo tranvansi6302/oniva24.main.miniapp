@@ -42,7 +42,7 @@ const defined = new Map()
 for (const f of files.filter((x) => x.endsWith('.css'))) {
   const t = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
   for (const m of t.matchAll(/\.([a-z][\w-]*)/g)) {
-    if (/^(is-|tone-|homebooking-)/.test(m[1])) continue
+    if (/^(is-|tone-|oniva-)/.test(m[1])) continue
     ;(defined.get(m[1]) ?? defined.set(m[1], new Set()).get(m[1])).add(f)
   }
 }

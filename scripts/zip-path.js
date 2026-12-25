@@ -1,19 +1,19 @@
 /**
  * Nơi đặt file ZIP của mini app: thư mục build CHUNG của workspace (cạnh các thư mục app), mỗi app một thư mục con:
  *   <workspace>/build-miniapps/<main|student|lecture>/<appId>.<dev|prod>-<ddMMyyyyHHmmss>.zip
- * vd. build-miniapps/main/homebooking.main.dev-29112026215800.zip. Mỗi lần `pnpm zip` xoá ZIP cũ của app rồi tạo lại bản dev + prod.
- * Đổi chỗ khác bằng biến môi trường HOMEBOOKING_BUILD_DIR (thay cho <workspace>/build-miniapps).
+ * vd. build-miniapps/main/oniva.main.dev-29112026215800.zip. Mỗi lần `pnpm zip` xoá ZIP cũ của app rồi tạo lại bản dev + prod.
+ * Đổi chỗ khác bằng biến môi trường ONIVA_BUILD_DIR (thay cho <workspace>/build-miniapps).
  */
 import { existsSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 export const VARIANTS = ['dev', 'prod']
 
-/** 'homebooking.main' → 'main' */
-const folderOf = (appId) => appId.replace(/^homebooking./, '')
+/** 'oniva.main' → 'main' */
+const folderOf = (appId) => appId.replace(/^oniva./, '')
 
 export const buildDir = (root, appId) =>
-  join(process.env.HOMEBOOKING_BUILD_DIR ? resolve(process.env.HOMEBOOKING_BUILD_DIR) : resolve(root, '..', 'build-miniapps'), folderOf(appId))
+  join(process.env.ONIVA_BUILD_DIR ? resolve(process.env.ONIVA_BUILD_DIR) : resolve(root, '..', 'build-miniapps'), folderOf(appId))
 
 const pad = (n) => String(n).padStart(2, '0')
 

@@ -11,18 +11,18 @@ import { timestamp, zipPath } from './zip-path.js'
 const ZIP = Buffer.from([0x50, 0x4b, 0x03, 0x04, 0x00, 0xff, 0x80, 0x42])
 
 const createFixture = async (t, { status = 200, response = { isSuccess: true, data: { id: 1 } }, rawResponse } = {}) => {
-  // workspace tạm: <tmp>/homebooking-miniapp-deploy-*/app là thư mục app, build chung nằm ở <tmp>/homebooking-miniapp-deploy-*/build
-  const workspace = await mkdtemp(join(tmpdir(), 'homebooking-miniapp-deploy-'))
+  // workspace tạm: <tmp>/oniva-miniapp-deploy-*/app là thư mục app, build chung nằm ở <tmp>/oniva-miniapp-deploy-*/build
+  const workspace = await mkdtemp(join(tmpdir(), 'oniva-miniapp-deploy-'))
   t.after(async () => {
     // Chỉ xoá thư mục tạm do chính test tạo, đã kiểm tra đường dẫn tuyệt đối.
     assert.equal(dirname(resolve(workspace)), resolve(tmpdir()))
-    assert.ok(basename(workspace).startsWith('homebooking-miniapp-deploy-'))
+    assert.ok(basename(workspace).startsWith('oniva-miniapp-deploy-'))
     await rm(workspace, { recursive: true, force: true })
   })
   const root = join(workspace, 'app')
   await mkdir(root)
   const packagePath = join(root, 'package.json')
-  const original = `${JSON.stringify({ name: 'hb.main', version: '1.0.1', ejsc: { appId: 'homebooking.main' } }, null, 2).replaceAll('\n', '\r\n')}\r\n`
+  const original = `${JSON.stringify({ name: 'oniva.main', version: '1.0.1', atcorp: { appId: 'oniva.main' } }, null, 2).replaceAll('\n', '\r\n')}\r\n`
   await writeFile(packagePath, original)
   const requests = []
   const server = createServer(async (request, reply) => {
@@ -36,7 +36,7 @@ const createFixture = async (t, { status = 200, response = { isSuccess: true, da
   t.after(() => new Promise((done) => server.close(done)))
   const runZip = async () => {
     const pkg = JSON.parse(await readFile(packagePath, 'utf8'))
-    const output = zipPath(root, pkg.ejsc.appId, 'dev', timestamp())
+    const output = zipPath(root, pkg.atcorp.appId, 'dev', timestamp())
     await mkdir(dirname(output), { recursive: true })
     await writeFile(output, ZIP)
   }
@@ -112,7 +112,7 @@ test('gửi đúng endpoint, token thô, changelog, appId và nguyên byte ZIP �
   assert.equal(request.headers.authorization, 'test-token')
   assert.equal(request.headers['content-type'], 'application/json')
   assert.deepEqual(request.body, {
-    appId: 'homebooking.main',
+    appId: 'oniva.main',
     mabVersion: '1.0.2',
     mabChangeLog: 'Sửa lỗi và cập nhật giao diện',
     fileDataBase64: ZIP.toString('base64'),
@@ -120,7 +120,7 @@ test('gửi đúng endpoint, token thô, changelog, appId và nguyên byte ZIP �
   assert.deepEqual(Buffer.from(request.body.fileDataBase64, 'base64'), ZIP)
   assert.equal(JSON.parse(await readFile(fixture.packagePath, 'utf8')).version, '1.0.2')
   assert.equal(dirname(result.zipPath), join(fixture.options.root, '..', 'build-miniapps', 'main'))
-  assert.match(basename(result.zipPath), /^homebooking.main\.dev-\d{14}\.zip$/)
+  assert.match(basename(result.zipPath), /^oniva.main\.dev-\d{14}\.zip$/)
 })
 
 test('dùng version do người nhập sửa cho API và package.json', async (t) => {

@@ -1,0 +1,146 @@
+@layer ui {
+  .ui-post {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-sm);
+    padding: var(--app-space-md) var(--app-gutter) 0;
+    background: var(--app-surface);
+  }
+  .ui-post-head {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-sm);
+  }
+  .ui-post-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: var(--app-radius-full);
+    font-size: var(--app-fs-sm);
+  }
+  .ui-post-avatar.is-small {
+    width: 32px;
+    height: 32px;
+    font-size: var(--app-fs-xs);
+  }
+  .ui-post-who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .ui-post-author {
+    font-size: var(--app-fs-base);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-text-title);
+  }
+  .ui-post-time {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-2xs);
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+  .ui-post.is-hidden {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--app-space-xs);
+  }
+  .ui-post-more {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: var(--app-touch-target);
+    height: var(--app-touch-target);
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--app-text-sub);
+  }
+  .ui-post-option {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-md);
+    width: 100%;
+    min-height: 52px;
+    padding: 0 var(--app-gutter);
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--app-fs-base);
+    color: var(--app-text-title);
+    text-align: left;
+  }
+  .ui-post-option:active {
+    background: var(--app-fill);
+  }
+  .ui-post-text {
+    margin: 0;
+    font-size: var(--app-fs-base);
+    line-height: var(--app-lh-base);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  /* ảnh và khung màu nằm trong lề bài, bo góc */
+  .ui-post > .ui-post-poster,
+  .ui-post > .ui-post-image {
+    border-radius: var(--app-radius-lg);
+    overflow: hidden;
+  }
+  .ui-post > .ui-post-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .ui-post-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--app-radius-full);
+    background: var(--app-button-gradient);
+    color: var(--app-on-accent);
+  }
+  .ui-post-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-xl);
+  }
+  .ui-post-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-xs);
+    min-width: 36px;
+    min-height: var(--app-touch-target);
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--app-fs-sm);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-text-sub);
+  }
+  .ui-post-stat:active {
+    opacity: 0.6;
+  }
+  .ui-post-stat.is-save {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+  .ui-post-stat.is-liked {
+    color: var(--app-primary);
+  }
+  .ui-post-stat.is-liked svg {
+    animation: ui-post-pop 0.3s ease-out;
+  }
+  .ui-post-stat.is-saved {
+    color: var(--app-accent);
+  }
+  @keyframes ui-post-pop {
+    50% {
+      transform: scale(1.35);
+    }
+  }
+}

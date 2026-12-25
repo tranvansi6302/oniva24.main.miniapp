@@ -1,4 +1,4 @@
-import { clearQueries } from 'homebooking-kit/cache/query'
+import { clearQueries } from 'oniva-kit/cache/query'
 
 /**
  * Phiên bản dạng dữ liệu màn hình lưu trong IndexedDB (createQuery). Tăng số này khi DTO / dữ liệu đã map đổi dạng:

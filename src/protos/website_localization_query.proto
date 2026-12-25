@@ -1,0 +1,23 @@
+syntax = "proto3";
+import "result.proto";
+import "google/protobuf/wrappers.proto";
+package WebsiteLocalization;
+
+service WebsiteLocalizationQuery {
+	rpc GetAllWebsiteLocalizationsAcitved(GetAllWebsiteLocalizationsAcitvedRequest) returns (CommonResult);
+	rpc AdminGetAllWebsiteLocalizations(AdminGetAllWebsiteLocalizationsRequest) returns (CommonResult);
+	rpc GetDetailWebsiteLocalization(GetDetailWebsiteLocalizationRequest) returns (CommonResult);
+}
+
+message GetDetailWebsiteLocalizationRequest{
+	google.protobuf.StringValue Id = 1;
+}
+
+message GetAllWebsiteLocalizationsAcitvedRequest {
+	google.protobuf.StringValue Search = 1;
+}
+
+message AdminGetAllWebsiteLocalizationsRequest {
+	google.protobuf.BoolValue IsActived= 1;
+	google.protobuf.StringValue Search = 2;
+}

@@ -4,7 +4,7 @@ import { createEffect } from 'solid-js'
 const scope = (css: string) => css.replace(/(^|[,}\s])html(?=[\s,{>#.:[])/g, '$1:host').replace(/(^|[,}\s])body(?=[\s,{>#.:[])/g, '$1.html-root')
 
 const BASE = `:host{display:block;min-width:0;max-width:100%}
-.html-root{min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box;font-family:var(--homebooking-font-sans)}
+.html-root{min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box;font-family:var(--oniva-font-sans)}
 .html-root *,.html-root *::before,.html-root *::after{box-sizing:border-box}
 .html-root img,.html-root video,.html-root iframe{max-width:100%;height:auto}
 .html-root table{max-width:100%}`

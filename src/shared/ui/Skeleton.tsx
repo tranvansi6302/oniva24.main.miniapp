@@ -1,1 +1,1 @@
-export { Skeleton as default } from 'homebooking-design'
+export { Skeleton as default } from 'oniva-design'

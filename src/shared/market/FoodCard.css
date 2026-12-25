@@ -1,0 +1,81 @@
+@layer ui {
+  .food-card {
+    display: flex;
+    gap: var(--app-space-md);
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+  }
+  .food-card:active {
+    opacity: 0.7;
+  }
+  .food-card-media {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+  }
+  .food-card-art {
+    width: 88px;
+    height: 88px;
+  }
+  .food-card.is-wide {
+    flex: 0 0 220px;
+    flex-direction: column;
+    gap: var(--app-space-sm);
+  }
+  .food-card.is-wide .food-card-art {
+    width: 220px;
+    height: 128px;
+    border-radius: var(--app-radius-xl);
+  }
+  .food-card-eta {
+    position: absolute;
+    bottom: var(--app-space-sm);
+    left: var(--app-space-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-xs);
+    padding: var(--app-space-3xs) var(--app-space-sm);
+    border-radius: var(--app-radius-full);
+    background: var(--app-surface);
+    font-size: var(--app-fs-2xs);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-text-title);
+  }
+  .food-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--app-space-xs);
+    min-width: 0;
+  }
+  .food-card-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--app-fs-base);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-text-title);
+  }
+  .food-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-md);
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+  .food-card-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--app-space-3xs);
+    color: var(--app-star);
+  }
+  .food-card-price {
+    font-size: var(--app-fs-sm);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-primary);
+  }
+}

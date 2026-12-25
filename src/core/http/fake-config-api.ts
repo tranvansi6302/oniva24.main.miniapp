@@ -2,7 +2,7 @@ import icons from './fake-data/config-icon.json'
 import langs from './fake-data/lang.json'
 
 /**
- * API GIẢ cho bản dịch và icon: HomeBooking chưa có backend nên trả JSON mẫu (fake-data/*.json) đúng envelope
+ * API GIẢ cho bản dịch và icon: Oniva chưa có backend nên trả JSON mẫu (fake-data/*.json) đúng envelope
  * `{ statusCode, isSuccess, data }`, sau một độ trễ nhỏ. Chạy được cả trong bản build và Web Worker.
  * Có backend thật: đặt `VITE_CONFIG_API_MOCK=false` rồi khai báo VITE_API_BASE_URL, không phải sửa code.
  */

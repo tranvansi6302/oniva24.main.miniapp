@@ -1,7 +1,7 @@
 import { env } from '@/core/config/env'
-import { createHttpClient, type HttpClient } from 'homebooking-kit/http/http-client'
+import { createHttpClient, type HttpClient } from 'oniva-kit/http/http-client'
 import { fakeConfigFetch } from './fake-config-api'
-import { unwrapEnvelope } from 'homebooking-kit/http/envelope'
+import { unwrapEnvelope } from 'oniva-kit/http/envelope'
 
 /**
  * Client cho API công khai, KHÔNG phụ thuộc phiên đăng nhập, i18n hay DOM: dùng được trong Web Worker

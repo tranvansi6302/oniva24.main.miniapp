@@ -1,4 +1,4 @@
 // Chạy trước mọi file test (vitest.config.ts → setupFiles)
 afterEach(() => {
-  localStorage.clear()
+  if (typeof localStorage !== 'undefined') localStorage.clear()
 })

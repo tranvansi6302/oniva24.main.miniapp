@@ -41,7 +41,9 @@
 
 .screen-footer {
   position: sticky;
-  bottom: var(--homebooking-keyboard, 0px);
+  /* nhãn nổi của ô nhập (z-index 1) không được vẽ đè lên nút ở chân màn */
+  z-index: 2;
+  bottom: 0;
   margin-top: auto;
   padding: var(--app-space-md) var(--app-gutter) calc(var(--app-space-md) + var(--app-safe-bottom));
   background: var(--app-surface);
@@ -57,17 +59,60 @@
   padding: var(--app-space-4xl) var(--app-gutter);
 }
 
-/* Màn có chân dính đáy: báo cho homebooking-design (core/keyboard) biết phần đáy bị nút che, ô đang nhập sẽ dừng phía trên nút */
-.homebooking-nav-scroll:has(.screen-footer) {
-  scroll-padding-bottom: calc(var(--app-button-large-height) + var(--app-space-md) * 2);
-}
-
-/* Bàn phím đang mở: chân màn đã nằm trên bàn phím, bỏ phần chừa cho thanh home */
-html.homebooking-keyboard-open .screen-footer {
-  padding-bottom: var(--app-space-md);
-}
-
 /* chữ nằm giữa cả màn tab, đã trừ thanh trên và thanh tab nổi */
 .screen-state.is-page {
   min-height: calc(100dvh - var(--app-safe-top) - var(--app-nav-bar-height) - var(--app-tabbar-reserve) - var(--app-safe-bottom));
+}
+
+/* Màn chia khối như trang chủ: nền xám rất nhạt, mỗi khối con một dải trắng */
+.screen-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  color: var(--app-text);
+}
+
+.screen-blocks > * {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  padding: var(--app-space-lg) var(--app-gutter);
+  background: var(--app-surface);
+}
+
+/* Chân màn chi tiết: giá bên trái, nút chính bên phải */
+.screen-footer.is-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-lg);
+}
+
+.screen-footer.is-bar button {
+  border-radius: var(--app-radius-full);
+}
+
+/* nội dung ngắn: cột cao hết màn để chân màn (margin-top: auto) vẫn nằm sát đáy */
+.oniva-nav-content:has(> .screen-footer.is-bar) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.screen-footer-info {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--app-space-3xs);
+}
+
+.screen-footer-label {
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+
+.screen-footer-price {
+  font-size: var(--app-fs-lg);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-primary);
 }

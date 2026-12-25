@@ -1,0 +1,39 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "result.proto";
+import "common.proto";
+package BookingCatalogService;
+
+service BookingCatalogServiceQuery {
+  rpc GetAllBookingCatalogServices(GetAllBookingCatalogServicesRequest) returns (CommonResult);
+  rpc GetDetailBookingCatalogService(GetDetailBookingCatalogServiceRequest) returns (CommonResult);
+  rpc AdminGetAllBookingCatalogServices(AdminGetAllBookingCatalogServicesRequest) returns (CommonResult);
+}
+
+message GetAllBookingCatalogServicesRequest {
+      optional PagingOption PagingOption = 1;
+      //repeated OrderByOption OrderBy = 5;
+      optional google.protobuf.Int32Value ServPid = 2;
+      optional google.protobuf.BoolValue IsOnlyChildren = 3;
+      optional google.protobuf.StringValue Search = 4;
+      optional google.protobuf.Int32Value SerType = 5;
+}
+
+message GetDetailBookingCatalogServiceRequest {
+      optional google.protobuf.Int32Value Id = 1;
+}
+
+message AdminGetAllBookingCatalogServicesRequest {
+      optional SkipTakeOption SkipTakeOption = 1;
+      optional PagingOption PagingOption = 2;
+      //repeated FilterOption Filter = 3;
+      //repeated OrderByOption OrderBy = 4;
+      optional google.protobuf.BoolValue IsOnlyChildren = 3;
+      optional google.protobuf.BoolValue IncludeStatistic = 4;
+      //optional string SearchValue = 7;
+      //repeated string SearchFields = 8;
+      optional google.protobuf.Int32Value ServPid = 5;
+      optional google.protobuf.Int32Value IsActived = 6;
+      optional google.protobuf.Int32Value SerType = 7;
+      optional google.protobuf.StringValue Search = 8;
+}

@@ -1,13 +1,17 @@
-# hb.main.miniapp
+# oniva24.main.miniapp
 
-Mini app **HomeBooking Main** chạy trong WebView của SuperApp. SolidJS + TypeScript + Vite, giao diện `homebooking-design`, phần nền `homebooking-kit` (cả hai lấy từ npm).
+Mini app **Oniva Main** chạy trong WebView của SuperApp. SolidJS + TypeScript + Vite, giao diện `oniva-design`, phần nền `oniva-kit` (cả hai lấy từ npm).
 
-|                |                                                                                                     |
-| -------------- | --------------------------------------------------------------------------------------------------- |
-| AppId          | `homebooking.main` (`ejsc.appId` trong `package.json`)                                              |
-| Màn hiện có    | 2 tab: **Trang chủ** và **Cài đặt**, chỉ có chữ ở giữa, chờ thiết kế                                |
-| Bản dịch, icon | API giả `src/core/http/fake-config-api.ts`, dữ liệu mẫu ở `src/core/http/fake-data/` (key `DEMO_…`) |
-| Màu            | xanh rêu `#003F3C`, cam `#F4A263` (`src/app/styles/tokens.css`)                                     |
+|                |                                                                                                                                                             |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AppId          | `oniva.main` (`atcorp.appId` trong `package.json`)                                                                                                          |
+| Màn hiện có    | **Đăng nhập** (số điện thoại + mật khẩu, `src/features/auth`) khi chưa có phiên; sau đó 2 tab **Trang chủ** và **Cài đặt**, chỉ có chữ ở giữa, chờ thiết kế |
+| Bản dịch, icon | API giả `src/core/http/fake-config-api.ts`, dữ liệu mẫu ở `src/core/http/fake-data/` (key `DEMO_…`)                                                         |
+| Màu            | đỏ chủ đạo `#E11D2E`, cam `#FF5A3D`, vàng cam `#FFC107`, đen `#111111` (`src/app/styles/tokens.css`)                                                        |
+
+## Đăng nhập thử
+
+Chạy `pnpm dev:mock` rồi đăng nhập bằng số điện thoại `0900000000`, mật khẩu `123456` (mock ở `src/features/auth/mock.ts`). Có backend thì gọi `POST /auth/login` (`src/features/auth/api.ts`, body `{ phone, password }`; hợp đồng thật chưa chốt nên cần chỉnh khi có backend).
 
 ## Chạy
 
@@ -34,7 +38,7 @@ pnpm dev               # http://localhost:6312
 | Biến                   | Ý nghĩa                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------ |
 | `VITE_APP_NAME`        | Tên hiển thị                                                                   |
-| `VITE_API_BASE_URL`    | Gốc API. **Đang là địa chỉ giả**, chờ backend HomeBooking                      |
+| `VITE_API_BASE_URL`    | Gốc API. **Đang là địa chỉ giả**, chờ backend Oniva                            |
 | `VITE_CONFIG_API_MOCK` | `true` (mặc định): bản dịch và icon lấy từ API giả. Có backend thì đặt `false` |
 
 ## Cấu trúc
@@ -47,8 +51,8 @@ src/
 └── shared/     component dùng chung
 ```
 
-Quy tắc code đầy đủ: `CLAUDE.md` và skill `homebooking-standards` (các thư mục skill chỉ nằm trên máy, không commit).
+Quy tắc code đầy đủ: `CLAUDE.md` và skill `oniva-standards` (các thư mục skill chỉ nằm trên máy, không commit).
 
 ## Thư viện core
 
-`homebooking-design` và `homebooking-kit` publish từ repo `hb.core` (không nằm trên git). Cần bản mới thì nâng version trong `package.json` rồi `pnpm install`.
+`oniva-design` và `oniva-kit` publish từ repo `oniva24.core` (không nằm trên git). Cần bản mới thì nâng version trong `package.json` rồi `pnpm install`.

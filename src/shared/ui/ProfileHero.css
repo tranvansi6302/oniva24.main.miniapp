@@ -1,0 +1,99 @@
+@layer ui {
+  .ui-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ảnh nền phủ cả vùng dưới nút quay lại và tai thỏ: lớp ảnh kéo ngược lên khỏi dải */
+  .ui-hero-cover {
+    position: relative;
+    align-self: stretch;
+    height: 72px;
+  }
+
+  .ui-hero-cover::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * (var(--app-safe-top) + var(--app-nav-bar-height))) 0 0;
+    background: url('https://aws-oniva24.s3.ap-southeast-1.amazonaws.com/assets/images/COMMON_PROFILE_HERO_BG_M.webp') center / cover no-repeat;
+  }
+
+  .ui-hero-media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 88px;
+    height: 88px;
+    margin-top: -48px;
+    overflow: hidden;
+    border: 4px solid var(--app-surface);
+    border-radius: var(--app-radius-full);
+    background: var(--app-surface);
+  }
+
+  .ui-hero-media > * {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--app-radius-full);
+    object-fit: cover;
+    font-size: var(--app-fs-xl);
+  }
+
+  .ui-hero-title {
+    margin: var(--app-space-md) 0 0;
+    padding: 0 var(--app-gutter);
+    overflow-wrap: anywhere;
+    font-size: var(--app-fs-lg);
+    font-weight: var(--app-fw-semibold);
+    line-height: var(--app-lh-tight);
+    color: var(--app-text-title);
+  }
+
+  .ui-hero-sub {
+    margin: var(--app-space-2xs) 0 0;
+    padding: 0 var(--app-gutter);
+    font-size: var(--app-fs-sm);
+    line-height: var(--app-lh-snug);
+    color: var(--app-text-sub);
+  }
+
+  /* hàng 3 ô thông tin trên nền nhạt */
+  .ui-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--app-space-md) 0;
+    border-radius: var(--app-radius-md);
+    background: var(--app-fill);
+  }
+
+  .ui-fact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--app-space-2xs);
+    padding: 0 var(--app-space-xs);
+    text-align: center;
+  }
+
+  .ui-fact + .ui-fact {
+    border-left: 1px solid var(--app-surface);
+  }
+
+  .ui-fact-value {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-2xs);
+    font-size: var(--app-fs-base);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-text-title);
+  }
+
+  .ui-fact-label {
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+}

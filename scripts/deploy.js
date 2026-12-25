@@ -103,8 +103,8 @@ export const deployMiniApp = async ({ root = ROOT, version, changeLog, token, ap
   const packagePath = join(root, 'package.json')
   const original = await readFile(packagePath, 'utf8')
   const pkg = JSON.parse(original)
-  const appId = pkg.ejsc?.appId
-  if (typeof appId !== 'string' || !/^[a-zA-Z0-9][\w.-]*$/.test(appId)) throw new Error('Cần khai báo ejsc.appId hợp lệ trong package.json.')
+  const appId = pkg.atcorp?.appId
+  if (typeof appId !== 'string' || !/^[a-zA-Z0-9][\w.-]*$/.test(appId)) throw new Error('Cần khai báo atcorp.appId hợp lệ trong package.json.')
   const newline = original.includes('\r\n') ? '\r\n' : '\n'
   const updated = `${JSON.stringify({ ...pkg, version }, null, 2).replaceAll('\n', newline)}${newline}`
   signal?.throwIfAborted()
@@ -183,7 +183,7 @@ const main = async () => {
   if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error('Chạy pnpm deploy:miniapp trong terminal tương tác để nhập version, changelog và token.')
   const pkg = JSON.parse(await readFile(join(ROOT, 'package.json'), 'utf8'))
   const apiBaseUrl = loadEnv('production', ROOT, 'VITE_').VITE_API_BASE_URL
-  console.log(`\nApp ID: ${pkg.ejsc?.appId}\nVersion hiện tại: ${pkg.version}\nAPI: ${getEndpoint(apiBaseUrl)}\n`)
+  console.log(`\nApp ID: ${pkg.atcorp?.appId}\nVersion hiện tại: ${pkg.version}\nAPI: ${getEndpoint(apiBaseUrl)}\n`)
   const controller = new AbortController()
   const abort = () => controller.abort()
   process.once('SIGINT', abort)

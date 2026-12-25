@@ -1,0 +1,41 @@
+/* nhãn loại đơn + ảnh đầu màn gửi xong */
+.order-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-xs);
+  align-self: flex-start;
+  padding: var(--app-space-2xs) var(--app-space-sm);
+  border-radius: var(--app-radius-full);
+  font-size: var(--app-fs-xs);
+  font-weight: var(--app-fw-semibold);
+}
+.order-badge.is-primary {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+.order-badge.is-accent {
+  color: var(--app-accent-strong);
+  background: var(--app-accent-soft);
+}
+.order-badge.is-warning {
+  color: var(--app-warning);
+  background: var(--app-fill);
+}
+.order-badge.is-success {
+  color: var(--app-success);
+  background: var(--app-success-soft);
+}
+.order-badge.is-info {
+  color: var(--app-info);
+  background: var(--app-info-soft);
+}
+.order-hero {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: calc(var(--app-safe-top) + 190px);
+  object-fit: cover;
+  object-position: right bottom;
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent);
+  mask-image: linear-gradient(to bottom, black 65%, transparent);
+}

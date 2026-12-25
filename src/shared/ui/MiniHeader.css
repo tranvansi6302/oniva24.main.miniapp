@@ -1,0 +1,64 @@
+@layer ui {
+  .ui-mini-head {
+    /* ô tìm trong thanh gọn thấp hơn ô ở đầu trang */
+    --app-search-height: 32px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-sm);
+    min-height: 48px;
+    box-sizing: content-box;
+    padding: var(--app-safe-top) var(--app-gutter) 0;
+    border-bottom: 1px solid var(--app-border);
+    background: var(--app-surface);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.16s ease,
+      visibility 0.16s;
+  }
+
+  .ui-mini-head.is-shown {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .ui-mini-head-grow {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-mini-head-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--app-fs-base);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-text-title);
+  }
+
+  .ui-mini-head-search {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-sm);
+    height: var(--app-search-height);
+    padding: 0 var(--app-space-md);
+    border: 0;
+    border-radius: var(--app-radius-full);
+    background: var(--app-fill);
+    font: inherit;
+    font-size: var(--app-fs-sm);
+    color: var(--app-text-sub);
+    text-align: left;
+  }
+
+  .ui-mini-head > .app-screen-header-back {
+    margin-left: calc(-1 * var(--app-space-sm));
+  }
+}

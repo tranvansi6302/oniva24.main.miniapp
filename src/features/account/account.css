@@ -1,0 +1,991 @@
+/* ---- chung ---- */
+.account-state-image {
+  width: 160px;
+  height: auto;
+}
+
+/* hai ô nhập cạnh nhau (họ / tên, giới tính / ngày sinh) */
+.account-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--app-space-md);
+  align-items: start;
+}
+
+.account-empty-text {
+  margin: 0;
+  padding: var(--app-space-2xl) var(--app-space-lg);
+  text-align: center;
+  font-size: var(--app-fs-sm);
+  color: var(--app-text-sub);
+}
+.account-empty-text.is-boxed {
+  border: 1px dashed var(--app-border);
+  border-radius: var(--app-card-radius);
+  background: var(--app-surface);
+}
+
+/* ---- tab Tài khoản ---- */
+.account {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--app-tabbar-reserve) - var(--app-safe-bottom));
+  background: var(--app-section-bg);
+  color: var(--app-text);
+}
+
+.oniva-nav-page:has(.account),
+.oniva-tab-page:has(.account) {
+  background: var(--app-section-bg);
+}
+
+.account-hero {
+  position: relative;
+  margin-top: calc((var(--app-safe-top) + 44px) * -1);
+  padding-top: calc(var(--app-safe-top) + var(--app-space-lg));
+  padding-bottom: var(--app-space-2xl);
+  overflow: hidden;
+}
+
+/* cùng ảnh nền với đầu trang chủ, mờ dần vào nền xám bên dưới */
+.account-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://aws-oniva24.s3.ap-southeast-1.amazonaws.com/assets/images/COMMON_HEADER_BG_M.webp') right bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+.account-hero > * {
+  position: relative;
+}
+
+/* Hồ sơ đặt giữa màn, nền đầu trang chuyển nhẹ xuống xám. */
+.account-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-space-md);
+  padding: var(--app-space-sm) var(--app-gutter);
+  text-align: center;
+}
+
+.account-user-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+  min-width: 0;
+}
+
+.account-user-name {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--app-fs-2xl);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+.account-user-check {
+  margin-left: var(--app-space-2xs);
+  vertical-align: text-bottom;
+  fill: var(--app-primary);
+  stroke: var(--app-surface);
+}
+
+.account-user-sub {
+  margin: 0;
+  font-size: var(--app-fs-sm);
+  color: var(--app-text-sub);
+}
+
+.account-hero-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--app-space-md);
+  padding: var(--app-space-lg) var(--app-gutter) 0;
+}
+
+.account-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-2xl);
+  padding: 0 var(--app-gutter) var(--app-space-4xl);
+}
+
+.account-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+}
+
+.account-section-title {
+  margin: 0;
+  padding-inline: var(--app-space-2xs);
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-medium);
+  color: var(--app-text-sub);
+}
+
+/* Nhóm menu nền trắng, không viền, không bóng; icon nét màu thương hiệu. */
+.account-menu {
+  /* một khoảng đệm cho cả 4 phía của mỗi dòng (trái, phải, trên, dưới); đổi ở đây là đổi cả khung */
+  --account-menu-pad: var(--app-space-sm);
+
+  margin-bottom: 0;
+}
+
+/* trái: từ mép khung tới ô icon; phải: từ mũi tên tới mép khung; trên / dưới: quanh ô icon (đường kẻ nằm giữa hai dòng) */
+.account-menu .oniva-list-cell {
+  min-height: var(--app-touch-target);
+  gap: var(--app-space-lg);
+  padding-left: var(--account-menu-pad);
+}
+
+.account-menu .oniva-list-main {
+  min-height: 0;
+  padding-right: var(--account-menu-pad);
+}
+
+.account-menu .account-menu-icon {
+  margin-block: var(--account-menu-pad);
+}
+
+.account-menu .oniva-list-group {
+  border: 0;
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  box-shadow: none;
+}
+
+.account-menu .oniva-list-text {
+  padding-block: var(--app-space-md);
+}
+
+.account-menu .oniva-list-label {
+  font-size: var(--app-fs-base);
+  font-weight: var(--app-fw-regular);
+}
+
+.account-menu .oniva-list-value {
+  font-size: var(--app-fs-md);
+  font-weight: var(--app-fw-medium);
+  color: var(--app-text-sub);
+}
+
+.account-menu-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--app-space-4xl);
+  height: var(--app-space-4xl);
+  border-radius: var(--app-radius-md);
+  background: transparent;
+  color: var(--app-primary);
+}
+
+.account-logout .oniva-list-label {
+  color: var(--app-primary);
+}
+
+.account-sheet-list {
+  margin: 0 var(--app-gutter) var(--app-space-2xl);
+}
+
+.account-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+}
+
+/* Xoá tài khoản: dòng phụ gọn bên dưới đăng xuất. */
+.account-version {
+  margin: 0;
+  text-align: center;
+  font-size: var(--app-fs-sm);
+  color: var(--app-text-sub);
+}
+
+/* ---- thông tin cá nhân ---- */
+.account-profile,
+.account-otp,
+.account-password,
+.account-address-book {
+  gap: var(--app-space-lg);
+}
+
+.screen.account-profile {
+  gap: var(--app-space-sm);
+  padding: 0 0 var(--app-space-lg);
+}
+
+.account-profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-xl);
+  padding: var(--app-space-lg) var(--app-gutter) var(--app-space-xl);
+  background: var(--app-surface);
+}
+
+.account-profile-heading {
+  margin: 0 0 var(--app-space-2xs);
+  font-size: var(--app-fs-md);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+.account-contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-md);
+  min-height: var(--app-touch-target);
+}
+
+.account-profile .account-contact-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--app-radius-full);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.account-contact-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+  min-width: 0;
+}
+
+.account-contact-copy .account-field-label {
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+
+.account-contact-data {
+  font-size: var(--app-fs-base);
+  color: var(--app-text-title);
+  overflow-wrap: anywhere;
+}
+
+.account-contact-item .app-link-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-2xs);
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-medium);
+}
+
+.account-no-count .oniva-field-count {
+  display: none;
+}
+
+.oniva-nav-page:has(.account-password),
+.oniva-nav-page:has(.account-address-book) {
+  background: var(--app-surface);
+}
+
+/* đầu trang dùng cùng ảnh nền với trang Tài khoản, mờ dần xuống */
+.app-screen-header.account-profile-header .app-screen-header-bg {
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+.app-screen-header.account-profile-header .app-screen-header-extra {
+  padding-bottom: var(--app-space-sm);
+}
+
+.account-avatar-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-space-xs);
+}
+
+.account-avatar-button {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0;
+  border: 4px solid var(--app-surface);
+  border-radius: var(--app-radius-full);
+  background: var(--app-surface);
+  line-height: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.account-avatar-button:disabled {
+  opacity: 0.6;
+}
+
+.account-avatar-camera {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--app-surface);
+  border-radius: var(--app-radius-full);
+  background: var(--app-primary);
+  color: var(--app-on-accent);
+}
+
+.account-avatar-name {
+  font-size: var(--app-fs-lg);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+.account-avatar-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  padding: var(--app-space-sm) var(--app-gutter) var(--app-space-lg);
+}
+
+.account-avatar-option {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-md);
+  min-height: var(--app-touch-target);
+  padding: var(--app-space-sm) var(--app-space-lg);
+  border: 0;
+  border-radius: var(--app-radius-full);
+  background: var(--app-fill);
+  font: inherit;
+  font-size: var(--app-fs-base);
+  color: var(--app-text-title);
+  text-align: left;
+}
+
+.account-avatar-option:active {
+  opacity: 0.7;
+}
+
+.account-avatar-option.is-danger {
+  color: var(--app-primary);
+}
+
+.account-avatar-rule {
+  margin: var(--app-space-xs) 0 0;
+  font-size: var(--app-fs-xs);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text-sub);
+  text-align: center;
+}
+
+.account-address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-field-label-gap);
+}
+
+.account-field-label {
+  font-size: var(--app-field-label-fs);
+  font-weight: var(--app-field-label-fw);
+  line-height: var(--app-field-label-lh);
+  color: var(--app-field-label-color);
+}
+
+.account-profile .account-contact-item + .account-contact-item {
+  padding-top: var(--app-space-md);
+  border-top: 1px solid var(--app-border);
+}
+
+/* màn Thông tin cá nhân: mỗi khối là dải trắng, cách nhau bằng dải xám (như trang chủ) */
+.oniva-nav-page:has(.account-profile) {
+  background: var(--app-section-bg);
+}
+
+.account-profile .app-link-button {
+  color: var(--app-primary);
+}
+
+/* ---- đổi email / số điện thoại ---- */
+.account-otp-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-xs);
+  text-align: center;
+}
+
+.account-form-icon {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--app-space-sm);
+  border-radius: var(--app-radius-full);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.account-otp-title {
+  margin: 0;
+  font-size: var(--app-fs-2xl);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+/* màn đổi email / số điện thoại: nền trắng, cùng kiểu với các màn đăng nhập */
+.oniva-nav-page:has(.account-otp) {
+  background: var(--app-surface);
+}
+
+.account-otp-desc {
+  margin: 0;
+  font-size: var(--app-fs-md);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text-sub);
+}
+.account-otp-desc strong {
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+.account-otp-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  text-align: center;
+}
+
+.account-otp-label {
+  font-size: var(--app-field-label-fs);
+  font-weight: var(--app-field-label-fw);
+  color: var(--app-field-label-color);
+}
+
+.account-otp-error {
+  font-size: var(--app-field-message-fs);
+  color: var(--app-danger);
+}
+
+.account-otp-resend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-space-xs);
+  font-size: var(--app-fs-base);
+  color: var(--app-text-sub);
+}
+
+.account-otp-wait {
+  color: var(--app-placeholder);
+}
+
+/* ---- sổ địa chỉ ---- */
+.account-address-book {
+  gap: var(--app-space-lg);
+}
+
+.account-address-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-card-gap);
+}
+
+.account-address-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+}
+
+.account-address-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+}
+
+.account-address-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+}
+
+.account-address-card-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--app-title-item-fs);
+  font-weight: var(--app-title-item-fw);
+  color: var(--app-text-title);
+}
+
+.account-address-card-note {
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+
+.account-address-card-text {
+  font-size: var(--app-fs-sm);
+  line-height: var(--app-lh-base);
+  color: var(--app-text);
+}
+
+.account-address-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--app-space-lg);
+  padding-top: var(--app-space-sm);
+  border-top: 1px solid var(--app-border);
+}
+
+.account-address-card-sep {
+  color: var(--app-border);
+}
+
+.account-security {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--app-space-md);
+  padding: var(--app-card-padding);
+  border-radius: var(--app-card-radius);
+  background: var(--app-success-soft);
+  color: var(--app-success);
+}
+.account-security > svg {
+  flex-shrink: 0;
+}
+
+.account-security-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+}
+
+.account-security-title {
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+.account-security-desc {
+  font-size: var(--app-fs-xs);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text-sub);
+}
+
+/* ---- trung tâm trợ giúp ---- */
+.account-help {
+  gap: var(--app-space-lg);
+}
+
+.account-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+}
+
+.account-contact-title {
+  font-size: var(--app-title-card-fs);
+  font-weight: var(--app-title-card-fw);
+  color: var(--app-text-title);
+}
+
+.account-contact-row {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-md);
+  width: 100%;
+  padding: var(--app-space-md);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-fill);
+  font: inherit;
+  text-align: left;
+  color: var(--app-text-sub);
+}
+.account-contact-row.is-hotline {
+  border-color: transparent;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.account-contact-row.is-hotline:active {
+  opacity: 0.7;
+}
+.account-contact-row.is-email {
+  border-color: transparent;
+  background: var(--app-info-soft);
+  color: var(--app-info);
+}
+
+.account-contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--app-radius-full);
+  background: var(--app-surface);
+}
+
+.account-contact-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3xs);
+}
+
+.account-contact-label {
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+
+.account-contact-value {
+  font-size: var(--app-fs-base);
+  font-weight: var(--app-fw-bold);
+  overflow-wrap: anywhere;
+}
+.account-contact-row:not(.is-hotline) .account-contact-value {
+  color: var(--app-text-title);
+}
+
+.account-contact-text {
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-medium);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text-title);
+}
+
+.account-contact-hours {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+  padding-top: var(--app-space-sm);
+  border-top: 1px solid var(--app-border);
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+
+.account-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+}
+
+.account-faq {
+  border-radius: var(--app-card-radius);
+  background: var(--app-surface);
+  overflow: hidden;
+}
+
+.account-faq-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--app-space-sm);
+  width: 100%;
+  padding: var(--app-space-md) var(--app-card-padding);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--app-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.account-faq-head:active {
+  background: var(--app-fill);
+}
+
+.account-faq-question {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-semibold);
+  line-height: var(--app-lh-snug);
+  color: var(--app-text-title);
+}
+
+.account-faq-chevron {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--app-text-sub);
+  transition: transform 0.2s ease;
+}
+.account-faq.is-open .account-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.account-faq-answer {
+  margin: 0;
+  padding: var(--app-space-md) var(--app-card-padding) var(--app-card-padding);
+  border-top: 1px solid var(--app-border);
+  font-size: var(--app-fs-sm);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text-sub);
+}
+
+/* ---- điều khoản & chính sách ---- */
+.account-policy {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.account-policy-article {
+  padding: var(--app-space-lg) var(--app-gutter) var(--app-space-2xl);
+  background: var(--app-surface);
+}
+
+.account-policy-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+}
+
+.account-policy-updated {
+  font-size: var(--app-fs-xs);
+  color: var(--app-text-sub);
+}
+
+.account-policy-section {
+  margin-top: var(--app-space-xl);
+}
+
+.account-policy-section-title {
+  margin: 0;
+  font-size: var(--app-fs-md);
+  font-weight: var(--app-fw-semibold);
+  line-height: var(--app-lh-snug);
+  color: var(--app-text-title);
+}
+
+.account-policy-text {
+  margin: var(--app-space-sm) 0 0;
+  font-size: var(--app-fs-sm);
+  line-height: var(--app-lh-loose);
+  color: var(--app-text);
+}
+
+.account-policy-sub {
+  margin-top: var(--app-space-md);
+}
+.account-policy-sub > .account-policy-text {
+  margin-top: var(--app-space-2xs);
+}
+
+.account-policy-sub-title {
+  margin: 0;
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+.account-policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-xs);
+  margin: var(--app-space-sm) 0 0;
+  padding-left: var(--app-space-xl);
+  font-size: var(--app-fs-sm);
+  line-height: var(--app-lh-loose);
+  color: var(--app-text);
+}
+
+.account-policy-contact {
+  margin: var(--app-space-sm) 0 0;
+  font-size: var(--app-fs-sm);
+  line-height: var(--app-lh-loose);
+  color: var(--app-text);
+}
+
+.account-policy-contact dt {
+  margin-top: var(--app-space-sm);
+  color: var(--app-text-sub);
+}
+
+.account-policy-contact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-policy-thanks {
+  margin-top: var(--app-space-xl);
+}
+
+/* ---- thông báo ---- */
+.account-notices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  margin: 0;
+  padding: var(--app-space-md) var(--app-gutter);
+  list-style: none;
+}
+.account-notice {
+  display: flex;
+  gap: var(--app-space-md);
+  width: 100%;
+  padding: var(--app-space-md);
+  border: 0;
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  text-align: left;
+  cursor: pointer;
+}
+.account-notice-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--app-radius-full);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+.account-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+  min-width: 0;
+}
+.account-notice-title {
+  font-size: var(--app-fs-base);
+  font-weight: var(--app-fw-medium);
+  color: var(--app-text-title);
+}
+.account-notice-desc {
+  font-size: var(--app-fs-sm);
+  line-height: var(--app-lh-snug);
+  color: var(--app-text);
+}
+.account-notice-time {
+  font-size: var(--app-fs-sm);
+  color: var(--app-text-sub);
+}
+
+/* đổi email / số điện thoại: ô nhập cao như màn đăng nhập */
+.account-otp {
+  --app-field-height: 44px;
+}
+.screen.account-otp {
+  padding-top: var(--app-space-4xl);
+}
+
+/* điều khoản chưa có nội dung */
+.account-terms-empty {
+  margin: var(--app-space-3xl) 0 0;
+  text-align: center;
+  font-size: var(--app-fs-base);
+  color: var(--app-text-sub);
+}
+
+/* Bước cuối xoá tài khoản: nội dung giữa, hai nút nằm đáy màn */
+/* cột cao hết màn để hai nút nằm sát đáy */
+.oniva-nav-content:has(> .account-remove) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.account-remove {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--app-space-xl) var(--app-space-lg) calc(var(--app-space-2xl) + env(safe-area-inset-bottom));
+}
+
+.account-remove-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.account-remove-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--app-radius-full);
+  background: var(--app-danger-soft);
+  color: var(--app-danger);
+}
+
+.account-remove-title {
+  margin: var(--app-space-xl) 0 var(--app-space-sm);
+  font-size: var(--app-title-screen-fs);
+  color: var(--app-text-title);
+}
+
+.account-remove-sub {
+  margin: 0;
+  font-size: var(--app-fs-md);
+  line-height: var(--app-lh-base);
+  color: var(--app-text-sub);
+}
+
+.account-remove-points {
+  width: 100%;
+  box-sizing: border-box;
+  margin: var(--app-space-2xl) 0 0;
+  padding: var(--app-space-2xs) var(--app-space-lg);
+  list-style: none;
+  border-radius: var(--app-radius-lg);
+  background: var(--app-fill);
+  text-align: left;
+}
+
+.account-remove-points li {
+  display: flex;
+  gap: var(--app-space-md);
+  padding: var(--app-space-md) 0;
+  font-size: var(--app-fs-md);
+  line-height: var(--app-lh-base);
+  color: var(--app-text);
+}
+
+.account-remove-points li + li {
+  border-top: 1px solid var(--app-border);
+}
+
+.account-remove-points svg {
+  flex-shrink: 0;
+  color: var(--app-danger);
+}
+
+.account-remove-warn {
+  margin: var(--app-space-lg) 0 0;
+  font-size: var(--app-fs-sm);
+  color: var(--app-danger);
+}
+
+.account-remove-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  padding-top: var(--app-space-xl);
+}
+
+.account-form-art {
+  align-self: center;
+  width: 92px;
+  height: 92px;
+  margin-bottom: var(--app-space-sm);
+  object-fit: contain;
+}

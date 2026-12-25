@@ -1,0 +1,28 @@
+@layer ui {
+  /* logo nền trong suốt vẫn rõ trên nền màu */
+  .ui-avatar-photo {
+    background: var(--app-surface);
+  }
+
+  .ui-initials {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--app-button-gradient);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-on-accent);
+  }
+
+  .ui-initials.is-tone-1 {
+    background: linear-gradient(135deg, var(--app-accent), var(--app-brand-yellow));
+  }
+
+  .ui-initials.is-tone-2 {
+    background: linear-gradient(135deg, var(--app-primary-strong), var(--app-accent));
+  }
+
+  .ui-initials.is-tone-3 {
+    background: var(--app-primary-strong);
+  }
+}

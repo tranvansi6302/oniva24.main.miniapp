@@ -1,1 +1,1 @@
-export { InfiniteList as default } from 'homebooking-design'
+export { InfiniteList as default } from 'oniva-design'

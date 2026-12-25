@@ -1,6 +1,6 @@
 /* Nút: ba cỡ large, medium, small. Số đo lấy từ tokens.css */
 @layer ui {
-  .homebooking-button-large {
+  .oniva-button-large {
     height: var(--app-button-large-height);
     padding: 0 var(--app-button-large-padding);
     border-radius: var(--app-button-large-radius);
@@ -8,7 +8,7 @@
     font-weight: var(--app-button-large-fw);
   }
 
-  .homebooking-button-medium {
+  .oniva-button-medium {
     height: var(--app-button-medium-height);
     padding: 0 var(--app-button-medium-padding);
     border-radius: var(--app-button-medium-radius);
@@ -16,7 +16,7 @@
     font-weight: var(--app-button-medium-fw);
   }
 
-  .homebooking-button-small {
+  .oniva-button-small {
     height: var(--app-button-small-height);
     padding: 0 var(--app-button-small-padding);
     border-radius: var(--app-button-small-radius);
@@ -24,12 +24,17 @@
     font-weight: var(--app-button-small-fw);
   }
 
-  .homebooking-button-gray {
+  .oniva-button-gray {
     color: var(--app-text-title);
   }
 
   /* Cụm nút ở sheet, chân màn */
   /* Cụm nút trong sheet: nút phụ bên trái 1 phần, nút chính bên phải 2 phần, cách 10 */
+  /* bo tròn hẳn hai đầu */
+  .oniva-button.app-button-pill {
+    border-radius: var(--app-radius-full);
+  }
+
   .app-actions {
     display: grid;
     grid-template-columns: 1fr 2fr;
@@ -53,7 +58,7 @@
     gap: var(--app-space-md);
   }
 
-  .app-actions-row > .homebooking-button-block {
+  .app-actions-row > .oniva-button-block {
     flex: 1;
     width: auto;
   }
@@ -61,17 +66,40 @@
 
 /* Kiểu viền (variant="outline"): nền trong suốt, viền + chữ theo màu tone */
 @layer ui {
-  .app-button-outline.homebooking-button-plain {
-    box-shadow: inset 0 0 0 var(--app-button-outline-width) var(--homebooking-button-color);
+  .app-button-outline.oniva-button-plain {
+    box-shadow: inset 0 0 0 var(--app-button-outline-width) var(--oniva-button-color);
   }
 
   /* viền trung tính: nhẹ và nhạt, không dùng màu chữ đậm làm viền */
-  .app-button-outline.is-neutral.homebooking-button-plain {
+  .app-button-outline.is-neutral.oniva-button-plain {
     box-shadow: inset 0 0 0 var(--app-button-outline-width) var(--app-border);
   }
 
   /* icon phải (iconRight) cách chữ một khoảng như icon trái */
-  .app-button-icon-right .homebooking-button-content {
+  .app-button-icon-right .oniva-button-content {
     gap: var(--app-space-xs);
+  }
+}
+
+/* Nút nền dải màu thương hiệu (prop gradient): chữ trắng, nhấn thì tối đi nhẹ */
+@layer ui {
+  .app-button-gradient.oniva-button-filled {
+    background: var(--app-button-gradient);
+    color: var(--app-on-accent);
+  }
+
+  .app-button-gradient.oniva-button-filled:active:not(:disabled) {
+    filter: brightness(0.92);
+  }
+
+  .app-button-gradient.oniva-button-filled:disabled {
+    opacity: 0.6;
+  }
+}
+
+@layer ui {
+  .app-button-round {
+    border-radius: var(--app-radius-full);
+    padding-inline: var(--app-space-xl);
   }
 }

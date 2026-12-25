@@ -1,0 +1,42 @@
+.community-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  min-height: 100%;
+  padding-bottom: calc(var(--app-safe-bottom) + 80px);
+  background: var(--app-section-bg);
+}
+.community-deco {
+  position: absolute;
+  display: flex;
+  color: var(--app-primary);
+  opacity: 0.24;
+}
+/* màn Bài viết đã lưu: không cần chừa chỗ cho thanh tab */
+.community-feed.is-saved {
+  padding-top: var(--app-space-2);
+  padding-bottom: var(--app-safe-bottom, 0px);
+}
+
+/* iPad ngang: bảng tin chia 2 cột */
+@media (min-width: 900px) {
+  .community-feed {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    align-items: start;
+    gap: var(--app-space-md);
+    padding-inline: max(var(--app-gutter), calc((100% - 1080px) / 2));
+  }
+  .community-feed > :not(.ui-post) {
+    grid-column: 1 / -1;
+  }
+  .community-feed > .ui-post {
+    border-radius: var(--app-radius-xl);
+  }
+  .community-feed > .ui-post > .ui-post-image {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ai xem được bài: icon + chữ nhỏ dưới tên */

@@ -5,7 +5,7 @@
  *   pnpm gen screen <tên-feature> <TênScreen>      features/<tên>/screens/<TênScreen>.tsx (+ in đoạn khai báo route)
  *   pnpm gen component <tên-feature|ui> <Tên>      features/<tên>/components/<Tên>.tsx hoặc shared/ui/<Tên>.tsx + .css
  *
- * Không ghi đè file đã có. Sinh xong nhớ: khai báo route trong src/app/routes.tsx, thêm key i18n vào vi.json + en.json.
+ * Không ghi đè file đã có. Sinh xong nhớ: khai báo route trong src/app/routes.tsx, thêm key i18n vào locales/lang.json.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
@@ -51,11 +51,11 @@ const addI18n = (entries) => {
 
 const screenTemplate = (feature, name) => `
 import { createResource, Match, Switch } from 'solid-js'
-import { afterTransition } from 'homebooking-design'
+import { afterTransition } from 'oniva-design'
 import Button from '@/shared/ui/Button'
 import EmptyState from '@/shared/ui/EmptyState'
 import TextSkeleton from '@/shared/ui/TextSkeleton'
-import { errorMessage } from 'homebooking-kit/http/http-error'
+import { errorMessage } from 'oniva-kit/http/http-error'
 import { t } from '@/core/i18n/i18n'
 import '@/shared/styles/screen.css'
 import '@/features/${feature}/${feature}.css'
@@ -119,7 +119,7 @@ export type ${P} = {
     join(dir, 'api.ts'),
     `
 import { api } from '@/core/http/api'
-import { toPaged, type PageParams, type Paged, type RawPaged } from 'homebooking-kit/http/types'
+import { toPaged, type PageParams, type Paged, type RawPaged } from 'oniva-kit/http/types'
 import type { ${P}, ${P}Dto } from '@/features/${a}/types'
 
 export const ${a.replace(/-/g, '_').toUpperCase()}_PAGE_SIZE = 20
@@ -154,7 +154,7 @@ describe('to${P}', () => {
   write(
     join(dir, 'mock.ts'),
     `
-import { defineMocks, mockError } from 'homebooking-kit/http/mock'
+import { defineMocks, mockError } from 'oniva-kit/http/mock'
 import type { ${P}Dto } from '@/features/${a}/types'
 
 const ITEMS: ${P}Dto[] = Array.from({ length: 35 }, (_, i) => ({ id: i + 1, name: \`${P} \${i + 1}\`, createdAt: new Date(Date.now() - i * 86400_000).toISOString() }))
@@ -211,9 +211,9 @@ import Button from '@/shared/ui/Button'
 import EmptyState from '@/shared/ui/EmptyState'
 import InfiniteList from '@/shared/ui/InfiniteList'
 import SkeletonList from '@/shared/ui/SkeletonList'
-import { createPaged } from 'homebooking-kit/utils/paged'
-import { formatDate } from 'homebooking-kit/utils/date'
-import { errorMessage } from 'homebooking-kit/http/http-error'
+import { createPaged } from 'oniva-kit/utils/paged'
+import { formatDate } from 'oniva-kit/utils/date'
+import { errorMessage } from 'oniva-kit/http/http-error'
 import { t } from '@/core/i18n/i18n'
 import { ${a.replace(/-/g, '_').toUpperCase()}_PAGE_SIZE, list${P} } from '@/features/${a}/api'
 import '@/shared/styles/screen.css'
@@ -279,7 +279,7 @@ import { defineMenu } from '@/app/shell/menu-item'
 export default defineMenu({
   id: '${a}',
   titleKey: '${c}.title',
-  icon: 'grid', // TODO: chọn icon trong homebooking-design (src/icons)
+  icon: 'grid', // TODO: chọn icon trong oniva-design (src/icons)
   order: 100,
   // permission: '${a}.view',
   open: () => routes.${c}List(),
@@ -292,7 +292,7 @@ Khai báo route trong src/app/routes.tsx (manifest.ts đã tạo sẵn và gọi
   const ${P}ListScreen = screen(() => import('@/features/${a}/screens/${P}ListScreen'))
   routes:    ${c}List: (): Route => page('${a}', t('${c}.title'), ${P}ListScreen, () => <${P}ListScreen />),
   RESOLVERS: '${a}': () => routes.${c}List(),
-Rồi sửa types.ts / api.ts cho đúng API thật, mock.ts cho đúng dữ liệu mẫu, tiêu đề '${c}.title' trong vi.json / en.json,
+Rồi sửa types.ts / api.ts cho đúng API thật, mock.ts cho đúng dữ liệu mẫu, tiêu đề '${c.toUpperCase()}_TITLE_M' trong locales/lang.json,
 icon / order / permission trong manifest.ts.`)
 } else if (kind === 'screen') {
   if (!a || !KEBAB.test(a)) die('thiếu tên feature (kebab-case)')
@@ -346,7 +346,7 @@ export default function ${b}(p: Props) {
       `
 import '@/features/${a}/${a}.css'
 
-/** TODO: mô tả ${b}. Ghép từ @/shared/ui, không import component giao diện trực tiếp từ homebooking-design. */
+/** TODO: mô tả ${b}. Ghép từ @/shared/ui, không import component giao diện trực tiếp từ oniva-design. */
 export default function ${b}(p: { title: string }) {
   return <div class="${a}-${b.replace(/[A-Z]/g, (ch, i) => (i ? '-' : '') + ch.toLowerCase())}">{p.title}</div>
 }

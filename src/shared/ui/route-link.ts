@@ -1,4 +1,4 @@
-import { useStack, type Route } from 'homebooking-design'
+import { useStack, type Route } from 'oniva-design'
 
 /** Màn mà một nút / dòng mở ra: `to={() => routes.xxx(id)}`. */
 export type RouteTo = () => Route

@@ -40,11 +40,11 @@ export const periodRange = (p: Period): { from: Date; to: Date } | null => {
 }
 
 export const periodLabel = (p: Period, monthPrefix?: string) => {
-  const month = monthPrefix ?? t('period.month')
-  const year = t('period.year')
-  if (p.type === 'ALL') return t('period.allTime')
+  const month = monthPrefix ?? t('PERIOD_MONTH_M')
+  const year = t('PERIOD_YEAR_M')
+  if (p.type === 'ALL') return t('PERIOD_ALL_TIME_M')
   if (p.type === 'YEAR') return `${year} ${p.year}`
-  if (p.type === 'QUARTER') return `${t('period.quarter')} ${p.quarter}/${p.year}`
+  if (p.type === 'QUARTER') return `${t('PERIOD_QUARTER_M')} ${p.quarter}/${p.year}`
   if (p.type === 'CUSTOM') return `${showYmd(p.from)} - ${showYmd(p.to)}`
   return `${month} ${p.month}/${p.year}`
 }
@@ -77,26 +77,26 @@ export default function PeriodFilter(p: {
   const accent = () => p.accent ?? 'var(--app-primary)'
   const TAB_LABEL = (x: PeriodType) =>
     x === 'ALL'
-      ? t('period.all')
+      ? t('PERIOD_ALL_M')
       : x === 'MONTH'
-        ? t('period.month')
+        ? t('PERIOD_MONTH_M')
         : x === 'QUARTER'
-          ? t('period.quarter')
+          ? t('PERIOD_QUARTER_M')
           : x === 'YEAR'
-            ? t('period.year')
-            : t('period.custom')
+            ? t('PERIOD_YEAR_M')
+            : t('PERIOD_CUSTOM_M')
 
   const YearStepper = () => (
     <div class="pf-year">
-      <IconButton variant="fill" aria-label={t('period.prevYear')} disabled={draft().year <= MIN_YEAR} onClick={() => patch({ year: draft().year - 1 })}>
+      <IconButton variant="fill" aria-label={t('PERIOD_PREV_YEAR_M')} disabled={draft().year <= MIN_YEAR} onClick={() => patch({ year: draft().year - 1 })}>
         <Chevron dir="left" size={16} />
       </IconButton>
       <span>
-        {t('period.year')} {draft().year}
+        {t('PERIOD_YEAR_M')} {draft().year}
       </span>
       <IconButton
         variant="fill"
-        aria-label={t('period.nextYear')}
+        aria-label={t('PERIOD_NEXT_YEAR_M')}
         disabled={draft().year >= thisYear}
         onClick={() => {
           const year = draft().year + 1
@@ -127,7 +127,7 @@ export default function PeriodFilter(p: {
         type="button"
         class={`pf-btn ${p.class ?? ''}`}
         classList={{ 'is-icon': p.iconOnly }}
-        aria-label={t('period.title')}
+        aria-label={t('PERIOD_TITLE_M')}
         onClick={() => {
           setDraft({ ...p.value, from: p.value.from ?? today, to: p.value.to ?? today })
           setOpen(true)
@@ -140,14 +140,14 @@ export default function PeriodFilter(p: {
         </Show>
       </button>
 
-      <BottomSheet visible={open()} onClose={() => setOpen(false)} title={t('period.title')} fitContent>
+      <BottomSheet visible={open()} onClose={() => setOpen(false)} title={t('PERIOD_TITLE_M')} fitContent>
         <div class="pf-sheet" style={{ '--pf-accent': accent() }}>
           <Show when={tabs().length > 1}>
             <SegmentedControl items={tabs().map(TAB_LABEL)} value={Math.max(0, tabs().indexOf(draft().type))} onChange={(i) => patch({ type: tabs()[i]! })} />
           </Show>
           <div class="pf-body">
             <Show when={draft().type === 'ALL'}>
-              <p class="pf-all">{t('period.allDesc')}</p>
+              <p class="pf-all">{t('PERIOD_ALL_DESC_M')}</p>
             </Show>
             <Show when={draft().type === 'MONTH'}>
               <YearStepper />
@@ -160,7 +160,7 @@ export default function PeriodFilter(p: {
                       disabled={draft().year === thisYear && m > now.getMonth() + 1}
                       onClick={() => patch({ month: m })}
                     >
-                      {p.monthPrefix ?? t('period.month')} {m}
+                      {p.monthPrefix ?? t('PERIOD_MONTH_M')} {m}
                     </button>
                   )}
                 </For>
@@ -172,7 +172,7 @@ export default function PeriodFilter(p: {
                 <For each={[1, 2, 3, 4]}>
                   {(q) => (
                     <button type="button" classList={{ 'is-on': draft().quarter === q }} onClick={() => patch({ quarter: q })}>
-                      {t('period.quarter')} {q}
+                      {t('PERIOD_QUARTER_M')} {q}
                     </button>
                   )}
                 </For>
@@ -192,20 +192,20 @@ export default function PeriodFilter(p: {
             <Show when={draft().type === 'CUSTOM'}>
               <div class="pf-presets">
                 <button type="button" onClick={() => preset(7)}>
-                  {t('period.last7')}
+                  {t('PERIOD_LAST7_M')}
                 </button>
                 <button type="button" onClick={() => preset(30)}>
-                  {t('period.last30')}
+                  {t('PERIOD_LAST30_M')}
                 </button>
                 <button type="button" onClick={() => preset(90)}>
-                  {t('period.last90')}
+                  {t('PERIOD_LAST90_M')}
                 </button>
               </div>
               <div class="pf-range">
                 <For each={['from', 'to'] as const}>
                   {(f) => (
                     <div>
-                      <span>{f === 'from' ? t('period.from') : t('period.to')}</span>
+                      <span>{f === 'from' ? t('PERIOD_FROM_M') : t('PERIOD_TO_M')}</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -213,7 +213,7 @@ export default function PeriodFilter(p: {
                           setPicking(f)
                         }}
                       >
-                        {showYmd(draft()[f]) || t('period.selectDate')}
+                        {showYmd(draft()[f]) || t('PERIOD_SELECT_DATE_M')}
                         <Icon name="calendar" size={14} color="currentColor" />
                       </button>
                     </div>
@@ -225,12 +225,12 @@ export default function PeriodFilter(p: {
           <Card sub class="pf-preview">
             <Icon name="calendar" size={16} color="currentColor" />
             <span>
-              {t('period.showing')} <b>{periodLabel(draft(), p.monthPrefix)}</b>
+              {t('PERIOD_SHOWING_M')} <b>{periodLabel(draft(), p.monthPrefix)}</b>
             </span>
           </Card>
           <div class="app-actions">
             <Button variant="gray" size="large" onClick={() => setDraft(currentPeriod())}>
-              {t('period.reset')}
+              {t('PERIOD_RESET_M')}
             </Button>
             <Button
               size="large"
@@ -240,7 +240,7 @@ export default function PeriodFilter(p: {
                 setOpen(false)
               }}
             >
-              {t('period.apply')}
+              {t('PERIOD_APPLY_M')}
             </Button>
           </div>
         </div>
@@ -249,13 +249,13 @@ export default function PeriodFilter(p: {
       <BottomSheet
         visible={!!picking()}
         onClose={() => setPicking(null)}
-        title={picking() === 'from' ? t('period.selectStart') : t('period.selectEnd')}
+        title={picking() === 'from' ? t('PERIOD_SELECT_START_M') : t('PERIOD_SELECT_END_M')}
         fitContent
       >
         <div class="pf-sheet">
           <DatePicker value={pickValue()} minYear={MIN_YEAR} maxYear={thisYear} onChange={setPickValue} />
           <Button block size="large" color={p.accent} onClick={confirmDate}>
-            {t('common.confirm')}
+            {t('COMMON_CONFIRM_M')}
           </Button>
         </div>
       </BottomSheet>

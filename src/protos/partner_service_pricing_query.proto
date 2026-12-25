@@ -1,0 +1,37 @@
+syntax = "proto3";
+import "result.proto";
+import "common.proto";
+import "google/protobuf/wrappers.proto";
+package PartnerServicePricing;
+
+service PartnerServicePricingQuery {
+    rpc GetDetailPartnerServicePricing(GetDetailPartnerServicePricingRequest) returns (CommonResult);
+    rpc GetAllPartnerServicePricings(GetAllPartnerServicePricingsRequest) returns (CommonResult);
+    rpc GetAveragePriceApplied(GetAveragePriceAppliedRequest) returns (CommonResult);
+    rpc AdminGetDetailPartnerServicePricing(GetDetailPartnerServicePricingRequest) returns (CommonResult);
+    rpc AdminGetAllPartnerServicePricings(GetAllPartnerServicePricingsRequest) returns (CommonResult);
+}
+
+message GetDetailPartnerServicePricingRequest{
+    optional google.protobuf.Int32Value Id = 1;
+    optional google.protobuf.Int32Value PartnerSerId = 2;
+}
+message GetAllPartnerServicePricingsRequest {
+    optional SkipTakeOption SkipTakeOption = 1;
+    optional PagingOption PagingOption = 2;
+    //repeated FilterOption Filter = 3;
+    //repeated OrderByOption OrderBy = 4;
+    //optional string SearchValue = 5;
+    //repeated string SearchFields = 6;
+    optional google.protobuf.Int32Value FilterPartnerId = 3;
+    optional google.protobuf.Int32Value PartnerSerId = 4;
+    optional google.protobuf.Int32Value SpStatus = 5;
+    optional google.protobuf.Int32Value IsActived = 6;
+    optional google.protobuf.BoolValue SpType = 7;
+    optional google.protobuf.Int32Value SpUnitId = 8;
+    optional google.protobuf.StringValue Search = 9;
+}
+
+message GetAveragePriceAppliedRequest{
+    NullListInt32 ServiceIds = 1;
+}

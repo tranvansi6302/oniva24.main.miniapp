@@ -1,0 +1,26 @@
+/* Ô mã OTP dùng chung (đăng nhập, quên mật khẩu, đổi email / số điện thoại): sáu ô chia đều, viền mảnh, ô đang nhập viền màu chính */
+@layer ui {
+  .oniva-otp {
+    gap: var(--app-space-sm);
+    width: 100%;
+  }
+  .oniva-otp .oniva-otp-box {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 52px;
+    height: 48px;
+    border-radius: var(--app-radius-md);
+    box-shadow: inset 0 0 0 1px var(--app-border);
+  }
+  .oniva-otp .oniva-otp-box.oniva-otp-active {
+    box-shadow: inset 0 0 0 1.5px var(--app-primary);
+  }
+  .oniva-otp.oniva-otp-error .oniva-otp-box {
+    box-shadow: inset 0 0 0 1.5px var(--app-danger);
+  }
+  .oniva-otp .oniva-otp-char {
+    font-size: var(--app-fs-2xl);
+    font-weight: var(--app-fw-semibold);
+  }
+}

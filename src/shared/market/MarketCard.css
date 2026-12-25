@@ -1,0 +1,52 @@
+@layer ui {
+  .ui-mcard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-sm);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--app-text);
+  }
+  .ui-mcard:active {
+    opacity: 0.7;
+  }
+  .ui-mcard-art {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .ui-mcard.is-wide .ui-mcard-art {
+    aspect-ratio: 4 / 3;
+  }
+  .ui-mcard-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-2xs);
+    min-width: 0;
+  }
+  .ui-mcard-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--app-fs-md);
+    font-weight: var(--app-fw-medium);
+    line-height: var(--app-lh-snug);
+    color: var(--app-text-title);
+  }
+  .ui-mcard-price {
+    font-size: var(--app-fs-md);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-primary);
+  }
+  .ui-mcard-by {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--app-fs-xs);
+    color: var(--app-text-sub);
+  }
+}

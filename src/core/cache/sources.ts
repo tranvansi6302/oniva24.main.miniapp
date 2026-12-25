@@ -1,5 +1,5 @@
 import { fetchLangsRaw } from './lang-source'
-import { checkedKey, getItem, setItem } from 'homebooking-kit/cache/storage'
+import { checkedKey, getItem, setItem } from 'oniva-kit/cache/storage'
 
 /**
  * Phần nặng của việc kiểm tra dữ liệu mới: tải, thu gọn, hash, so với bản lưu, ghi IndexedDB.

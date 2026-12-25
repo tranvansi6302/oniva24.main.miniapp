@@ -17,33 +17,33 @@
     --app-alert-color: var(--app-info);
   }
 
-  .app-alert .homebooking-alert-backdrop {
+  .app-alert .oniva-alert-backdrop {
     background-color: var(--app-alert-backdrop);
   }
 
-  .app-alert .homebooking-alert-box {
+  .app-alert .oniva-alert-box {
     width: min(var(--app-alert-width), calc(100vw - var(--app-gutter) * 2));
     box-shadow: var(--app-alert-shadow);
   }
 
-  .app-alert .homebooking-alert-body {
+  .app-alert .oniva-alert-body {
     gap: var(--app-space-sm);
     padding: var(--app-space-3xl) var(--app-space-3xl) var(--app-space-2xs);
   }
 
   /* icon tròn tô đặc màu theo loại hộp, icon trắng */
-  .app-alert .homebooking-alert-icon {
+  .app-alert .oniva-alert-icon {
     width: var(--app-alert-icon-size);
     height: var(--app-alert-icon-size);
     margin-bottom: var(--app-space-sm);
     background-color: var(--app-alert-color);
   }
 
-  .app-alert .homebooking-alert-icon::before {
+  .app-alert .oniva-alert-icon::before {
     display: none;
   }
 
-  .app-alert .homebooking-alert-title {
+  .app-alert .oniva-alert-title {
     font-size: var(--app-title-dialog-fs);
     font-weight: var(--app-title-dialog-fw);
     line-height: var(--app-lh-base);
@@ -51,7 +51,7 @@
     color: var(--app-text-title);
   }
 
-  .app-alert .homebooking-alert-message {
+  .app-alert .oniva-alert-message {
     font-size: var(--app-fs-md);
     line-height: var(--app-lh-relaxed);
     letter-spacing: 0;
@@ -59,15 +59,15 @@
   }
 
   /* nút xếp dọc: nút chính full ngang ở trên, Huỷ là chữ xám bên dưới (mọi số nút) */
-  .app-alert .homebooking-alert-actions,
-  .app-alert .homebooking-alert-actions.homebooking-alert-actions-row {
+  .app-alert .oniva-alert-actions,
+  .app-alert .oniva-alert-actions.oniva-alert-actions-row {
     flex-direction: column;
     gap: var(--app-space-2xs);
     padding: var(--app-space-xl) var(--app-space-2xl) var(--app-space-sm);
     border-top: none;
   }
 
-  .app-alert .homebooking-alert-action {
+  .app-alert .oniva-alert-action {
     flex: none;
     min-width: 0;
     height: var(--app-alert-button-height);
@@ -82,33 +82,33 @@
     transition: opacity 100ms ease-out;
   }
 
-  .app-alert .homebooking-alert-actions-row .homebooking-alert-action + .homebooking-alert-action,
-  .app-alert .homebooking-alert-actions-col .homebooking-alert-action + .homebooking-alert-action {
+  .app-alert .oniva-alert-actions-row .oniva-alert-action + .oniva-alert-action,
+  .app-alert .oniva-alert-actions-col .oniva-alert-action + .oniva-alert-action {
     border: none;
   }
 
-  .app-alert .homebooking-alert-action-destructive {
+  .app-alert .oniva-alert-action-destructive {
     background-color: var(--app-danger);
   }
 
-  .app-alert .homebooking-alert-action-cancel,
-  .app-alert .homebooking-alert-actions-row .homebooking-alert-action-cancel {
+  .app-alert .oniva-alert-action-cancel,
+  .app-alert .oniva-alert-actions-row .oniva-alert-action-cancel {
     order: 2;
     height: calc(var(--app-alert-button-height) - var(--app-space-xs));
     color: var(--app-text-sub);
     background-color: transparent;
   }
 
-  .app-alert .homebooking-alert-action:active {
+  .app-alert .oniva-alert-action:active {
     background-color: var(--app-alert-color);
     opacity: 0.85;
   }
 
-  .app-alert .homebooking-alert-action-destructive:active {
+  .app-alert .oniva-alert-action-destructive:active {
     background-color: var(--app-danger);
   }
 
-  .app-alert .homebooking-alert-action-cancel:active {
+  .app-alert .oniva-alert-action-cancel:active {
     background-color: transparent;
     opacity: 0.5;
   }

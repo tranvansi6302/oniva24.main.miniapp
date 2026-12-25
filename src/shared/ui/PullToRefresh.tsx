@@ -1,8 +1,8 @@
 import { createSignal, splitProps, type ComponentProps } from 'solid-js'
-import { PullToRefresh as HomeBookingPullToRefresh } from 'homebooking-design'
+import { PullToRefresh as OnivaPullToRefresh } from 'oniva-design'
 import { refreshSources, type RefreshSource } from '@/core/cache/refresh-sources'
 
-type Props = Omit<ComponentProps<typeof HomeBookingPullToRefresh>, 'refreshing' | 'onRefresh'> & {
+type Props = Omit<ComponentProps<typeof OnivaPullToRefresh>, 'refreshing' | 'onRefresh'> & {
   /** Nguồn dữ liệu của màn: kéo xuống là tải lại hết, vòng xoay chạy tới khi nguồn cuối cùng xong. */
   sources?: readonly RefreshSource[]
   /** Tự điều khiển vòng xoay (ít dùng). Bỏ trống thì tự tắt khi tải xong. */
@@ -12,7 +12,7 @@ type Props = Omit<ComponentProps<typeof HomeBookingPullToRefresh>, 'refreshing' 
 }
 
 /**
- * Kéo xuống để làm mới (homebooking-design PullToRefresh), bọc ngoài nội dung màn. Chỉ cần truyền nguồn dữ liệu:
+ * Kéo xuống để làm mới (oniva-design PullToRefresh), bọc ngoài nội dung màn. Chỉ cần truyền nguồn dữ liệu:
  *
  *   const banners = createQuery(bannersKey, () => listBanners())
  *   const list = createPaged((page, size) => listNews({ page, size }), PAGE_SIZE)
@@ -33,5 +33,5 @@ export default function PullToRefresh(p: Props) {
     void refreshSources([...(own.sources ?? []), ...extra]).finally(() => setBusy(false))
   }
 
-  return <HomeBookingPullToRefresh {...rest} refreshing={own.refreshing ?? busy()} onRefresh={refresh} />
+  return <OnivaPullToRefresh {...rest} refreshing={own.refreshing ?? busy()} onRefresh={refresh} />
 }

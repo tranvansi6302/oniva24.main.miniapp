@@ -1,1 +1,1 @@
-export { Toggle as default } from 'homebooking-design'
+export { Toggle as default } from 'oniva-design'

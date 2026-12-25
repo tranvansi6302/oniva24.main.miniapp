@@ -6,7 +6,7 @@ import '@/shared/styles/screen.css'
 export default function ComingSoon() {
   return (
     <div class="screen-state">
-      <EmptyState icon="DEMO_COMING_SOON_M" title={t('common.dev')} description={t('common.devDesc')} />
+      <EmptyState icon="DEMO_COMING_SOON_M" title={t('COMMON_DEV_M')} description={t('COMMON_DEV_DESC_M')} />
     </div>
   )
 }

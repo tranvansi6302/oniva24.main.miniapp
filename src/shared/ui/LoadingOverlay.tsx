@@ -1,12 +1,10 @@
 import { createEffect, createSignal, onCleanup, Show } from 'solid-js'
 import { Portal } from 'solid-js/web'
-import { onBackPress } from 'homebooking-design/core'
+import { onBackPress } from 'oniva-design/core'
 import { overlayLoadingActive, overlayLoadingLabel } from '@/core/loading/overlay-loading'
 import { t } from '@/core/i18n/i18n'
 import './loading-overlay.css'
 
-/** Thao tác nhanh không cần nháy vòng xoay, nhưng vẫn chặn bấm ngay. */
-const SHOW_DELAY = 150
 /** Đã hiện thì giữ ít nhất bấy lâu: không loé lên rồi tắt ngay. */
 const MIN_VISIBLE = 400
 
@@ -24,7 +22,7 @@ export default function LoadingOverlay() {
     if (overlayLoadingActive()) setHeld(overlayLoadingLabel())
   })
   // chữ chung "Đang xử lý…" (chỉ luồng đặc biệt như Google mới truyền chữ riêng)
-  const label = () => (overlayLoadingActive() ? overlayLoadingLabel() : held()) || t('common.processing')
+  const label = () => (overlayLoadingActive() ? overlayLoadingLabel() : held()) || t('COMMON_PROCESSING_M')
 
   createEffect(() => {
     if (overlayLoadingActive() || shown()) onCleanup(onBackPress(() => true))
@@ -32,12 +30,10 @@ export default function LoadingOverlay() {
 
   createEffect(() => {
     if (overlayLoadingActive()) {
+      // hiện ngay: thêm / sửa / xoá nhanh mấy cũng thấy đang xử lý
       if (shown()) return
-      const timer = setTimeout(() => {
-        shownAt = Date.now()
-        setShown(true)
-      }, SHOW_DELAY)
-      onCleanup(() => clearTimeout(timer))
+      shownAt = Date.now()
+      setShown(true)
     } else if (shown()) {
       const timer = setTimeout(() => setShown(false), Math.max(0, MIN_VISIBLE - (Date.now() - shownAt)))
       onCleanup(() => clearTimeout(timer))

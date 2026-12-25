@@ -1,5 +1,5 @@
 /**
- * `data` của POST /auth/login/result và POST /auth/refresh (dùng chung sinh viên / HomeBooking). Hạn token tính bằng Unix GIÂY.
+ * `data` của POST /auth/login/result và POST /auth/refresh (dùng chung sinh viên / Oniva). Hạn token tính bằng Unix GIÂY.
  * Tài liệu: API DEFINE mục 2.2–2.4.
  */
 export type AuthResultDto = {
@@ -13,8 +13,8 @@ export type AuthResultDto = {
 }
 
 /**
- * Kết quả đăng nhập / làm mới → payload cho `saveSession` (homebooking-kit): giữ nguyên mọi field của backend (host lưu đủ
- * hạn token, account, ipAddress qua `ejsc.saveAuth`), thêm `user` (id, tên, email) để app đọc thống nhất.
+ * Kết quả đăng nhập / làm mới → payload cho `saveSession` (oniva-kit): giữ nguyên mọi field của backend (host lưu đủ
+ * hạn token, account, ipAddress qua `atcorp.saveAuth`), thêm `user` (id, tên, email) để app đọc thống nhất.
  */
 export const toSessionPayload = (dto: AuthResultDto) => ({
   ...dto,

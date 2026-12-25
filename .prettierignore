@@ -3,3 +3,4 @@ build
 coverage
 pnpm-lock.yaml
 src/core/utils/qr-code.ts
+graphify-out

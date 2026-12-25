@@ -1,5 +1,5 @@
 import type { Component } from 'solid-js'
-import type { Route } from 'homebooking-design'
+import type { Route } from 'oniva-design'
 
 /**
  * Menu của mini app, gom tự động từ `src/features/<tên>/manifest.ts`.
@@ -21,14 +21,16 @@ export type MenuItem = {
   id: string
   /** key i18n của tiêu đề */
   titleKey: string
-  /** tên icon trong homebooking-design */
+  /** tên icon trong oniva-design */
   icon: string
   /** nhỏ đứng trước */
   order: number
   /** nhóm hiển thị ở trang chủ (vd. 'hoc-tap', 'tai-chinh'); bỏ trống = nhóm chung */
   group?: string
-  /** quyền cần có (xem homebooking-kit/auth/permissions); bỏ trống = ai cũng thấy */
+  /** quyền cần có (xem oniva-kit/auth/permissions); bỏ trống = ai cũng thấy */
   permission?: string | readonly string[]
+  /** true = đang tắt: không hiện ở thanh tab / trang chủ (mã giữ nguyên, bỏ dòng này để bật lại) */
+  hidden?: boolean
   /** false = đang phát triển: vẫn hiện, mở ra màn "Đang phát triển" */
   ready?: boolean
   /** là tab ở thanh dưới: màn gốc của tab (lazy). `noTitle`: không vẽ tiêu đề lớn (màn tự có header riêng, vd. trang chủ) */

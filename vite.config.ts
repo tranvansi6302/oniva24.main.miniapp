@@ -1,7 +1,9 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import solid from 'vite-plugin-solid'
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { readFileSync } from 'node:fs'
+
+/** Phiên bản app (package.json): hiện ở cuối tab Tài khoản qua `env.appVersion`. */
+const APP_VERSION = (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version
 
 type EncodeQr = (text: string, level: 'L' | 'M' | 'Q' | 'H') => boolean[][] | null
 
@@ -9,8 +11,8 @@ type EncodeQr = (text: string, level: 'L' | 'M' | 'Q' | 'H') => boolean[][] | nu
 const networkQr = (): Plugin => ({
   name: 'network-qr',
   configureServer(server) {
-    // homebooking-kit ship mã nguồn .ts: nạp qua Vite (biên dịch được TS trong node_modules), không import thẳng trong file config
-    const qrModule = server.ssrLoadModule('homebooking-kit/utils/qr-code') as Promise<{ encodeQrCode: EncodeQr }>
+    // oniva-kit ship mã nguồn .ts: nạp qua Vite (biên dịch được TS trong node_modules), không import thẳng trong file config
+    const qrModule = server.ssrLoadModule('oniva-kit/utils/qr-code') as Promise<{ encodeQrCode: EncodeQr }>
     const printUrls = server.printUrls
     server.printUrls = () => {
       printUrls()
@@ -23,44 +25,6 @@ const networkQr = (): Plugin => ({
           () => undefined,
         )
     }
-  },
-})
-
-/**
- * Khung trang chủ vẽ sẵn (src/app/boot-shell.html) chèn vào index.html: WebView hiện giao diện ngay khi CSS vừa nạp,
- * không chờ JS tải + chạy (máy yếu mất vài trăm ms). main.tsx gỡ khung ngay sau lần vẽ đầu của app.
- */
-const bootShell = (): Plugin => ({
-  name: 'boot-shell',
-  async transformIndexHtml(html) {
-    const root = process.cwd()
-    const [template, vi] = await Promise.all([
-      readFile(join(root, 'src/app/boot-shell.html'), 'utf8'),
-      readFile(join(root, 'src/core/i18n/locales/vi.json'), 'utf8').then((t) => JSON.parse(t) as Record<string, string>),
-    ])
-    const escape = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-    const fill = (kind: string, key: string) => {
-      // chữ của server (DEMO_…): đánh dấu để script ngay sau khung thay bằng bản dịch app đã lưu lần trước (không hiện chữ cũ lúc build)
-      if (kind === 't' && vi[key] !== undefined) return key.startsWith('DEMO_') ? `<span data-boot-t="${key}">${escape(vi[key])}</span>` : escape(vi[key])
-      // ảnh / icon KHÔNG nhúng sẵn: nhúng lúc build là bản cũ (hoặc lấy qua cache HTTP của trình duyệt), app thật lại vẽ bản mới từ bộ lưu => hiện cũ rồi nhảy sang mới.
-      // Khung chờ chỉ để ô trống nhấp nháy đúng chỗ; ảnh / icon do app vẽ (bản đã lưu hoặc bản mới nhất)
-      if (kind === 'img' || kind === 'icon') return ''
-      throw new Error(`boot-shell.html: không có {{${kind}:${key}}}`)
-    }
-    const shell = template
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/\{\{(t|img|icon):([\w.-]+)\}\}/g, (_m, kind: string, key: string) => fill(kind, key))
-      .replace(/>\s+</g, '><')
-      // thẻ ảnh không có src (chỉ còn khung chờ nhấp nháy, không hiện biểu tượng ảnh hỏng)
-      .replace(/ src=""/g, '')
-      .replace(/url\(''\)/g, 'none')
-      .trim()
-    // chạy đồng bộ ngay sau khung, trước lần vẽ đầu: lấy chữ app đã lưu (localStorage `boot-texts`, main.tsx ghi) thay vào khung
-    const fillTexts = `<script>try{var m=JSON.parse(localStorage.getItem('boot-texts')||'{}');document.querySelectorAll('#boot [data-boot-t]').forEach(function(e){var v=m[e.getAttribute('data-boot-t')];if(v)e.textContent=v})}catch(e){}</script>`
-    return html.replace(
-      '<div id="root"></div>',
-      `<div id="boot" class="app-boot" aria-hidden="true">${shell}</div>\n    ${fillTexts}\n    <div id="root"></div>`,
-    )
   },
 })
 
@@ -84,8 +48,8 @@ const printQr = (url: string, qr: boolean[][] | null) => {
 }
 
 // thư viện nền chạy lúc mở app: gộp một file thay vì hàng chục file rất nhỏ. Không đưa module nào import
-// barrel `homebooking-design` vào đây: nhóm kéo theo cả cây phụ thuộc, mọi component tải chậm sẽ về file này.
-const CORE = /node_modules[\\/].*solid-js[\\/]|(?:homebooking-design|packages[\\/]design)[\\/]src[\\/]core[\\/]/
+// barrel `oniva-design` vào đây: nhóm kéo theo cả cây phụ thuộc, mọi component tải chậm sẽ về file này.
+const CORE = /node_modules[\\/].*solid-js[\\/]|(?:oniva-design|packages[\\/]design)[\\/]src[\\/]core[\\/]/
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
@@ -97,23 +61,26 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [networkQr(), bootShell(), solid()],
+    plugins: [networkQr(), solid()],
+    define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
     resolve: {
       alias: { '@': '/src' },
       // ép về một bản Solid duy nhất (thư viện và app): hai bản thì component thư viện mất reactivity
       dedupe: ['solid-js'],
     },
     // thư viện ship mã nguồn .tsx: để vite-plugin-solid biên dịch, đừng pre-bundle bằng esbuild
-    optimizeDeps: { exclude: ['homebooking-design', 'homebooking-kit'] },
+    optimizeDeps: { exclude: ['oniva-design', 'oniva-kit'] },
     server: {
       port: 6312,
       host: '0.0.0.0',
-      // khi sửa thư viện mà link tạm sang ../hb.core (pnpm link): cho Vite đọc file ngoài thư mục app
+      // khi sửa thư viện mà link tạm sang ../oniva24.core (pnpm link): cho Vite đọc file ngoài thư mục app
       fs: { allow: ['..'] },
       // API test chặn CORS từ localhost: gốc API tương đối (/v1) thì chuyển tiếp qua Vite tới VITE_DEV_PROXY_TARGET.
       // secure: false — server test không gửi kèm chứng chỉ trung gian (Sectigo DV R36), Node báo "unable to verify the first
       // certificate" dù trình duyệt vẫn chạy. Chỉ áp dụng cho proxy lúc dev, bản build không đi qua đây.
       proxy: {
+        // icon / ảnh cấu hình ở máy chủ test không cho CORS từ localhost: lúc dev tải qua Vite (core/http/static-file.ts đổi URL)
+        '/test-asset': { target: 'https://homebooking.global', changeOrigin: true, secure: false },
         ...(env.VITE_DEV_PROXY_TARGET
           ? { [new URL(env.VITE_API_BASE_URL ?? '/', 'http://x').pathname]: { target: env.VITE_DEV_PROXY_TARGET, changeOrigin: true, secure: false } }
           : {}),

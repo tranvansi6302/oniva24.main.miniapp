@@ -1,8 +1,8 @@
 @layer ui {
   /* Segmented: rãnh xám bo tròn, tab rộng đều, viên màu chính trượt dưới tab đang chọn, chữ trắng */
   .ui-tabs-segmented {
-    /* cùng cỡ viên của homebooking-design Tabs pill (tokens.css): cao 28px, đệm 3px */
-    --ui-tabs-pad: var(--homebooking-tabs-pill-pad);
+    /* cùng cỡ viên của oniva-design Tabs pill (tokens.css): cao 28px, đệm 3px */
+    --ui-tabs-pad: var(--oniva-tabs-pill-pad);
     position: relative;
     display: grid;
     grid-template-columns: repeat(var(--ui-tabs-count), minmax(0, 1fr));
@@ -15,7 +15,7 @@
   .ui-tabs-tab,
   .ui-tabs-pill-label {
     min-width: 0;
-    height: var(--homebooking-tabs-pill-height);
+    height: var(--oniva-tabs-pill-height);
     display: flex;
     align-items: center;
     justify-content: center;

@@ -1,1 +1,1 @@
-export { SegmentedControl as default } from 'homebooking-design'
+export { SegmentedControl as default } from 'oniva-design'

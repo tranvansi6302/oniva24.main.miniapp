@@ -1,0 +1,36 @@
+/* sheet đặt nhanh: bốn ô icon một hàng */
+.app-book {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--app-space-sm);
+  padding: var(--app-space-sm) var(--app-gutter) calc(var(--app-space-2xl) + env(safe-area-inset-bottom));
+}
+
+.app-book-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-space-sm);
+  min-width: 0;
+  padding: var(--app-space-sm) 0;
+  border: none;
+  background: none;
+}
+
+.app-book-item:active {
+  opacity: 0.6;
+}
+
+.app-book-art {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.app-book-label {
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-medium);
+  line-height: var(--app-lh-base);
+  text-align: center;
+  color: var(--app-text-title);
+}

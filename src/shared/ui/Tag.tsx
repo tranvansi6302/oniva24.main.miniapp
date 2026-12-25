@@ -1,1 +1,1 @@
-export { Tag as default } from 'homebooking-design'
+export { Tag as default } from 'oniva-design'

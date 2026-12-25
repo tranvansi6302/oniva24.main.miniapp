@@ -29,14 +29,14 @@ Ràng buộc:
 ## 1. Đo khởi động cho đúng
 
 ```text
-Đo thời gian khởi động <app> trên máy Android yếu (máy ảo 2 nhân / 2 GB, `-gpu host`) trong Ejsc Dev
-(../homebooking.superapp), dùng tools/perf-bench/device.mjs:
+Đo thời gian khởi động <app> trên máy Android yếu (máy ảo 2 nhân / 2 GB, `-gpu host`) trong Atcorp Dev
+(../oniva.superapp), dùng tools/perf-bench/device.mjs:
 - Build bản production rồi chạy `vite preview --host` (dev server không tính), `adb reverse` cổng.
 - Sửa tools/perf-bench/bench.config.json: url của app, `blank` là một file tĩnh CÙNG origin có thật trong dist
   (favicon, file css). Đường dẫn lạ thì preview trả index.html và app chạy trước khi đo.
 - `readyText` là chữ của phần tử chứng tỏ màn đầu đã dùng được (ví dụ ô tìm kiếm), không phải màn chờ.
 - Đo cả mở lần đầu (pm clear) và mở lại (giữ dữ liệu), ít nhất 3–5 lượt, báo trung vị và min–max.
-- Hai bản phải được giả lập SuperApp giống nhau (EjscBridge: khách, tiếng Việt), không để mock-bridge
+- Hai bản phải được giả lập SuperApp giống nhau (AtcorpBridge: khách, tiếng Việt), không để mock-bridge
   riêng của app tự đăng nhập.
 Báo bảng: sẵn sàng, FCP, thời gian chạy JS, luồng chính bị chặn, bộ nhớ JS, số animation sau 3 s.
 Số liệu lệch bất thường thì chụp màn (adb screencap) ở 10/30/60 s để xem thật sự đang hiện gì.
@@ -124,5 +124,5 @@ node device.mjs bench.config.json 5 "v2"     # chỉ bản có tên bắt đầu
 node breakdown.mjs http://localhost:5101/ http://localhost:5101/assets/<file>.css cold
 ```
 
-Cần: máy ảo hoặc máy thật qua `adb`, Ejsc Dev đã cài (`homebooking.host`), `adb reverse tcp:<port> tcp:<port>`.
+Cần: máy ảo hoặc máy thật qua `adb`, Atcorp Dev đã cài (`oniva.host`), `adb reverse tcp:<port> tcp:<port>`.
 Tên file css có hash đổi sau mỗi lần build: cập nhật `blank` trong config.

@@ -1,1 +1,3 @@
-export { OtpInput as default } from 'homebooking-design'
+import './OtpInput.css'
+
+export { OtpInput as default } from 'oniva-design'

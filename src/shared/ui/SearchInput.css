@@ -1,0 +1,118 @@
+@layer ui {
+  .app-search-input {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-sm);
+    height: var(--app-search-height);
+    padding: 0 var(--app-space-md);
+    border: 1px solid transparent;
+    border-radius: var(--app-radius-full);
+    background: var(--app-fill);
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .app-screen-header-extra > .app-search-input {
+    flex: 1;
+    width: auto;
+    background: var(--app-fill);
+  }
+
+  .app-search-input.is-round {
+    border-radius: var(--app-radius-full);
+    border-color: transparent;
+    background: var(--app-fill);
+  }
+
+  .app-search-input.is-round .app-search-input-el::placeholder {
+    font-size: var(--app-fs-md);
+  }
+
+  .app-search-input:focus-within,
+  .app-search-input.is-round:focus-within {
+    border-color: var(--app-primary);
+    background: var(--app-surface);
+  }
+
+  .app-search-input-el {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: var(--app-fs-md);
+    color: var(--app-text);
+  }
+
+  .app-search-input-el::placeholder {
+    color: var(--app-placeholder);
+  }
+
+  .app-search-input-el::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  .app-search-input-clear {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--app-radius-full);
+    background: var(--app-border);
+    color: var(--app-text-sub);
+    cursor: pointer;
+  }
+}
+
+@layer ui {
+  .app-search-input-action {
+    flex-shrink: 0;
+    align-self: stretch;
+    margin: var(--app-space-2xs) calc(-1 * var(--app-space-sm)) var(--app-space-2xs) 0;
+    padding: 0 var(--app-space-lg);
+    border: 0;
+    border-radius: var(--app-radius-full);
+    background: var(--app-button-gradient);
+    font: inherit;
+    font-size: var(--app-fs-sm);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-on-accent);
+  }
+}
+
+@layer ui {
+  .app-search-input.is-white,
+  .app-screen-header-field > .app-search-input.is-white {
+    border: 1px solid transparent;
+    background: var(--app-fill);
+  }
+}
+
+@layer ui {
+  .app-search-input.is-bare,
+  .app-screen-header-extra > .app-search-input.is-bare,
+  .app-search-input.is-bare:focus-within {
+    gap: var(--app-space-md);
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .app-search-input.is-bare .app-search-input-el {
+    font-size: var(--app-fs-xl);
+    color: var(--app-text-title);
+  }
+  .app-search-input.is-bare .app-search-input-el::placeholder {
+    color: var(--app-text-sub);
+  }
+}

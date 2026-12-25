@@ -1,0 +1,36 @@
+syntax = "proto3";
+import "result.proto";
+import "common.proto";
+import "google/protobuf/wrappers.proto";
+package ConfigLang;
+
+service ConfigLangQuery {
+		rpc GetAllConfigLangsActived(GetAllConfigLangsActivedRequest) returns (CommonResult);
+		rpc AdminGetAllConfigLangs(AdminGetAllConfigLangsRequest) returns (CommonResult);
+		rpc GetDetailConfigLang(GetDetailConfigLangRequest) returns (CommonResult);
+}
+
+message GetDetailConfigLangRequest {
+		optional google.protobuf.StringValue Id = 1;
+}
+
+message GetAllConfigLangsActivedRequest {
+		optional SkipTakeOption SkipTakeOption = 1;
+		optional PagingOption PagingOption = 2;
+		//repeated OrderByOption OrderBy = 3;
+		optional google.protobuf.StringValue Search = 3;
+}
+
+message AdminGetAllConfigLangsRequest {
+		optional SkipTakeOption SkipTakeOption = 1;
+		optional PagingOption PagingOption = 2;
+		//repeated OrderByOption OrderBy = 3;
+		//repeated FilterOption Filter = 4;
+		//optional string SearchValue = 5;
+		//repeated string SearchFields = 6;
+		//optional google.protobuf.StringValue FilterMissingTag = 7; // "all" | "en" | "vn" | "description"
+		//optional google.protobuf.BoolValue IncludeStatistics = 8;
+		optional google.protobuf.StringValue Search = 3;
+		optional google.protobuf.Int32Value MissingField = 4; // null: all, 1: en, 2: vn, 3: description
+		optional google.protobuf.BoolValue IncludeStatistics = 5;
+}

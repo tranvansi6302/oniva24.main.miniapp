@@ -1,0 +1,223 @@
+/*
+ * Màn đăng nhập / đăng ký: nền trắng, logo nhỏ ở giữa phía trên, tiêu đề + form bên dưới. Số đo lấy từ tokens.css (--app-login-*).
+ * Chỉ tờ form (.auth-sheet) cuộn; bàn phím mở không đổi bố cục.
+ */
+.auth-screen {
+  --app-field-height: 44px;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+
+.auth-hero {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-space-sm);
+  padding: calc(var(--app-safe-top) + var(--app-space-4xl) + var(--app-space-3xl)) var(--app-gutter) var(--app-space-lg);
+  color: var(--app-text-title);
+}
+
+.auth-logo {
+  display: block;
+  width: var(--app-login-logo-size);
+  height: var(--app-login-logo-size);
+  object-fit: contain;
+}
+
+.auth-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--app-login-logo-size);
+  height: var(--app-login-logo-size);
+  border-radius: var(--app-radius-full);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.auth-sheet {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto; /* chỉ tờ trắng cuộn; nền và header đứng yên */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--app-space-lg) var(--app-gutter) calc(var(--app-space-4xl) + var(--app-safe-bottom));
+}
+
+.auth-title {
+  font-size: var(--app-fs-2xl);
+  font-weight: var(--app-fw-semibold);
+  line-height: var(--app-lh-tight);
+  text-align: center;
+  color: var(--app-text-title);
+}
+
+.auth-subtitle {
+  margin-top: var(--app-space-sm);
+  font-size: var(--app-fs-md);
+  line-height: var(--app-lh-base);
+  text-align: center;
+  color: var(--app-text-sub);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-lg);
+  margin-top: var(--app-space-3xl);
+}
+
+/* Quên mật khẩu: bên phải, ngay trên nút Đăng nhập, chữ đỏ như link Đăng ký */
+.auth-forgot {
+  align-self: flex-end;
+  margin-top: calc(var(--app-space-xs) * -1);
+}
+
+/* Màn đăng ký nhiều ô hơn: dải thương hiệu thấp hơn để form lên cao */
+.auth-screen-compact .auth-form {
+  margin-top: var(--app-space-2xl);
+}
+
+/* Dòng chuyển giữa đăng nhập và đăng ký */
+.auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-space-2xs);
+  margin-top: var(--app-space-3xl);
+  font-size: var(--app-fs-base);
+  color: var(--app-text-sub);
+}
+
+/* Nút quay lại ở góc trên trái của dải thương hiệu (màn đăng ký là màn push) */
+.auth-back {
+  position: absolute;
+  top: calc(var(--app-safe-top) + var(--app-space-sm));
+  left: var(--app-space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--app-touch-target);
+  height: var(--app-touch-target);
+  border: 0;
+  background: transparent;
+  color: var(--app-text-title);
+  touch-action: manipulation;
+}
+
+/* ---- Tạo tài khoản: tiêu đề giữa trang, họ / tên cạnh nhau, đồng ý điều khoản ---- */
+.auth-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--app-space-md);
+}
+
+.auth-agree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+}
+
+.auth-agree-row {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+}
+
+/* ô tích vuông như thiết kế (mặc định của thư viện là tròn) */
+.auth-agree-row .oniva-check-box {
+  border-radius: var(--app-radius-xs);
+}
+
+.auth-agree-text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--app-fs-agree);
+  font-weight: var(--app-fw-base);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text-sub);
+}
+
+/* liên kết Điều khoản / Chính sách: màu chính, không gạch chân, nằm trong dòng chữ */
+.auth-agree-text .app-link-button {
+  display: inline;
+  /* ghi rõ cỡ chữ (không kế thừa) để nút trong WebView luôn bằng chữ "Tôi đồng ý" */
+  font-size: var(--app-fs-agree);
+  font-weight: var(--app-fw-base);
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: var(--app-primary);
+}
+
+.auth-agree-error {
+  margin: 0;
+  font-size: var(--app-fs-xs);
+  color: var(--app-danger);
+}
+
+/* ---- Đặt lại mật khẩu: nội dung dồn lên trên (không canh giữa) để bàn phím không đẩy lệch ---- */
+
+/* màn nhập OTP: dòng "đã gửi tới", sáu ô chia đều bề ngang, nút xác nhận, dòng gửi lại */
+.auth-otp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xl);
+  margin-top: var(--app-space-2xl);
+}
+
+.auth-otp-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+}
+
+.auth-otp-error {
+  text-align: center;
+  font-size: var(--app-field-message-fs);
+  color: var(--app-danger);
+}
+
+.auth-otp-resend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-space-xs);
+  font-size: var(--app-fs-base);
+  color: var(--app-text-sub);
+}
+
+/* đếm ngược gửi lại */
+.auth-resend-wait {
+  color: var(--app-placeholder);
+}
+
+/* màn tự vẽ nút quay lại trên dải thương hiệu nên ẩn thanh trên của NavStack */
+.oniva-nav-page:has(.auth-screen) > .oniva-nav-bar {
+  display: none;
+}
+
+/* Chữ phụ (Quên mật khẩu, Chưa có tài khoản, Đã có tài khoản, Đăng ký / Đăng nhập): cùng cỡ chữ cơ bản */
+.auth-forgot,
+.auth-switch,
+.auth-switch .app-link-button {
+  font-size: var(--app-fs-base);
+  font-weight: var(--app-fw-base);
+}
+
+.auth-art {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}

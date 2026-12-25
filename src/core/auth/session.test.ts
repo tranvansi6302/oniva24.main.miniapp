@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import * as host from 'homebooking-kit/native/host'
+import * as host from 'oniva-kit/native/host'
 import { clearSession, initSession, saveSession, session, sessionFor, sessionRole } from './session'
 
 afterEach(async () => {
+  delete (window as Window & { atcorp?: unknown }).atcorp
   vi.restoreAllMocks()
   delete (window as Window & { flutter_inappwebview?: unknown }).flutter_inappwebview
   await clearSession()
@@ -26,7 +27,7 @@ describe('một phiên đăng nhập trên máy', () => {
   })
 
   it('đăng xuất xoá sạch phiên, kể cả key của bản cũ', async () => {
-    localStorage.setItem('homebooking_session_customer', JSON.stringify({ accessToken: 'old' }))
+    localStorage.setItem('oniva_session_customer', JSON.stringify({ accessToken: 'old' }))
     await saveSession({ accessToken: 'student-token' }, 'customer')
     await clearSession()
 
@@ -37,14 +38,15 @@ describe('một phiên đăng nhập trên máy', () => {
     await expect(initSession()).resolves.toBeNull()
   })
 
-  it('chỉ lưu tạm trong phiên trình duyệt, không ghi localStorage', async () => {
+  it('ngoài SuperApp: phiên lưu ở localStorage, mở lại app vẫn đọc được', async () => {
     await saveSession({ accessToken: 'student-token' }, 'customer')
-    expect(localStorage.length).toBe(0)
-    expect(JSON.parse(sessionStorage.getItem('homebooking_session')!)).toMatchObject({ role: 'customer' })
+    sessionStorage.clear()
+    expect(JSON.parse(localStorage.getItem('oniva_session')!)).toMatchObject({ role: 'customer' })
+    await expect(initSession()).resolves.toMatchObject({ session: { accessToken: 'student-token' } })
   })
 
   it('đọc vai trò gần nhất từ host và không xoá phiên khi kho cũ còn tồn tại', async () => {
-    localStorage.setItem('homebooking_last_login_id', JSON.stringify({ role: 'partner', id: 'gv@example.com' }))
+    localStorage.setItem('oniva_last_login_id', JSON.stringify({ role: 'partner', id: 'gv@example.com' }))
     vi.spyOn(host, 'isNative').mockReturnValue(true)
     const calls: string[] = []
     vi.spyOn(host, 'callHostFn').mockImplementation(async (names, args) => {
@@ -61,7 +63,7 @@ describe('một phiên đăng nhập trên máy', () => {
   })
 
   it('thử lại getUserInfo khi host chưa trả phiên ở lần đọc đầu', async () => {
-    localStorage.setItem('homebooking_last_login_id', JSON.stringify({ role: 'partner', id: 'gv@example.com' }))
+    localStorage.setItem('oniva_last_login_id', JSON.stringify({ role: 'partner', id: 'gv@example.com' }))
     vi.spyOn(host, 'isNative').mockReturnValue(true)
     let reads = 0
     vi.spyOn(host, 'callHostFn').mockImplementation(async (names) => {
@@ -129,4 +131,27 @@ describe('một phiên đăng nhập trên máy', () => {
     expect(calls.filter((name) => name === 'saveAuth')).toHaveLength(3)
     expect(calls).not.toContain('logout')
   })
+})
+
+it('window.atcorp: saveAuth / getUserInfo / logout', async () => {
+  let stored: Record<string, unknown> = {}
+  const saveAuth = vi.fn(async (payload: Record<string, unknown>) => {
+    stored = payload
+  })
+  const getUserInfo = vi.fn(async () => stored)
+  const logout = vi.fn(async () => {
+    stored = {}
+  })
+  ;(window as unknown as { atcorp?: unknown }).atcorp = { saveAuth, getUserInfo, logout }
+  await saveSession({ accessToken: 'host-token' }, 'customer')
+  expect(saveAuth).toHaveBeenCalledWith(expect.objectContaining({ accessToken: 'host-token', sessionRole: 'customer' }))
+  await expect(initSession()).resolves.toMatchObject({ session: { accessToken: 'host-token' } })
+  await clearSession()
+  expect(logout).toHaveBeenCalledOnce()
+})
+
+it('window.atcorp: saved=false thì không coi là đã đăng nhập', async () => {
+  ;(window as unknown as { atcorp?: unknown }).atcorp = { saveAuth: vi.fn(async () => ({ saved: false })) }
+  await expect(saveSession({ accessToken: 'rejected-token' }, 'customer')).rejects.toThrow()
+  expect(session()).toBeNull()
 })

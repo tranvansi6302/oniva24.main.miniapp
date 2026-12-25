@@ -6,7 +6,7 @@
  *
  * Mỗi bản chạy `vite build --mode production` (đọc `.env.production`) rồi đè biến trong scripts/zip-env.js
  * (biến môi trường của tiến trình thắng file .env). Đổi địa chỉ máy chủ: sửa scripts/zip-env.js.
- * ZIP: index.html nằm ở gốc, nén deflate mức cao nhất; appId lấy từ `ejsc.appId` trong package.json.
+ * ZIP: index.html nằm ở gốc, nén deflate mức cao nhất; appId lấy từ `atcorp.appId` trong package.json.
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -93,7 +93,7 @@ const pack = (out) => {
   return `  ${relative(ROOT, out)}  ${(zip.length / 1024).toFixed(1)} KB (${entries.length} file)`
 }
 
-const appId = pkg.ejsc.appId
+const appId = pkg.atcorp.appId
 const stamp = timestamp(now)
 clearZips(ROOT, appId)
 

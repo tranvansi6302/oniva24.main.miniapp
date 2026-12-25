@@ -12,7 +12,7 @@ export default function ErrorAlert(p: { title: string; message: string | null; o
       tone="danger"
       title={p.title}
       message={text()}
-      actions={[{ text: t('common.close') }]}
+      actions={[{ text: t('COMMON_CLOSE_M') }]}
       onAction={() => p.onClose()}
       onClose={() => p.onClose()}
     />

@@ -1,0 +1,41 @@
+@layer ui {
+  .ui-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--app-radius-lg);
+    container-type: size;
+  }
+  .ui-art.is-primary {
+    background: var(--app-primary-soft);
+    color: var(--app-primary);
+  }
+  .ui-art.is-accent {
+    background: var(--app-accent-soft);
+    color: var(--app-accent-strong);
+  }
+  .ui-art.is-warning {
+    background: var(--app-warning-soft);
+    color: var(--app-warning);
+  }
+  .ui-art.is-success {
+    background: var(--app-success-soft);
+    color: var(--app-success-strong);
+  }
+  .ui-art.is-info {
+    background: var(--app-info-soft);
+    color: var(--app-info);
+  }
+  .ui-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ui-art-icon {
+    display: flex;
+    width: 46cqmin;
+    height: 46cqmin;
+  }
+}

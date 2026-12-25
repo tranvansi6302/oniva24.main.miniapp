@@ -1,0 +1,357 @@
+/* Tab Hoạt động: thẻ lịch đã đặt, sheet chi tiết + tiến trình */
+
+.activity.screen {
+  gap: var(--app-space-lg);
+}
+
+/* ---- thẻ lịch ---- */
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-lg);
+}
+
+.activity-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--app-space-lg);
+}
+
+.activity-thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--app-radius-md);
+  object-fit: cover;
+  background: none;
+}
+
+/* hình loại đặt / ảnh mặc định: giữ trọn hình, không cắt */
+.activity-thumb.is-art {
+  object-fit: contain;
+}
+
+.activity-card-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+}
+
+.activity-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--app-title-card-fs);
+  font-weight: var(--app-fw-medium);
+  line-height: var(--app-lh-snug);
+  color: var(--app-text-title);
+}
+
+.activity-status {
+  flex-shrink: 0;
+}
+
+.activity-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-xs);
+  font-size: var(--app-fs-xs);
+  color: var(--app-placeholder);
+}
+
+.activity-strong {
+  overflow: hidden;
+  font-size: var(--app-fs-md);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.activity-text {
+  font-size: var(--app-fs-md);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.activity-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  padding-top: var(--app-space-lg);
+  border-top: 1px solid var(--app-border);
+}
+
+.activity-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--app-space-md);
+  font-size: var(--app-fs-md);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text);
+}
+
+.activity-line > :first-child {
+  flex-shrink: 0;
+  margin-top: var(--app-space-3xs);
+  color: var(--app-accent-strong);
+}
+
+.activity-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--app-space-sm);
+}
+
+.activity-pair-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+}
+
+/* tình trạng cần hỗ trợ: nền cam nhạt */
+.activity-condition {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+  padding: var(--app-space-md) var(--app-space-lg);
+  border: 1px solid color-mix(in srgb, var(--app-accent) 25%, transparent);
+  border-radius: var(--app-radius-md);
+  background: var(--app-accent-soft);
+}
+
+.activity-condition-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-xs);
+  font-size: var(--app-fs-xs);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-accent-strong);
+}
+
+.activity-confirm-note {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+  margin: 0;
+  padding: var(--app-space-sm) var(--app-space-lg);
+  border-radius: var(--app-radius-md);
+  background: var(--app-success-soft);
+  font-size: var(--app-fs-xs);
+  line-height: var(--app-lh-base);
+  color: var(--app-success-strong);
+}
+
+.activity-confirm-note > :first-child {
+  flex-shrink: 0;
+}
+
+/* ---- sheet chi tiết ---- */
+.activity-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-lg);
+  padding: var(--app-space-sm) var(--app-gutter) calc(var(--app-space-4xl) + var(--app-safe-bottom));
+}
+
+.activity-sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-lg);
+}
+
+.activity-sheet-title {
+  margin: 0;
+  font-size: var(--app-title-card-fs);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-text-title);
+}
+
+.activity-extra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+}
+
+/* ---- tiến trình đơn ---- */
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-timeline-step {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--app-space-lg);
+}
+
+.activity-timeline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.activity-timeline-dot {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-full);
+  background: var(--app-surface);
+  color: var(--app-on-accent);
+}
+
+.activity-timeline-step.is-reached .activity-timeline-dot {
+  border-color: var(--app-accent);
+  background: var(--app-accent);
+}
+
+.activity-timeline-line {
+  flex: 1;
+  width: 1px;
+  min-height: 48px;
+  background: var(--app-border);
+}
+
+.activity-timeline-step.is-done .activity-timeline-line {
+  background: var(--app-accent);
+}
+
+.activity-timeline-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+  padding-bottom: var(--app-space-2xl);
+}
+
+.activity-timeline-step:last-child .activity-timeline-body {
+  padding-bottom: 0;
+}
+
+.activity-timeline-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--app-space-lg);
+}
+
+.activity-timeline-title {
+  font-size: var(--app-fs-sm);
+  font-weight: var(--app-fw-semibold);
+  color: var(--app-placeholder);
+}
+
+.activity-timeline-step.is-reached .activity-timeline-title {
+  color: var(--app-text-title);
+}
+
+.activity-timeline-time {
+  flex-shrink: 0;
+  font-size: var(--app-fs-2xs);
+  color: var(--app-placeholder);
+}
+
+.activity-timeline-desc {
+  font-size: var(--app-fs-xs);
+  line-height: var(--app-lh-relaxed);
+  color: var(--app-text-sub);
+}
+
+/* ---- tab: phân đoạn + danh sách dòng ---- */
+.oniva-nav-page:has(.activity-tab) {
+  background: var(--app-section-bg);
+}
+
+.activity-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  padding: var(--app-space-md) var(--app-gutter) var(--app-space-4xl);
+}
+
+.activity-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-sm);
+  width: 100%;
+  padding: var(--app-space-lg);
+  border: 0;
+  border-radius: var(--app-radius-xl);
+  background: var(--app-surface);
+  font: inherit;
+  text-align: left;
+}
+
+.activity-row:active {
+  opacity: 0.7;
+}
+
+.activity-row-top {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-md);
+  padding-bottom: var(--app-space-sm);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.activity-row-line {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+  font-size: var(--app-fs-sm);
+  color: var(--app-text);
+}
+
+.activity-row-line svg {
+  flex-shrink: 0;
+  color: var(--app-text-sub);
+}
+
+.activity-row-address {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.activity-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-2xs);
+  min-width: 0;
+}
+
+.activity-row-sub {
+  font-size: var(--app-fs-sm);
+  color: var(--app-text-sub);
+}
+
+/* đơn chờ xác nhận: nhắc ONIVA24 sẽ gọi lại */
+.activity-row-note {
+  padding: var(--app-space-xs) var(--app-space-sm);
+  border-radius: var(--app-radius);
+  background: var(--app-primary-soft);
+  font-size: var(--app-fs-sm);
+  color: var(--app-primary-strong);
+}

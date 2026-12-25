@@ -1,6 +1,8 @@
 import { Show } from 'solid-js'
+import { Dynamic } from 'solid-js/web'
 import Icon from './Icon'
 import Img from './Img'
+import type { SvgIcon } from './svg-icon'
 import { routeLink, type RouteTo } from './route-link'
 import './MenuTile.css'
 
@@ -10,7 +12,15 @@ import './MenuTile.css'
  *   <MenuTile image={item.iconUrl} label={item.name} />
  *   <MenuTile icon={m.icon} label={t(m.titleKey)} to={m.open} />   // mục menu mở màn: chạm là dựng sẵn, nhả tay là trượt vào
  */
-export default function MenuTile(p: { label: string; icon?: string; image?: string; to?: RouteTo; onClick?: () => void; onPressStart?: () => void }) {
+export default function MenuTile(p: {
+  label: string
+  icon?: string
+  svg?: SvgIcon
+  image?: string
+  to?: RouteTo
+  onClick?: () => void
+  onPressStart?: () => void
+}) {
   const link = routeLink(p.to)
   return (
     <button
@@ -26,8 +36,15 @@ export default function MenuTile(p: { label: string; icon?: string; image?: stri
         link?.onClick()
       }}
     >
-      <span class="ui-tile-icon">
-        <Show when={p.image} fallback={<Show when={p.icon}>{(name) => <Icon name={name()} size={22} color="currentColor" />}</Show>}>
+      <span class="ui-tile-icon" classList={{ 'is-image': !!p.image }}>
+        <Show
+          when={p.image}
+          fallback={
+            <Show when={p.svg} fallback={<Show when={p.icon}>{(name) => <Icon name={name()} size={22} color="currentColor" />}</Show>}>
+              {(Svg) => <Dynamic component={Svg()} size={22} strokeWidth={1.75} />}
+            </Show>
+          }
+        >
           <Img src={p.image} />
         </Show>
       </span>

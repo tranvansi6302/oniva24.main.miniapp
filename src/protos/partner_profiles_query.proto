@@ -1,0 +1,89 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "result.proto";
+import "common.proto";
+package PartnerProfiles;
+
+service PartnerProfilesQuery {
+  rpc GetAllPartnerProfiles(GetAllPartnerProfilesRequest) returns (CommonResult);
+  rpc GetDetailPartnerProfiles(GetDetailPartnerProfilesRequest) returns (CommonResult);
+  rpc AdminGetAllPartnerProfiles(AdminGetAllPartnerProfilesRequest) returns (CommonResult);
+  rpc AdminGetDetailPartnerProfiles(AdminGetDetailPartnerProfilesRequest) returns (CommonResult);
+  rpc GetAllPartnerProfilesByServiceCategory(GetAllPartnerProfilesByServiceCategoryRequest) returns (CommonResult);
+  rpc GetDetailPartnerProfileWithAllService(GetDetailPartnerProfilesRequest) returns (CommonResult);
+  rpc GetDetailPartnerProfileWithServiceFilter(GetDetailPartnerProfileWithServiceFilterRequest) returns (CommonResult);
+  rpc GetTopNPartnerProfiles(GetTopNPartnerProfilesRequest) returns (CommonResult);
+  rpc AdminGetPartnerProfilesStatusStatistics(AdminGetPartnerProfilesStatisticsRequest) returns (CommonResult);
+  rpc AdminGetPartnerProfilesProvinceStatistics(AdminGetPartnerProfilesStatisticsRequest) returns (CommonResult);
+  rpc AdminGetPartnerProfilesGrowth(AdminGetPartnerProfilesGrowthRequest) returns (CommonResult);
+}
+
+message GetAllPartnerProfilesRequest {
+      optional SkipTakeOption SkipTakeOption = 1;
+      optional PagingOption PagingOption = 2;
+      //repeated FilterOption Filter = 3;
+      //repeated OrderByOption OrderBy = 4
+      //optional google.protobuf.BoolValue IncludeStatistics = 3;
+      //reserved 3;
+      optional google.protobuf.Int32Value PartnerStatus = 3;
+      optional google.protobuf.Int32Value IsActived = 4;
+      optional google.protobuf.Int32Value WardId = 5;
+      optional google.protobuf.Int32Value PartnerIsAvailable = 6;
+      optional google.protobuf.StringValue Search = 7;
+      optional google.protobuf.Int32Value FromDate = 8; 
+      optional google.protobuf.Int32Value ToDate = 9;
+}
+
+message AdminGetPartnerProfilesStatisticsRequest {
+      optional google.protobuf.Int32Value FromDate = 1;
+      optional google.protobuf.Int32Value ToDate = 2;
+}
+
+message AdminGetAllPartnerProfilesRequest {
+      optional google.protobuf.Int32Value PartnerStatus = 1;
+      optional google.protobuf.Int32Value IsActived = 2;
+      optional google.protobuf.Int32Value WardId = 3;
+      optional google.protobuf.Int32Value PartnerIsAvailable = 4;
+      optional google.protobuf.StringValue Search = 5;
+      optional google.protobuf.Int32Value FromDate = 6; 
+      optional google.protobuf.Int32Value ToDate = 7;
+}
+
+message AdminGetPartnerProfilesGrowthRequest {
+      optional google.protobuf.Int32Value FromDate = 1;
+      optional google.protobuf.Int32Value ToDate = 2;
+      optional google.protobuf.Int32Value GroupBy = 3;
+}
+
+message GetDetailPartnerProfilesRequest {
+      optional google.protobuf.Int32Value Id = 1;
+      optional google.protobuf.Int32Value InformationId = 2;
+      optional google.protobuf.Int32Value UserId = 3;
+}
+
+message GetDetailPartnerProfileWithServiceFilterRequest {
+      optional google.protobuf.Int32Value Id = 1;
+      optional google.protobuf.Int32Value InformationId = 2;
+      optional google.protobuf.Int32Value UserId = 3;
+      optional google.protobuf.Int32Value ServiceFilter = 4; // TODO: implemention later
+}
+
+message AdminGetDetailPartnerProfilesRequest {
+      optional google.protobuf.Int32Value Id = 1;
+}
+
+message GetAllPartnerProfilesByServiceCategoryRequest {
+      optional SkipTakeOption SkipTakeOption = 1;
+      optional PagingOption PagingOption = 2;
+      //repeated OrderByOption OrderBy = 3;
+      optional google.protobuf.Int32Value ServicePid = 4; // Category Service
+      optional google.protobuf.Int32Value WardId = 5; // filter wardid
+      optional google.protobuf.StringValue SerName = 6;  // Search with service name
+      optional google.protobuf.Int32Value PartnerIsAvailable =  7; // filter
+      optional google.protobuf.Int32Value WardPid = 8; // filter by parent ward (include child wards)
+      optional google.protobuf.BoolValue IsDescending = 9; // sort PartnerReceiveRadiusKm: true=desc (default), false=asc
+}
+
+message GetTopNPartnerProfilesRequest {
+        optional google.protobuf.Int32Value TopN = 1;
+}

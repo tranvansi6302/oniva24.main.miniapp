@@ -1,34 +1,40 @@
 /*
  * Bảng màu của app: chỉ dùng các biến này, không viết mã màu trực tiếp trong màn hình.
- * - Bảng màu thương hiệu HomeBooking: xanh rêu #003F3C (màu chính), cam #F4A263 (màu nhấn), xám nhạt #F6F7F9 (nền), xám đậm #333333 (chữ).
- * - Màu chính: xanh rêu thương hiệu (nút chính, tab, link, trạng thái đang chọn, loading).
- *   Đổi thương hiệu: chỉ sửa 4 biến --app-primary*, mọi component (kể cả homebooking-design) đổi theo.
- * - Màu nhấn: cam thương hiệu (quỹ đạo trong logo), dùng ít: điểm nhấn, vai trò giảng viên, dải gradient xanh → cam.
+ * - Bảng màu thương hiệu Oniva24: đỏ chủ đạo #E11D2E (màu chính), cam #FF5A3D (màu nhấn), vàng cam #FFC107 (đuôi dải lụa trong logo),
+ *   đen #111111 (chữ tiêu đề), trắng #F5F5F5 (nền sáng). Font thương hiệu: Montserrat (logo, ấn phẩm); app vẫn dùng font hệ thống cho nhẹ.
+ * - Màu chính: đỏ chủ đạo thương hiệu (nút chính, tab, link, trạng thái đang chọn, loading).
+ *   Đổi thương hiệu: chỉ sửa 4 biến --app-primary*, mọi component (kể cả oniva-design) đổi theo.
+ * - Màu nhấn: cam thương hiệu (quỹ đạo trong logo), dùng ít: điểm nhấn, vai trò giảng viên, dải gradient đỏ → cam → vàng như logo.
  * - Trạng thái: success / warning / danger / info, chỉ để báo trạng thái, kèm bản nền nhạt -soft.
  * - Trung tính: 4 mức chữ + viền + nền.
  * Ngoại lệ có chủ đích: ảnh, biểu tượng cảm xúc, huy chương, lớp chữ vàng trên thẻ điểm.
  */
 :root {
-  /* vùng an toàn: lấy từ homebooking-design (vùng an toàn của SuperApp qua setupHost() ở main.tsx, không có thì env()) */
-  --app-safe-top: var(--homebooking-safe-top);
-  --app-safe-bottom: var(--homebooking-safe-bottom);
+  /* vùng an toàn: lấy từ oniva-design (vùng an toàn của SuperApp qua setupHost() ở main.tsx, không có thì env()) */
+  --app-safe-top: var(--oniva-safe-top);
+  --app-safe-bottom: var(--oniva-safe-bottom);
 
-  --app-primary: #003f3c; /* màu chính: xanh rêu trong logo */
-  --app-primary-strong: #002b29; /* đậm hơn: nút đang nhấn */
-  --app-primary-light: #4d7977; /* nhạt hơn: dải gradient, viền nhẹ */
-  --app-primary-soft: #e6efee; /* nền rất nhạt: nút tinted, chip đang chọn, ô icon */
+  --app-primary: #e11d2e; /* màu chính: đỏ chủ đạo trong logo */
+  --app-primary-strong: #b81625; /* đậm hơn: nút đang nhấn */
+  --app-primary-light: #ec5f6b; /* nhạt hơn: dải gradient, viền nhẹ */
+  --app-primary-soft: #fde8ea; /* nền rất nhạt: nút tinted, chip đang chọn, ô icon */
 
-  --app-accent: #f4a263; /* màu nhấn: cam trong logo */
-  --app-accent-strong: #dd8440; /* đậm hơn: đang nhấn */
-  --app-accent-soft: #fef3e9; /* nền rất nhạt */
-  /* dải xanh → cam như logo (vạch nhấn tiêu đề, hoạ tiết) */
-  --app-brand-gradient: linear-gradient(90deg, var(--app-primary), var(--app-accent));
-  /* thanh tab dưới: nền trắng viền mảnh; tab đang chọn là viên nền nhạt chuyển xanh nhạt → cam nhạt,
-     icon + chữ chuyển màu xanh → cam (shell/floating-tab-bar.css) */
+  --app-accent: #ff5a3d; /* màu nhấn: cam trong logo */
+  --app-accent-strong: #e0412a; /* đậm hơn: đang nhấn */
+  --app-accent-soft: #ffefeb; /* nền rất nhạt */
+  --app-brand-yellow: #ffc107; /* vàng cam: đuôi dải lụa trong logo, chỉ dùng trong dải gradient / hoạ tiết */
+  /* dải đỏ → cam → vàng như logo (vạch nhấn tiêu đề, hoạ tiết) */
+  --app-button-gradient: linear-gradient(90deg, var(--app-primary), var(--app-accent)); /* nền nút chính nổi bật: đỏ → cam, không có vàng */
+  --app-brand-gradient: linear-gradient(90deg, var(--app-primary), var(--app-accent), var(--app-brand-yellow));
+  --app-rank-gold: #e8a317; /* viền + số hạng đối tác nổi bật: nhất, nhì, ba */
+  --app-rank-silver: #9aa3af;
+  --app-rank-bronze: #b9773f;
+  /* thanh tab dưới: nền trắng viền mảnh; tab đang chọn là viên nền nhạt chuyển đỏ nhạt → cam nhạt,
+     icon + chữ màu đỏ chủ đạo (shell/floating-tab-bar.css) */
   --app-tabbar-bg: var(--app-surface);
   --app-tabbar-border: var(--app-border);
-  --app-tabbar-text: var(--app-text-sub);
-  --app-tabbar-active-bg: linear-gradient(120deg, var(--app-primary-soft), var(--app-accent-soft));
+  --app-tabbar-text: var(--app-text-title); /* icon tab chưa chọn: đậm, nét mảnh */
+  --app-tabbar-active-bg: var(--app-primary-soft); /* viên nền nhạt quanh tab đang chọn */
   --app-tabbar-active-text: var(--app-primary); /* icon tô đặc + chữ của tab đang chọn */
   --app-tabbar-slide: 0.32s cubic-bezier(0.3, 0.7, 0.2, 1); /* viên chọn trượt qua các tab: nhanh lúc đầu, chậm dần khi tới */
 
@@ -61,47 +67,48 @@
   --app-role-lecturer: var(--app-accent);
   --app-role-lecturer-soft: var(--app-accent-soft);
 
-  --app-text-title: #1f1f1f;
-  --app-text: #333333; /* xám đậm thương hiệu */
+  --app-text-title: #111111; /* đen thương hiệu */
+  --app-text: #333333; /* chữ thường: xám đậm, dịu hơn đen tiêu đề */
   --app-text-sub: #64748b;
   --app-placeholder: #94a3b8;
   --app-border: #e3e8f0;
   --app-fill: #f1f5f9;
   --app-tabs-track: #e9edf2; /* rãnh của thanh tab dạng segmented: đậm hơn --app-fill để nổi trên nền chuyển trắng → xám */
-  --app-section-bg: #eef1f5; /* xám xanh lạnh: nền trang, đủ đậm để các khối section trắng nằm trên nổi rõ */
+  --app-section-bg: color-mix(in srgb, var(--app-fill) 45%, var(--app-surface)); /* xám rất nhạt: nền trang như trang chủ, các khối section trắng nằm trên */
 
-  /* homebooking-design dùng chung bảng màu này */
-  --homebooking-color-primary: var(--app-primary);
-  --homebooking-color-primary-pressed: var(--app-primary-strong);
-  --homebooking-color-primary-soft: var(--app-primary-soft);
-  --homebooking-color-on-primary: var(--app-on-accent);
-  --homebooking-color-on-accent: var(--app-on-accent);
-  /* Tabs (homebooking-design): gạch chân cao 36px, nền trong suốt (theo nền màn); dạng viên gọn 28px, đệm 3px */
-  --homebooking-tabs-height: 36px;
-  --homebooking-tabs-bg: transparent;
-  --homebooking-tabs-pill-height: 28px;
-  --homebooking-tabs-pill-pad: 3px;
-  --homebooking-color-success-soft: var(--app-success-soft);
-  --homebooking-color-warning-soft: var(--app-warning-soft);
-  --homebooking-color-danger-soft: var(--app-danger-soft);
-  --homebooking-color-info-soft: var(--app-info-soft);
-  --homebooking-color-surface: var(--app-surface);
-  --homebooking-color-border: var(--app-border);
-  --homebooking-color-success: var(--app-success);
-  --homebooking-color-success-text: var(--app-success);
-  --homebooking-color-warning: var(--app-warning);
-  --homebooking-color-warning-text: var(--app-warning);
-  --homebooking-color-danger: var(--app-danger);
-  --homebooking-color-danger-text: var(--app-danger);
-  --homebooking-color-info: var(--app-info);
-  --homebooking-color-info-text: var(--app-info);
-  --homebooking-color-text: var(--app-text-title);
-  --homebooking-color-text-secondary: var(--app-text-sub);
-  --homebooking-color-text-tertiary: var(--app-placeholder);
+  /* oniva-design dùng chung bảng màu này */
+  --oniva-color-primary: var(--app-primary);
+  --oniva-color-primary-pressed: var(--app-primary-strong);
+  --oniva-color-primary-soft: var(--app-primary-soft);
+  --oniva-color-on-primary: var(--app-on-accent);
+  --oniva-color-on-accent: var(--app-on-accent);
+  /* Tabs (oniva-design): gạch chân cao 36px, nền trong suốt (theo nền màn); dạng viên gọn 28px, đệm 3px */
+  --oniva-tabs-height: 36px;
+  --oniva-tabs-bg: transparent;
+  --oniva-tabs-pill-height: 28px;
+  --oniva-tabs-pill-pad: 3px;
+  --oniva-color-success-soft: var(--app-success-soft);
+  --oniva-color-warning-soft: var(--app-warning-soft);
+  --oniva-color-danger-soft: var(--app-danger-soft);
+  --oniva-color-info-soft: var(--app-info-soft);
+  --oniva-color-surface: var(--app-surface);
+  --oniva-color-bg: var(--app-section-bg);
+  --oniva-color-border: var(--app-border);
+  --oniva-color-success: var(--app-success);
+  --oniva-color-success-text: var(--app-success);
+  --oniva-color-warning: var(--app-warning);
+  --oniva-color-warning-text: var(--app-warning);
+  --oniva-color-danger: var(--app-danger);
+  --oniva-color-danger-text: var(--app-danger);
+  --oniva-color-info: var(--app-info);
+  --oniva-color-info-text: var(--app-info);
+  --oniva-color-text: var(--app-text-title);
+  --oniva-color-text-secondary: var(--app-text-sub);
+  --oniva-color-text-tertiary: var(--app-placeholder);
 }
 
 /*
- * Chữ của toàn app: đổi ở đây là mọi màn và mọi component (kể cả homebooking-design) đổi theo.
+ * Chữ của toàn app: đổi ở đây là mọi màn và mọi component (kể cả oniva-design) đổi theo.
  * Không viết font-size / font-weight bằng số trong CSS khác, chỉ dùng các biến này.
  *
  * Muốn đổi một loại tiêu đề (bài viết, sản phẩm…): sửa nhóm "Theo vai trò" bên dưới.
@@ -128,6 +135,7 @@
   --app-fs-sm: 13px; /* chữ phụ */
   --app-fs-md: 14px; /* nội dung trong card */
   --app-fs-base: 15px; /* chữ chính của app */
+  --app-fs-agree: min(var(--app-fs-base), 3.85vw); /* dòng đồng ý ở Đăng ký: màn hẹp thì thu nhỏ để vẫn một hàng */
   --app-fs-lg: 16px;
   --app-fs-xl: 17px;
   --app-fs-2xl: 18px;
@@ -159,25 +167,25 @@
   --app-title-dialog-fs: var(--app-fs-base); /* tiêu đề hộp thông báo */
   --app-title-dialog-fw: var(--app-fw-semibold);
 
-  /* homebooking-design dùng chung thang chữ này */
-  --homebooking-font-sans: var(--app-font);
-  --homebooking-fw-regular: var(--app-fw-regular);
-  --homebooking-fw-medium: var(--app-fw-medium);
-  --homebooking-fw-semibold: var(--app-fw-semibold);
-  --homebooking-fw-bold: var(--app-fw-bold);
-  --homebooking-fs-3xs: var(--app-fs-3xs);
-  --homebooking-fs-2xs: var(--app-fs-2xs);
-  --homebooking-fs-xs: var(--app-fs-xs);
-  --homebooking-fs-sm: var(--app-fs-sm);
-  --homebooking-fs-md: var(--app-fs-md);
-  --homebooking-fs-base: var(--app-fs-base);
-  --homebooking-fs-h3: var(--app-fs-2xl);
-  --homebooking-fs-h2: var(--app-fs-3xl);
-  --homebooking-fs-display: var(--app-fs-4xl);
-  --homebooking-fs-h1: var(--app-fs-7xl);
-  /* chữ trong mọi ô nhập của homebooking-design (TextField, SearchBar, OTP, Select) = chữ ô nhập của app.
+  /* oniva-design dùng chung thang chữ này */
+  --oniva-font-sans: var(--app-font);
+  --oniva-fw-regular: var(--app-fw-regular);
+  --oniva-fw-medium: var(--app-fw-medium);
+  --oniva-fw-semibold: var(--app-fw-semibold);
+  --oniva-fw-bold: var(--app-fw-bold);
+  --oniva-fs-3xs: var(--app-fs-3xs);
+  --oniva-fs-2xs: var(--app-fs-2xs);
+  --oniva-fs-xs: var(--app-fs-xs);
+  --oniva-fs-sm: var(--app-fs-sm);
+  --oniva-fs-md: var(--app-fs-md);
+  --oniva-fs-base: var(--app-fs-base);
+  --oniva-fs-h3: var(--app-fs-2xl);
+  --oniva-fs-h2: var(--app-fs-3xl);
+  --oniva-fs-display: var(--app-fs-4xl);
+  --oniva-fs-h1: var(--app-fs-7xl);
+  /* chữ trong mọi ô nhập của oniva-design (TextField, SearchBar, OTP, Select) = chữ ô nhập của app.
      KHÔNG nhỏ hơn 16px: iOS tự phóng to trang khi chạm vào ô có chữ < 16px */
-  --homebooking-fs-input: var(--app-field-value-fs);
+  --oniva-fs-input: var(--app-field-value-fs);
 }
 
 /*
@@ -232,10 +240,13 @@
   --app-loading-text: var(--app-on-accent); /* chữ dưới vòng xoay */
   --app-loading-speed: 0.8s; /* một vòng quay */
 
+  /* Màn đăng nhập (features/auth): dải thương hiệu phía trên, tấm trắng bo góc đè lên */
+  --app-login-logo-size: 48px;
+
   /* Nút */
   --app-button-large-height: 44px;
   --app-button-large-padding: var(--app-space-2xl);
-  --app-button-large-radius: var(--app-radius-md);
+  --app-button-large-radius: var(--app-radius-full);
   --app-button-large-fs: var(--app-fs-base);
   --app-button-large-fw: var(--app-fw-medium);
   --app-button-medium-height: 36px;
@@ -253,8 +264,8 @@
   --app-link-fs: var(--app-fs-sm);
   --app-link-fw: var(--app-fw-medium);
   --app-touch-target: 44px; /* vùng chạm tối thiểu của nút nhỏ */
-  --app-tabbar-reserve: 73px; /* phần đáy TabBarView chừa cho thanh tab nổi (chưa tính safe area) */
-  --app-nav-bar-height: 44px; /* cao thanh tiêu đề của homebooking-design (.homebooking-nav-bar-row), dùng khi màn tự vẽ header vào dải này */
+  --app-tabbar-reserve: 81px; /* phần đáy TabBarView chừa cho thanh tab nổi (chưa tính safe area) */
+  --app-nav-bar-height: 44px; /* cao thanh tiêu đề của oniva-design (.oniva-nav-bar-row), dùng khi màn tự vẽ header vào dải này */
 
   /* Chip lọc và tag trạng thái */
   --app-chip-height: 30px;
@@ -267,14 +278,17 @@
   --app-tag-fw: var(--app-fw-medium);
 
   /* Ô nhập (TextField, Select, DateField): nhãn trên ô, ô viền mảnh */
-  --app-field-height: 44px; /* ô nhập mặc định, bằng nút lớn */
+  --app-field-height: 40px; /* ô nhập mặc định, bằng nút lớn */
   --app-field-multi-height: 112px;
   --app-field-radius: var(--app-radius-md);
   --app-field-padding: var(--app-space-xl);
   --app-field-border: #dde3ea; /* viền thường: mảnh, nhạt */
   --app-field-border-width: 0.5px; /* nét mảnh (hairline) trên màn mật độ cao */
-  --app-field-focus-width: 1px; /* viền khi đang nhập / lỗi: mảnh */
-  --app-field-focus-border: var(--app-primary-light); /* viền khi đang nhập: màu chính bản nhạt */
+  --app-field-focus-width: 1px; /* viền khi đang nhập: dày hơn viền thường một chút */
+  --app-field-error-width: 1px; /* viền khi lỗi: đậm hơn một chút để nổi */
+  --app-phone-prefix-w: 72px; /* bề rộng nút mã vùng (cờ + mã + mũi tên) trong PhoneField */
+  --app-field-focus-border: var(--app-text-title); /* viền + nhãn khi đang nhập: đen thương hiệu (đỏ dành cho lỗi) */
+  --app-field-motion: 280ms cubic-bezier(0.22, 1, 0.36, 1); /* chuyển động viền / nhãn nổi của ô nhập */
   --app-field-disabled-bg: var(--app-fill); /* nền ô bị khoá */
   --app-field-label-gap: var(--app-space-xs); /* nhãn → ô, ô → câu lỗi */
   --app-field-label-fs: var(--app-fs-sm);
@@ -283,11 +297,11 @@
   --app-field-label-lh: var(--app-lh-base);
   --app-field-value-fw: var(--app-fw-regular); /* chữ đã nhập + placeholder: không đậm */
   --app-field-placeholder: #7b8799; /* chữ gợi ý trong ô: đậm hơn --app-placeholder cho dễ đọc, vẫn nhạt hơn chữ phụ */
-  --app-field-value-fs: var(--app-fs-lg); /* không nhỏ hơn 16px: iOS tự phóng to trang khi chạm */
+  --app-field-value-fs: var(--app-fs-base); /* 15px */
   --app-field-message-fs: var(--app-fs-xs);
   --app-field-select-lh: var(--app-lh-base);
   --app-field-multi-lh: var(--app-lh-relaxed);
-  --app-search-height: 44px;
+  --app-search-height: 40px; /* bằng ô "Bạn đang nghĩ gì?" ở Cộng đồng */
   --app-search-padding: var(--app-space-lg);
   /* Ô tìm kiếm nhỏ trong thanh công cụ lịch. */
   --app-search-small-height: 32px;
@@ -325,7 +339,7 @@
   --app-cal-dot-size: 9px; /* chấm mốc giờ trên trục */
   --app-cal-divider: var(--app-section-bg); /* vạch ngăn dải ngày với phần dưới */
   --app-cal-axis: var(--app-border); /* trục dọc */
-  --app-cal-block-bg: #eef5f4; /* nền khối lịch: hồng rất nhạt */
+  --app-cal-block-bg: #fdf0f1; /* nền khối lịch: đỏ rất nhạt */
   --app-cal-past-bg: #f6f7f9; /* nền lịch đã qua / nút "Tất cả" */
   --app-cal-past-bar: #cbd2dc; /* vạch trái lịch đã qua */
   --app-card-gap: var(--app-space-lg);

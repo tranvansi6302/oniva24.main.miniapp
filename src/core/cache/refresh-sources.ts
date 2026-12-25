@@ -2,8 +2,8 @@ import { createEffect, createRoot } from 'solid-js'
 
 /**
  * Một nguồn dữ liệu của màn để kéo làm mới tải lại:
- * - kết quả `createQuery` (homebooking-kit/cache/query): gọi `refetch()`, chờ `loading()` về false
- * - kết quả `createPaged` (homebooking-kit/utils/paged): gọi `reset()` (tải lại từ trang 1)
+ * - kết quả `createQuery` (oniva-kit/cache/query): gọi `refetch()`, chờ `loading()` về false
+ * - kết quả `createPaged` (oniva-kit/utils/paged): gọi `reset()` (tải lại từ trang 1)
  * - hàm bất kỳ (vd. `() => reloadPdf()`): gọi, có promise thì chờ
  */
 export type RefreshSource = { refetch: () => void; loading: () => boolean } | { reset: () => Promise<unknown> } | (() => unknown)

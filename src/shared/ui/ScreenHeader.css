@@ -1,0 +1,162 @@
+@layer ui {
+  /* Màn nào dùng ScreenHeader thì ẩn thanh điều hướng mặc định của NavStack */
+  .oniva-nav-page:has(.app-screen-header) > .oniva-nav-bar {
+    display: none;
+  }
+
+  .app-screen-header {
+    position: sticky;
+    top: calc(-1 * (var(--app-safe-top) + var(--app-nav-bar-height)));
+    z-index: 4;
+    margin-top: calc(-1 * (var(--app-safe-top) + var(--app-nav-bar-height)));
+    padding-top: var(--app-safe-top);
+    background: var(--app-surface);
+  }
+
+  .app-screen-header-row {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-xs);
+    height: var(--app-nav-bar-height);
+    padding: 0 var(--app-gutter) 0 var(--app-space-sm);
+  }
+
+  .app-screen-header-back {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--app-radius-full);
+    background: transparent;
+    color: var(--app-text-title);
+    cursor: pointer;
+  }
+
+  .app-screen-header-back:active {
+    background: var(--app-fill);
+  }
+
+  .app-screen-header-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--app-fs-lg);
+    font-weight: var(--app-fw-medium);
+    line-height: var(--app-lh-tight);
+    color: var(--app-text-title);
+  }
+
+  .app-screen-header-field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-screen-header-right {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-xs);
+  }
+
+  .app-screen-header-spacer {
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .app-screen-header.is-center .app-screen-header-title {
+    text-align: center;
+  }
+
+  .app-screen-header-subtitle {
+    margin: 0;
+    padding: 0 var(--app-gutter) var(--app-space-md);
+    font-size: var(--app-fs-sm);
+    line-height: var(--app-lh-snug);
+    color: var(--app-text-sub);
+  }
+
+  .app-screen-header.is-center .app-screen-header-subtitle {
+    text-align: center;
+  }
+
+  .app-screen-header-extra {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-sm);
+    padding: var(--app-space-xs) var(--app-gutter) var(--app-space-md);
+  }
+}
+
+@layer ui {
+  .app-screen-header.is-soft {
+    padding-bottom: var(--app-space-lg);
+    background: linear-gradient(to bottom, var(--app-primary-soft), var(--app-surface));
+  }
+}
+
+@layer ui {
+  .app-screen-header.is-hero {
+    position: relative;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(var(--app-safe-top) + 168px);
+    overflow: hidden;
+  }
+  .app-screen-header.is-hero > * {
+    position: relative;
+  }
+  /* ảnh neo góc phải dưới, mờ dần vào nền trắng */
+  .app-screen-header.is-hero > .app-screen-header-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+  /* có ô tìm bên dưới thì chiều cao theo nội dung, không cần giữ chỗ cho hình */
+  .app-screen-header.is-hero:has(.app-screen-header-extra) {
+    min-height: 0;
+  }
+  .app-screen-header.is-hero .app-screen-header-extra {
+    padding-bottom: var(--app-space-lg);
+  }
+  .app-screen-header.is-hero .app-screen-header-extra > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* iPad ngang: ảnh đầu màn không phóng cả bề ngang (sẽ bị cắt mất hình), neo góc phải và mờ dần sang trái */
+@layer ui {
+  @media (min-width: 900px) {
+    .app-screen-header.is-hero,
+    .app-screen-header.is-hero:has(.app-screen-header-extra) {
+      min-height: calc(var(--app-safe-top) + 124px);
+      background: linear-gradient(to bottom, var(--app-primary-soft), var(--app-surface));
+    }
+    .app-screen-header.is-hero > .app-screen-header-bg {
+      left: auto;
+      width: auto;
+      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent), linear-gradient(to right, transparent, black 35%);
+      mask-image: linear-gradient(to bottom, black 70%, transparent), linear-gradient(to right, transparent, black 35%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+    .app-screen-header.is-hero .app-screen-header-extra > * {
+      flex: 0 1 640px;
+    }
+  }
+}

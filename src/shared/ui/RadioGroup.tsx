@@ -1,1 +1,1 @@
-export { RadioGroup as default } from 'homebooking-design'
+export { RadioGroup as default } from 'oniva-design'

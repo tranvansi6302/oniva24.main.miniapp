@@ -1,0 +1,24 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "result.proto";
+import "common.proto";
+package AccountMenu;
+
+service AccountMenuQuery {
+  rpc GetAllAccountMenus(GetAllAccountMenusRequest) returns (CommonResult);
+  rpc GetDetailAccountMenuById(GetDetailAccountMenuByIdRequest) returns (CommonResult);
+}
+
+message GetAllAccountMenusRequest {
+		optional google.protobuf.BoolValue IncludeInactive = 1;
+		optional google.protobuf.StringValue AppId = 2;
+		optional SkipTakeOption SkipTakeOption = 3;
+		optional PagingOption PagingOption = 4;
+		//repeated OrderByOption OrderBy = 5;
+		optional google.protobuf.StringValue Category = 5;
+		optional google.protobuf.StringValue Search = 6;
+}
+
+message GetDetailAccountMenuByIdRequest {
+	optional google.protobuf.Int32Value Id = 1;
+}

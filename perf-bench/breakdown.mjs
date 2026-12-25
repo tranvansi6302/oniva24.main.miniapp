@@ -1,11 +1,11 @@
-// Tách thời gian khởi động một app trong Ejsc Dev: tải file, chạy JS, API, lần vẽ đầu, animation.
+// Tách thời gian khởi động một app trong Atcorp Dev: tải file, chạy JS, API, lần vẽ đầu, animation.
 //   node breakdown.mjs <url app> <url file tĩnh cùng origin> [cold]
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import puppeteer from 'puppeteer-core'
 
 const ADB = join(process.env.LOCALAPPDATA, 'Android', 'Sdk', 'platform-tools', 'adb.exe')
-const APP = 'homebooking.host'
+const APP = 'oniva.host'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const adb = (...a) =>
   execFileSync(ADB, a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })

@@ -1,8 +1,8 @@
-// Đo khởi động v1 / v2 trong WebView của Ejsc Dev trên máy Android (máy ảo hoặc máy thật) qua adb.
+// Đo khởi động v1 / v2 trong WebView của Atcorp Dev trên máy Android (máy ảo hoặc máy thật) qua adb.
 //   node device.mjs <config.json> [runs] [chỉ-bản-có-tên-bắt-đầu-bằng]
 //   config.json: { "readyText": "chữ của phần tử báo màn đầu đã xong", "apps": [{ "name", "url", "blank" }] }
 // Hai kiểu mở:
-//   lạnh = mở lần đầu: xoá dữ liệu Ejsc Dev (cache HTTP, localStorage, IndexedDB đều trống)
+//   lạnh = mở lần đầu: xoá dữ liệu Atcorp Dev (cache HTTP, localStorage, IndexedDB đều trống)
 //   ấm   = mở lại: tắt hẳn tiến trình rồi mở lại, giữ dữ liệu đã lưu (bản dịch, icon, cache HTTP)
 // "Sẵn sàng" = ô tìm kiếm đầu trang chủ NHÌN THẤY được: trong khung nhìn, không bị ẩn / trong suốt,
 // và không bị lớp nào che (elementFromPoint tại tâm trúng nó).
@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import puppeteer from 'puppeteer-core'
 
 const ADB = join(process.env.LOCALAPPDATA, 'Android', 'Sdk', 'platform-tools', 'adb.exe')
-const APP = 'homebooking.host'
+const APP = 'oniva.host'
 const PORT = 9333
 const CONFIG = JSON.parse(readFileSync(process.argv[2] || 'bench.config.json', 'utf8'))
 const RUNS = Number(process.argv[3] || 6)
@@ -34,13 +34,13 @@ if (document.contentType === 'text/html') {
   // Giả lập bridge của SuperApp thật như nhau cho cả hai bản: người dùng khách, tiếng Việt, trả lời ngay.
   // Không có nó, mock-bridge của v1 tự đăng nhập bằng tài khoản mẫu (token hết hạn) và bật hộp thoại "đăng nhập lại".
   window.__bridgeCalls = [];
-  window.EjscBridge = {
+  window.AtcorpBridge = {
     postMessage(msg) {
       let req = {};
       try { req = JSON.parse(msg) } catch {}
       window.__bridgeCalls.push(req.method);
       const data = req.method === 'getUserInfo' ? { isLoggedIn: false } : req.method === 'getAppLanguage' ? { language: 'vi' } : {};
-      setTimeout(() => window.ejsc && window.ejsc._onNativeResponse && window.ejsc._onNativeResponse(req.id, { success: true, data }), 0);
+      setTimeout(() => window.atcorp && window.atcorp._onNativeResponse && window.atcorp._onNativeResponse(req.id, { success: true, data }), 0);
     },
   };
   window.__m = { lt: 0 };
@@ -98,12 +98,12 @@ async function attach() {
       await sleep(250)
     }
   }
-  throw new Error('Không nối được WebView của Ejsc Dev')
+  throw new Error('Không nối được WebView của Atcorp Dev')
 }
 
 const metricsOf = async (cdp) => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]))
 
-/** Mở Ejsc Dev ở trang trống cùng origin với app (để giữ cache / storage của app), gắn bộ đo, rồi mở app. */
+/** Mở Atcorp Dev ở trang trống cùng origin với app (để giữ cache / storage của app), gắn bộ đo, rồi mở app. */
 async function measure(app, cold) {
   const url = app.url
   if (cold) sh(`pm clear ${APP}`)

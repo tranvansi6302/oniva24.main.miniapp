@@ -1,0 +1,3174 @@
+{
+  "COMMON_RETRY_M": {
+    "vi": "Thử lại",
+    "en": "Retry"
+  },
+  "COMMON_CLOSE_M": {
+    "vi": "Đóng",
+    "en": "Close"
+  },
+  "COMMON_LOGIN_REQUIRED_M": {
+    "vi": "Vui lòng đăng nhập để tiếp tục",
+    "en": "Please log in to continue"
+  },
+  "ACCOUNT_SAVED_POSTS_M": {
+    "vi": "Bài viết đã lưu",
+    "en": "Saved posts"
+  },
+  "COMMUNITY_NO_SAVED_M": {
+    "vi": "Bạn chưa lưu bài viết nào",
+    "en": "No saved posts yet"
+  },
+  "COMMON_CANCEL_M": {
+    "vi": "Huỷ",
+    "en": "Cancel"
+  },
+  "COMMON_CONFIRM_M": {
+    "vi": "Xác nhận",
+    "en": "Confirm"
+  },
+  "COMMON_SAVE_M": {
+    "vi": "Lưu",
+    "en": "Save"
+  },
+  "COMMON_PROCESSING_M": {
+    "vi": "Đang xử lý…",
+    "en": "Processing…"
+  },
+  "COMMON_ERROR_M": {
+    "vi": "Có lỗi xảy ra",
+    "en": "Something went wrong"
+  },
+  "COMMON_END_M": {
+    "vi": "Đã hết",
+    "en": "That's all"
+  },
+  "COMMON_HOME_M": {
+    "vi": "Trang chủ",
+    "en": "Home"
+  },
+  "COMMON_DEV_M": {
+    "vi": "Đang phát triển",
+    "en": "Coming soon"
+  },
+  "PERIOD_ALL_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "PERIOD_ALL_TIME_M": {
+    "vi": "Tất cả thời gian",
+    "en": "All time"
+  },
+  "PERIOD_MONTH_M": {
+    "vi": "Tháng",
+    "en": "Month"
+  },
+  "PERIOD_QUARTER_M": {
+    "vi": "Quý",
+    "en": "Quarter"
+  },
+  "PERIOD_YEAR_M": {
+    "vi": "Năm",
+    "en": "Year"
+  },
+  "PERIOD_CUSTOM_M": {
+    "vi": "Tùy chọn",
+    "en": "Custom"
+  },
+  "PERIOD_PREV_YEAR_M": {
+    "vi": "Năm trước",
+    "en": "Previous year"
+  },
+  "PERIOD_NEXT_YEAR_M": {
+    "vi": "Năm sau",
+    "en": "Next year"
+  },
+  "PERIOD_FROM_M": {
+    "vi": "Từ ngày",
+    "en": "From"
+  },
+  "PERIOD_TO_M": {
+    "vi": "Đến ngày",
+    "en": "To"
+  },
+  "PERIOD_APPLY_M": {
+    "vi": "Áp dụng",
+    "en": "Apply"
+  },
+  "PERIOD_RESET_M": {
+    "vi": "Đặt lại",
+    "en": "Reset"
+  },
+  "PERIOD_TITLE_M": {
+    "vi": "Chọn thời gian",
+    "en": "Select period"
+  },
+  "PERIOD_ALL_DESC_M": {
+    "vi": "Hiển thị toàn bộ dữ liệu lịch sử của bạn",
+    "en": "Show all of your history"
+  },
+  "PERIOD_SHOWING_M": {
+    "vi": "Hiển thị:",
+    "en": "Showing:"
+  },
+  "PERIOD_SELECT_DATE_M": {
+    "vi": "Chọn ngày",
+    "en": "Select date"
+  },
+  "PERIOD_SELECT_END_M": {
+    "vi": "Chọn ngày kết thúc",
+    "en": "Select end date"
+  },
+  "PERIOD_SELECT_START_M": {
+    "vi": "Chọn ngày bắt đầu",
+    "en": "Select start date"
+  },
+  "PERIOD_LAST7_M": {
+    "vi": "7 ngày",
+    "en": "7 days"
+  },
+  "PERIOD_LAST30_M": {
+    "vi": "30 ngày",
+    "en": "30 days"
+  },
+  "PERIOD_LAST90_M": {
+    "vi": "90 ngày",
+    "en": "90 days"
+  },
+  "COMMON_DEV_DESC_M": {
+    "vi": "Tính năng này sẽ sớm có mặt.",
+    "en": "This feature is coming soon."
+  },
+  "COMMON_DONE_M": {
+    "vi": "Xong",
+    "en": "Done"
+  },
+  "COMMON_PICK_DATE_M": {
+    "vi": "Chọn ngày",
+    "en": "Pick a date"
+  },
+  "DEMO_TAB_HOME_M_M": {
+    "vi": "Trang chủ",
+    "en": "Home"
+  },
+  "AUTH_WELCOME_BACK_M": {
+    "vi": "Chào mừng trở lại",
+    "en": "Welcome back"
+  },
+  "AUTH_ENTER_DETAILS_M": {
+    "vi": "Nhập thông tin của bạn bên dưới",
+    "en": "Enter your details below"
+  },
+  "AUTH_PHONE_M": {
+    "vi": "Số điện thoại",
+    "en": "Phone number"
+  },
+  "AUTH_PASSWORD_M": {
+    "vi": "Mật khẩu",
+    "en": "Password"
+  },
+  "AUTH_SIGN_IN_M": {
+    "vi": "Đăng nhập",
+    "en": "Sign in"
+  },
+  "AUTH_FORGOT_M": {
+    "vi": "Quên mật khẩu?",
+    "en": "Forgot your password?"
+  },
+  "AUTH_LOGGING_IN_M": {
+    "vi": "Đang đăng nhập…",
+    "en": "Signing in…"
+  },
+  "AUTH_PHONE_REQUIRED_M": {
+    "vi": "Vui lòng nhập số điện thoại",
+    "en": "Please enter your phone number"
+  },
+  "AUTH_PHONE_INVALID_M": {
+    "vi": "Số điện thoại không hợp lệ",
+    "en": "Invalid phone number"
+  },
+  "AUTH_PASSWORD_REQUIRED_M": {
+    "vi": "Vui lòng nhập mật khẩu",
+    "en": "Please enter your password"
+  },
+  "AUTH_LOGIN_FAILED_M": {
+    "vi": "Đăng nhập thất bại",
+    "en": "Sign in failed"
+  },
+  "PHONE_CHOOSE_COUNTRY_M": {
+    "vi": "Chọn mã vùng",
+    "en": "Choose country code"
+  },
+  "AUTH_CREATE_ACCOUNT_M": {
+    "vi": "Tạo tài khoản",
+    "en": "Create account"
+  },
+  "AUTH_REGISTER_DETAILS_M": {
+    "vi": "Điền thông tin để bắt đầu",
+    "en": "Fill in your details to get started"
+  },
+  "AUTH_EMAIL_M": {
+    "vi": "Email",
+    "en": "Email"
+  },
+  "AUTH_SIGN_UP_M": {
+    "vi": "Đăng ký",
+    "en": "Sign up"
+  },
+  "AUTH_NO_ACCOUNT_M": {
+    "vi": "Chưa có tài khoản?",
+    "en": "Don't have an account?"
+  },
+  "AUTH_HAVE_ACCOUNT_M": {
+    "vi": "Đã có tài khoản?",
+    "en": "Already have an account?"
+  },
+  "AUTH_EMAIL_REQUIRED_M": {
+    "vi": "Vui lòng nhập email",
+    "en": "Please enter your email"
+  },
+  "AUTH_EMAIL_INVALID_M": {
+    "vi": "Email không hợp lệ",
+    "en": "Invalid email"
+  },
+  "AUTH_REGISTER_FAILED_M": {
+    "vi": "Đăng ký thất bại",
+    "en": "Sign up failed"
+  },
+  "AUTH_CONFIRM_PASSWORD_M": {
+    "vi": "Xác nhận mật khẩu",
+    "en": "Confirm password"
+  },
+  "AUTH_CONFIRM_PASSWORD_REQUIRED_M": {
+    "vi": "Vui lòng nhập lại mật khẩu",
+    "en": "Please re-enter your password"
+  },
+  "AUTH_BACK_M": {
+    "vi": "Quay lại",
+    "en": "Back"
+  },
+  "DEMO_TAB_SERVICES_M_M": {
+    "vi": "Dịch vụ",
+    "en": "Services"
+  },
+  "DEMO_TAB_BOOKING_M_M": {
+    "vi": "Đặt lịch",
+    "en": "Booking"
+  },
+  "DEMO_TAB_ACTIVITY_M_M": {
+    "vi": "Hoạt động",
+    "en": "Activity"
+  },
+  "DEMO_TAB_ACCOUNT_M_M": {
+    "vi": "Tài khoản",
+    "en": "Account"
+  },
+  "HOME_SEE_ALL_M": {
+    "vi": "Xem tất cả",
+    "en": "See all"
+  },
+  "COMMON_FROM_M": {
+    "vi": "Từ {price}",
+    "en": "From {price}"
+  },
+  "SERVICES_TITLE_M": {
+    "vi": "Dịch vụ",
+    "en": "Services"
+  },
+  "SERVICES_SUBTITLE_M": {
+    "vi": "Tìm đúng dịch vụ bạn cần",
+    "en": "Find the service you need"
+  },
+  "BOOKING_TITLE_M": {
+    "vi": "Đặt lịch",
+    "en": "Book"
+  },
+  "BOOKING_SERVICE_M": {
+    "vi": "Dịch vụ",
+    "en": "Service"
+  },
+  "BOOKING_DATE_M": {
+    "vi": "Ngày",
+    "en": "Date"
+  },
+  "BOOKING_TIME_M": {
+    "vi": "Giờ",
+    "en": "Time"
+  },
+  "BOOKING_ADDRESS_M": {
+    "vi": "Địa chỉ",
+    "en": "Address"
+  },
+  "BOOKING_CONFIRM_M": {
+    "vi": "Xác nhận đặt lịch",
+    "en": "Confirm booking"
+  },
+  "ACTIVITY_TITLE_M": {
+    "vi": "Hoạt động",
+    "en": "Activity"
+  },
+  "ACTIVITY_SUBTITLE_M": {
+    "vi": "Đơn và lịch đặt của bạn",
+    "en": "Your orders and bookings"
+  },
+  "ACTIVITY_EMPTY_M": {
+    "vi": "Chưa có đơn nào",
+    "en": "No orders yet"
+  },
+  "ACTIVITY_STATUS_DONE_M": {
+    "vi": "Đã xong",
+    "en": "Completed"
+  },
+  "ACTIVITY_STATUS_CANCELLED_M": {
+    "vi": "Đã huỷ",
+    "en": "Cancelled"
+  },
+  "ACCOUNT_GUEST_M": {
+    "vi": "Khách",
+    "en": "Guest"
+  },
+  "ACCOUNT_MEMBER_M": {
+    "vi": "Thành viên Oniva24",
+    "en": "Oniva24 member"
+  },
+  "HOME_SEARCH_SHORT_M": {
+    "vi": "Tìm dịch vụ…",
+    "en": "Search services…"
+  },
+  "HOME_ADS_TITLE_M": {
+    "vi": "Rao vặt đối tác",
+    "en": "Partner classifieds"
+  },
+  "HOME_NEWS_TITLE_M": {
+    "vi": "Tin tức",
+    "en": "News"
+  },
+  "HOME_NEWS_SUB_M": {
+    "vi": "Mẹo hay và tin mới từ Oniva24",
+    "en": "Tips and the latest from Oniva24"
+  },
+  "HOME_ADS_SUB_M": {
+    "vi": "Ưu đãi từ các đối tác quanh bạn",
+    "en": "Deals from partners near you"
+  },
+  "COMMON_BACK_M": {
+    "vi": "Quay lại",
+    "en": "Back"
+  },
+  "COMMON_CLEAR_M": {
+    "vi": "Xoá",
+    "en": "Clear"
+  },
+  "HOME_CHECKING_ACCOUNT_M": {
+    "vi": "Đang kiểm tra thông tin tài khoản, vui lòng đợi...",
+    "en": "Checking your account, please wait..."
+  },
+  "HOME_LOGIN_TO_CONTINUE_M": {
+    "vi": "Vui lòng đăng nhập để tiếp tục",
+    "en": "Please log in to continue"
+  },
+  "HOME_OPEN_PARTNER_FAILED_M": {
+    "vi": "Không mở được ứng dụng Đối tác",
+    "en": "Could not open the Partner app"
+  },
+  "HOME_OPEN_LOGIN_FAILED_M": {
+    "vi": "Không mở được màn đăng nhập",
+    "en": "Could not open the login screen"
+  },
+  "HOME_PARTNER_NEEDS_APP_M": {
+    "vi": "Chỉ mở được trong ứng dụng Oniva24",
+    "en": "Only available in the Oniva24 app"
+  },
+  "HOME_WELCOME_M": {
+    "vi": "Chào {name}",
+    "en": "Hello {name}"
+  },
+  "HOME_NOT_LOGGED_IN_M": {
+    "vi": "Chưa đăng nhập",
+    "en": "Not logged in"
+  },
+  "HOME_STATS_COMMUNITY_M": {
+    "vi": "Cộng đồng",
+    "en": "Community"
+  },
+  "HOME_STATS_COMMUNITY_DESC_M": {
+    "vi": "Kết nối & chia sẻ",
+    "en": "Connect & share"
+  },
+  "HOME_STATS_MEMBER_M": {
+    "vi": "Hội viên",
+    "en": "Membership"
+  },
+  "HOME_STATS_MEMBER_DESC_M": {
+    "vi": "Quyền lợi đặc biệt",
+    "en": "Exclusive benefits"
+  },
+  "HOME_STATS_EXPERT_M": {
+    "vi": "Chuyên gia",
+    "en": "Experts"
+  },
+  "HOME_STATS_EXPERT_DESC_M": {
+    "vi": "Tư vấn chuyên sâu",
+    "en": "Expert advice"
+  },
+  "HOME_VIEW_ALL_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "HOME_QUICK_TITLE_M": {
+    "vi": "⚡ Bạn cần dịch vụ ngay",
+    "en": "⚡ Do you need service now?"
+  },
+  "HOME_QUICK_DESC_M": {
+    "vi": "Không cần đăng nhập",
+    "en": "No login required"
+  },
+  "HOME_OFFERS_TITLE_M": {
+    "vi": "Ưu đãi dành cho bạn",
+    "en": "Special Offers for You"
+  },
+  "HOME_OFFER_EXPIRY_M": {
+    "vi": "HSD: {date}",
+    "en": "Expiry: {date}"
+  },
+  "HOME_OFFER_TAG_PREMIUM_M": {
+    "vi": "Hội viên",
+    "en": "Premium"
+  },
+  "HOME_OFFER_TAG_FREE_M": {
+    "vi": "Miễn phí",
+    "en": "Free"
+  },
+  "HOME_OFFER_TAG_EXPIRED_M": {
+    "vi": "Hết hạn",
+    "en": "Expired"
+  },
+  "HOME_OFFER1_AMOUNT_M": {
+    "vi": "Giảm 20%",
+    "en": "20% Off"
+  },
+  "HOME_OFFER1_TITLE_M": {
+    "vi": "Vệ sinh máy lạnh chuyên sâu",
+    "en": "Deep cleaning air conditioner"
+  },
+  "HOME_OFFER2_AMOUNT_M": {
+    "vi": "Voucher 50K",
+    "en": "Voucher 50K"
+  },
+  "HOME_OFFER2_TITLE_M": {
+    "vi": "Dọn dẹp nhà cửa lần đầu",
+    "en": "First-time house cleaning"
+  },
+  "HOME_OFFER3_AMOUNT_M": {
+    "vi": "Giảm 30K",
+    "en": "30K Off"
+  },
+  "HOME_OFFER3_TITLE_M": {
+    "vi": "Sửa tủ lạnh tại nhà",
+    "en": "Home refrigerator repair"
+  },
+  "HOME_INSIGHTS_TITLE_M": {
+    "vi": "Khám phá giải pháp",
+    "en": "Discover solutions"
+  },
+  "HOME_INSIGHTS_ALL_M": {
+    "vi": "Xem tất cả",
+    "en": "View all"
+  },
+  "HOME_INSIGHT_TAG_TIP_M": {
+    "vi": "Mẹo vặt",
+    "en": "Tips"
+  },
+  "HOME_INSIGHT_TAG_NEWS_M": {
+    "vi": "Tin tức",
+    "en": "News"
+  },
+  "HOME_PENDING_TITLE_M": {
+    "vi": "Tính năng đang phát triển",
+    "en": "Feature under development"
+  },
+  "HOME_PENDING_DESC_M": {
+    "vi": "Chúng tôi đang hoàn thiện tính năng này. Vui lòng quay lại sau nhé!",
+    "en": "We're still working on this feature. Please check back later!"
+  },
+  "HOME_PENDING_BACK_M": {
+    "vi": "Quay lại",
+    "en": "Go back"
+  },
+  "AUTH_LOGIN_BUTTON_M": {
+    "vi": "Đăng nhập",
+    "en": "Log in"
+  },
+  "AUTH_LOGIN_SUCCESS_M": {
+    "vi": "Đăng nhập thành công",
+    "en": "Logged in successfully"
+  },
+  "AUTH_LOGIN_FAILED_TITLE_M": {
+    "vi": "Đăng nhập thất bại",
+    "en": "Login failed"
+  },
+  "AUTH_ERR_INVALID_CREDENTIALS_M": {
+    "vi": "Số điện thoại hoặc mật khẩu không đúng",
+    "en": "Incorrect phone number or password"
+  },
+  "AUTH_ERR_TEL_NOT_FOUND_M": {
+    "vi": "Số điện thoại chưa đăng ký tài khoản",
+    "en": "This phone number is not registered"
+  },
+  "AUTH_ERR_TEL_EXISTED_M": {
+    "vi": "Số điện thoại đã được đăng ký",
+    "en": "This phone number is already registered"
+  },
+  "AUTH_ERR_EMAIL_EXISTED_M": {
+    "vi": "Email đã được sử dụng",
+    "en": "This email is already in use"
+  },
+  "AUTH_ERR_EMAIL_NOT_FOUND_M": {
+    "vi": "Tài khoản chưa có email để nhận mã",
+    "en": "This account has no email to receive the code"
+  },
+  "AUTH_ERR_INVALID_OTP_M": {
+    "vi": "Mã OTP không đúng hoặc đã hết hạn",
+    "en": "Invalid or expired OTP code"
+  },
+  "AUTH_ERR_UNACTIVED_M": {
+    "vi": "Tài khoản chưa được kích hoạt",
+    "en": "This account has not been activated"
+  },
+  "AUTH_ERR_BANNED_M": {
+    "vi": "Tài khoản đã bị khoá",
+    "en": "This account has been locked"
+  },
+  "AUTH_ERR_DELETED_M": {
+    "vi": "Tài khoản đã bị xoá",
+    "en": "This account has been deleted"
+  },
+  "AUTH_COUNTRY_VIETNAM_M": {
+    "vi": "Việt Nam",
+    "en": "Vietnam"
+  },
+  "ACCOUNT_PROFILE_TITLE_M": {
+    "vi": "Thông tin cá nhân",
+    "en": "Personal Info"
+  },
+  "ACCOUNT_CHANGE_PASSWORD_TITLE_M": {
+    "vi": "Đổi mật khẩu",
+    "en": "Change Password"
+  },
+  "ACCOUNT_ADDRESS_BOOK_TITLE_M": {
+    "vi": "Sổ địa chỉ",
+    "en": "Address Book"
+  },
+  "ACCOUNT_NOTIFICATIONS_TITLE_M": {
+    "vi": "Thông báo",
+    "en": "Notifications"
+  },
+  "ACCOUNT_HELP_CENTER_TITLE_M": {
+    "vi": "Trung tâm trợ giúp",
+    "en": "Help Center"
+  },
+  "ACCOUNT_TERMS_TITLE_M": {
+    "vi": "Chính sách bảo mật",
+    "en": "Privacy policy"
+  },
+  "ACCOUNT_NOT_LOGGED_IN_TITLE_M": {
+    "vi": "Bạn chưa đăng nhập",
+    "en": "You are not signed in"
+  },
+  "ACCOUNT_NOT_LOGGED_IN_DESC_M": {
+    "vi": "Đăng nhập để xem và cập nhật thông tin tài khoản của bạn.",
+    "en": "Sign in to view and update your account information."
+  },
+  "ACCOUNT_NO_NAME_M": {
+    "vi": "Người dùng Oniva24",
+    "en": "Oniva24 user"
+  },
+  "ACCOUNT_MISSING_USER_M": {
+    "vi": "Không tìm thấy ID người dùng. Vui lòng thử lại!",
+    "en": "User ID not found. Please try again!"
+  },
+  "ACCOUNT_PROFILE_LOAD_FAILED_M": {
+    "vi": "Có lỗi xảy ra khi tải thông tin hồ sơ",
+    "en": "Failed to load profile information"
+  },
+  "ACCOUNT_AVATAR_PICKED_M": {
+    "vi": "Đã cập nhật ảnh đại diện!",
+    "en": "Avatar updated!"
+  },
+  "ACCOUNT_AVATAR_FAILED_M": {
+    "vi": "Không thể xử lý ảnh",
+    "en": "Could not process the image"
+  },
+  "ACCOUNT_PHONE_M": {
+    "vi": "Số điện thoại",
+    "en": "Phone Number"
+  },
+  "ACCOUNT_EMAIL_M": {
+    "vi": "Email",
+    "en": "Email"
+  },
+  "ACCOUNT_LAST_NAME_M": {
+    "vi": "Họ",
+    "en": "Last Name"
+  },
+  "ACCOUNT_FIRST_NAME_M": {
+    "vi": "Tên",
+    "en": "First Name"
+  },
+  "ACCOUNT_GENDER_M": {
+    "vi": "Giới tính",
+    "en": "Gender"
+  },
+  "ACCOUNT_GENDER_PLACEHOLDER_M": {
+    "vi": "Chọn giới tính",
+    "en": "Select gender"
+  },
+  "ACCOUNT_GENDER_MALE_M": {
+    "vi": "Nam",
+    "en": "Male"
+  },
+  "ACCOUNT_GENDER_FEMALE_M": {
+    "vi": "Nữ",
+    "en": "Female"
+  },
+  "ACCOUNT_BIRTH_DATE_M": {
+    "vi": "Ngày sinh",
+    "en": "Birth Date"
+  },
+  "ACCOUNT_BIRTH_DATE_PLACEHOLDER_M": {
+    "vi": "DD/MM/YYYY",
+    "en": "DD/MM/YYYY"
+  },
+  "ACCOUNT_BIRTH_DATE_INVALID_M": {
+    "vi": "Năm sinh không thể nhỏ hơn 1900!",
+    "en": "Year of birth cannot be before 1900!"
+  },
+  "ACCOUNT_BIRTH_DATE_FUTURE_M": {
+    "vi": "Ngày sinh không thể lớn hơn ngày hiện tại!",
+    "en": "Birth date cannot be in the future!"
+  },
+  "ACCOUNT_ID_CARD_M": {
+    "vi": "Số CCCD",
+    "en": "ID Card"
+  },
+  "ACCOUNT_ID_CARD_INVALID_M": {
+    "vi": "Số CCCD phải gồm đúng 12 chữ số!",
+    "en": "ID Card number must be 12 digits!"
+  },
+  "ACCOUNT_WARD_DISABLED_M": {
+    "vi": "Chọn tỉnh/thành trước",
+    "en": "Select province first"
+  },
+  "ACCOUNT_SAVE_CHANGES_M": {
+    "vi": "Lưu thay đổi",
+    "en": "Save Changes"
+  },
+  "ACCOUNT_INVALID_FORM_M": {
+    "vi": "Vui lòng kiểm tra lại thông tin nhập!",
+    "en": "Please check your inputs!"
+  },
+  "ACCOUNT_NO_CHANGES_M": {
+    "vi": "Thông tin chưa có thay đổi nào!",
+    "en": "Nothing has changed!"
+  },
+  "ACCOUNT_PROFILE_SAVED_M": {
+    "vi": "Đã cập nhật thông tin hồ sơ!",
+    "en": "Profile updated!"
+  },
+  "ACCOUNT_PROFILE_SAVE_FAILED_M": {
+    "vi": "Cập nhật thất bại: {message}",
+    "en": "Update failed: {message}"
+  },
+  "ACCOUNT_PASSWORD_HINT_M": {
+    "vi": "Mật khẩu mới phải đảm bảo tính bảo mật cao, không nên trùng với các mật khẩu của ứng dụng khác đã sử dụng.",
+    "en": "Your new password should be strong and not reused from other apps."
+  },
+  "ACCOUNT_OLD_PASSWORD_M": {
+    "vi": "Mật khẩu hiện tại",
+    "en": "Current Password"
+  },
+  "ACCOUNT_OLD_PASSWORD_REQUIRED_M": {
+    "vi": "Vui lòng nhập mật khẩu hiện tại",
+    "en": "Please enter current password"
+  },
+  "ACCOUNT_NEW_PASSWORD_M": {
+    "vi": "Mật khẩu mới",
+    "en": "New Password"
+  },
+  "ACCOUNT_NEW_PASSWORD_REQUIRED_M": {
+    "vi": "Vui lòng nhập mật khẩu mới",
+    "en": "Please enter new password"
+  },
+  "ACCOUNT_NEW_PASSWORD_MIN_M": {
+    "vi": "Mật khẩu phải dài từ 6 ký tự trở lên",
+    "en": "Password must be at least 6 characters"
+  },
+  "ACCOUNT_CONFIRM_PASSWORD_M": {
+    "vi": "Xác nhận mật khẩu mới",
+    "en": "Confirm New Password"
+  },
+  "ACCOUNT_CONFIRM_PASSWORD_REQUIRED_M": {
+    "vi": "Vui lòng xác nhận mật khẩu mới",
+    "en": "Please confirm your new password"
+  },
+  "ACCOUNT_CONFIRM_PASSWORD_MISMATCH_M": {
+    "vi": "Mật khẩu xác nhận không trùng khớp",
+    "en": "Passwords do not match"
+  },
+  "ACCOUNT_UPDATE_PASSWORD_M": {
+    "vi": "Cập nhật mật khẩu",
+    "en": "Update Password"
+  },
+  "ACCOUNT_PASSWORD_CHANGED_M": {
+    "vi": "Đổi mật khẩu thành công!",
+    "en": "Password changed successfully!"
+  },
+  "ACCOUNT_PASSWORD_CHANGE_FAILED_M": {
+    "vi": "Đổi mật khẩu thất bại: {message}",
+    "en": "Password change failed: {message}"
+  },
+  "ACCOUNT_SEND_OTP_M": {
+    "vi": "Gửi mã",
+    "en": "Send code"
+  },
+  "ACCOUNT_OTP_SENT_M": {
+    "vi": "Đã gửi mã OTP",
+    "en": "OTP has been sent"
+  },
+  "ACCOUNT_OTP_SEND_FAILED_M": {
+    "vi": "Gửi OTP thất bại: {message}",
+    "en": "Failed to send OTP: {message}"
+  },
+  "ACCOUNT_OTP_LABEL_M": {
+    "vi": "Mã OTP",
+    "en": "OTP code"
+  },
+  "ACCOUNT_OTP_REQUIRED_M": {
+    "vi": "Vui lòng nhập mã OTP",
+    "en": "Please enter the OTP code"
+  },
+  "ACCOUNT_OTP_INVALID_M": {
+    "vi": "Mã OTP phải gồm 6 chữ số",
+    "en": "OTP must be 6 digits"
+  },
+  "ACCOUNT_NEW_EMAIL_TITLE_M": {
+    "vi": "Nhập email mới",
+    "en": "Enter new email"
+  },
+  "ACCOUNT_NEW_EMAIL_DESC_M": {
+    "vi": "Nhập email mới, rồi bấm Gửi mã. Hệ thống gửi 1 mã tới email hiện tại và 1 mã tới email mới.",
+    "en": "Enter the new email, then tap Send code. One code is sent to your current email and another to the new email."
+  },
+  "ACCOUNT_EMAIL_OTP_SENT_DESC_M": {
+    "vi": "Mã OTP đã gửi về email hiện tại và email mới. Vui lòng kiểm tra hộp thư, kể cả thư rác (spam).",
+    "en": "OTPs were sent to your current and new email. Please check your inbox, including spam."
+  },
+  "ACCOUNT_NEW_EMAIL_M": {
+    "vi": "Email mới",
+    "en": "New email"
+  },
+  "ACCOUNT_NEW_EMAIL_REQUIRED_M": {
+    "vi": "Vui lòng nhập email mới",
+    "en": "Please enter a new email"
+  },
+  "ACCOUNT_EMAIL_INVALID_M": {
+    "vi": "Email không hợp lệ!",
+    "en": "Invalid email!"
+  },
+  "ACCOUNT_NEW_EMAIL_SAME_M": {
+    "vi": "Email mới phải khác email hiện tại",
+    "en": "New email must be different from the current email"
+  },
+  "ACCOUNT_OTP_CURRENT_EMAIL_M": {
+    "vi": "Mã từ email hiện tại",
+    "en": "Code from current email"
+  },
+  "ACCOUNT_OTP_NEW_EMAIL_M": {
+    "vi": "Mã từ email mới",
+    "en": "Code from new email"
+  },
+  "ACCOUNT_EMAIL_CHANGED_M": {
+    "vi": "Đổi email thành công!",
+    "en": "Email updated successfully!"
+  },
+  "ACCOUNT_EMAIL_CHANGE_FAILED_M": {
+    "vi": "Đổi email thất bại: {message}",
+    "en": "Failed to update email: {message}"
+  },
+  "ACCOUNT_NEW_PHONE_TITLE_M": {
+    "vi": "Nhập số điện thoại mới",
+    "en": "Enter new phone number"
+  },
+  "ACCOUNT_NEW_PHONE_DESC_M": {
+    "vi": "Nhập số điện thoại mới, rồi bấm Gửi mã. Mã sẽ được gửi tới email hiện tại.",
+    "en": "Enter the new phone number, then tap Send code. The code will be sent to your current email."
+  },
+  "ACCOUNT_NEW_PHONE_M": {
+    "vi": "Số điện thoại mới",
+    "en": "New phone number"
+  },
+  "ACCOUNT_NEW_PHONE_REQUIRED_M": {
+    "vi": "Vui lòng nhập số điện thoại mới",
+    "en": "Please enter a new phone number"
+  },
+  "ACCOUNT_NEW_PHONE_INVALID_M": {
+    "vi": "Số điện thoại không hợp lệ",
+    "en": "Invalid phone number"
+  },
+  "ACCOUNT_NEW_PHONE_SAME_M": {
+    "vi": "Số điện thoại mới phải khác số hiện tại",
+    "en": "New phone number must be different from the current one"
+  },
+  "ACCOUNT_PHONE_CHANGED_M": {
+    "vi": "Đổi số điện thoại thành công!",
+    "en": "Phone number updated successfully!"
+  },
+  "ACCOUNT_PHONE_CHANGE_FAILED_M": {
+    "vi": "Đổi số điện thoại thất bại: {message}",
+    "en": "Failed to update phone number: {message}"
+  },
+  "ACCOUNT_ADDRESS_SEARCH_M": {
+    "vi": "Tìm kiếm...",
+    "en": "Search..."
+  },
+  "ACCOUNT_ADDRESS_EMPTY_M": {
+    "vi": "Không tìm thấy thông tin địa chỉ nào phù hợp.",
+    "en": "No matching addresses found."
+  },
+  "ACCOUNT_ADDRESS_LOAD_FAILED_M": {
+    "vi": "Không tải được sổ địa chỉ",
+    "en": "Failed to load the address book"
+  },
+  "ACCOUNT_ADDRESS_DEFAULT_M": {
+    "vi": "Mặc định",
+    "en": "Default"
+  },
+  "ACCOUNT_ADDRESS_NO_NOTE_M": {
+    "vi": "Không có ghi chú",
+    "en": "No description"
+  },
+  "ACCOUNT_EDIT_M": {
+    "vi": "Sửa",
+    "en": "Edit"
+  },
+  "ACCOUNT_DELETE_M": {
+    "vi": "Xóa",
+    "en": "Delete"
+  },
+  "ACCOUNT_SECURITY_TITLE_M": {
+    "vi": "Bảo mật thông tin",
+    "en": "Information Security"
+  },
+  "ACCOUNT_SECURITY_DESC_M": {
+    "vi": "Thông tin địa chỉ của bạn được bảo mật và chỉ sử dụng cho mục đích giao hàng.",
+    "en": "Your address information is secured and only used for delivery purposes."
+  },
+  "ACCOUNT_ADD_ADDRESS_M": {
+    "vi": "Thêm địa chỉ",
+    "en": "Add Address"
+  },
+  "ACCOUNT_DELETE_ADDRESS_TITLE_M": {
+    "vi": "Xác nhận xóa địa chỉ",
+    "en": "Delete this address?"
+  },
+  "ACCOUNT_DELETE_ADDRESS_DESC_M": {
+    "vi": "Bạn có chắc chắn muốn xóa địa chỉ này? Hành động này không thể hoàn tác.",
+    "en": "Are you sure you want to delete this address? This action cannot be undone."
+  },
+  "ACCOUNT_ADDRESS_DELETED_M": {
+    "vi": "Xóa địa chỉ thành công!",
+    "en": "Address deleted successfully!"
+  },
+  "ACCOUNT_ADDRESS_DELETE_FAILED_M": {
+    "vi": "Xóa địa chỉ thất bại",
+    "en": "Failed to delete address"
+  },
+  "ACCOUNT_NOTIFICATIONS_EMPTY_M": {
+    "vi": "Bạn chưa có thông báo nào",
+    "en": "You have no notifications yet"
+  },
+  "ACCOUNT_FAQ_SEARCH_M": {
+    "vi": "Tìm kiếm câu hỏi giải đáp...",
+    "en": "Search questions..."
+  },
+  "ACCOUNT_CONTACT_TITLE_M": {
+    "vi": "Liên hệ hỗ trợ",
+    "en": "Contact support"
+  },
+  "ACCOUNT_HOTLINE_LABEL_M": {
+    "vi": "Hotline 24/7",
+    "en": "Hotline 24/7"
+  },
+  "ACCOUNT_HOTLINE_TITLE_M": {
+    "vi": "Liên hệ Hotline",
+    "en": "Hotline"
+  },
+  "ACCOUNT_HOTLINE_FALLBACK_M": {
+    "vi": "Vui lòng gọi Hotline: {phone} để được hỗ trợ trực tiếp.",
+    "en": "Please call our Hotline: {phone} for direct support."
+  },
+  "ACCOUNT_EMAIL_LABEL_M": {
+    "vi": "Gửi Email",
+    "en": "Send Email"
+  },
+  "ACCOUNT_ADDRESS_LABEL_M": {
+    "vi": "Địa chỉ liên hệ",
+    "en": "Contact address"
+  },
+  "ACCOUNT_WORKING_HOURS_M": {
+    "vi": "Thời gian làm việc: 08:00 - 20:00 hàng ngày (kể cả lễ tết)",
+    "en": "Working hours: 08:00 - 20:00 daily (including holidays)"
+  },
+  "ACCOUNT_FAQ_TITLE_M": {
+    "vi": "Câu hỏi thường gặp (FAQ)",
+    "en": "Frequently Asked Questions (FAQ)"
+  },
+  "ACCOUNT_FAQ_EMPTY_M": {
+    "vi": "Không tìm thấy câu hỏi phù hợp với tìm kiếm của bạn.",
+    "en": "No questions match your search."
+  },
+  "ACCOUNT_POLICY_UPDATED_AT_M": {
+    "vi": "Cập nhật lần cuối: {date}",
+    "en": "Last updated: {date}"
+  },
+  "ACTIVITY_EXPLORE_M": {
+    "vi": "Khám phá dịch vụ",
+    "en": "Explore services"
+  },
+  "ACTIVITY_ORDER_ID_M": {
+    "vi": "Mã đơn {id}",
+    "en": "Order ID {id}"
+  },
+  "ACTIVITY_STATUS_PENDING_M": {
+    "vi": "Chờ xác nhận",
+    "en": "Awaiting confirmation"
+  },
+  "ACTIVITY_CUSTOMER_M": {
+    "vi": "Khách hàng",
+    "en": "Customer"
+  },
+  "ACTIVITY_CONTACT_M": {
+    "vi": "Liên hệ",
+    "en": "Contact"
+  },
+  "ACTIVITY_CONDITION_M": {
+    "vi": "Tình trạng",
+    "en": "Condition"
+  },
+  "ACTIVITY_NO_CONDITION_M": {
+    "vi": "Không có ghi chú tình trạng.",
+    "en": "No condition notes."
+  },
+  "ACTIVITY_CONFIRM_NOTE_M": {
+    "vi": "Oniva24 sẽ liên hệ xác nhận trước khi chuyên viên đến nhà.",
+    "en": "Oniva24 will contact you to confirm before the specialist arrives."
+  },
+  "ACTIVITY_DETAIL_M": {
+    "vi": "Chi tiết",
+    "en": "Details"
+  },
+  "ACTIVITY_SHEET_TITLE_M": {
+    "vi": "Chi tiết đơn hàng",
+    "en": "Order Details"
+  },
+  "ACTIVITY_TIMELINE_TITLE_M": {
+    "vi": "Tiến trình đơn hàng",
+    "en": "Order Progress"
+  },
+  "ACTIVITY_NOTES_TITLE_M": {
+    "vi": "Ghi chú dịch vụ",
+    "en": "Service Notes"
+  },
+  "ACTIVITY_CONDITION_LABEL_M": {
+    "vi": "Tình trạng cần hỗ trợ",
+    "en": "Condition needing support"
+  },
+  "ACTIVITY_EXTRA_REQUEST_M": {
+    "vi": "Yêu cầu thêm",
+    "en": "Additional requests"
+  },
+  "ACTIVITY_NO_EXTRA_REQUEST_M": {
+    "vi": "Không có yêu cầu thêm.",
+    "en": "No additional requests."
+  },
+  "ACTIVITY_TL_BOOKED_DESC_M": {
+    "vi": "Đơn {id} đã được tạo trên Oniva24.",
+    "en": "Order {id} has been created on Oniva24."
+  },
+  "ACTIVITY_TL_PENDING_M": {
+    "vi": "Chờ xác nhận",
+    "en": "Awaiting confirmation"
+  },
+  "ACTIVITY_TL_CONFIRMED_M": {
+    "vi": "Đã xác nhận",
+    "en": "Confirmed"
+  },
+  "ACTIVITY_TL_UPCOMING_M": {
+    "vi": "Sắp tới",
+    "en": "Upcoming"
+  },
+  "ACTIVITY_BOOK_NOW_M": {
+    "vi": "Đặt ngay",
+    "en": "Book now"
+  },
+  "ADDRESSES_ADD_TITLE_M": {
+    "vi": "Thêm địa chỉ",
+    "en": "Add New Address"
+  },
+  "ADDRESSES_EDIT_TITLE_M": {
+    "vi": "Cập nhật địa chỉ",
+    "en": "Update Address"
+  },
+  "ADDRESSES_NAME_M": {
+    "vi": "Tên gợi nhớ (Ví dụ: Nhà riêng, Công ty)",
+    "en": "Alias Name (e.g., Home, Office)"
+  },
+  "ADDRESSES_PROVINCE_M": {
+    "vi": "Tỉnh / Thành phố",
+    "en": "Province / City"
+  },
+  "ADDRESSES_PROVINCE_PLACEHOLDER_M": {
+    "vi": "Chọn Tỉnh / Thành phố",
+    "en": "Select Province / City"
+  },
+  "ADDRESSES_PROVINCE_REQUIRED_M": {
+    "vi": "Vui lòng chọn Tỉnh/Thành phố",
+    "en": "Please select Province / City"
+  },
+  "ADDRESSES_WARD_M": {
+    "vi": "Phường / Xã",
+    "en": "Ward / Commune"
+  },
+  "ADDRESSES_WARD_PLACEHOLDER_M": {
+    "vi": "Chọn Phường / Xã",
+    "en": "Select Ward / Commune"
+  },
+  "ADDRESSES_WARD_LOADING_M": {
+    "vi": "Đang tải...",
+    "en": "Loading..."
+  },
+  "ADDRESSES_WARD_DISABLED_M": {
+    "vi": "Vui lòng chọn Tỉnh/Thành phố trước",
+    "en": "Please select Province / City first"
+  },
+  "ADDRESSES_WARD_REQUIRED_M": {
+    "vi": "Vui lòng chọn Phường/Xã",
+    "en": "Please select Ward / Commune"
+  },
+  "ADDRESSES_DETAIL_M": {
+    "vi": "Địa chỉ chi tiết",
+    "en": "Detailed Address"
+  },
+  "ADDRESSES_DETAIL_REQUIRED_M": {
+    "vi": "Vui lòng nhập địa chỉ chi tiết",
+    "en": "Please enter detailed address"
+  },
+  "ADDRESSES_NOTE_M": {
+    "vi": "Ghi chú (Không bắt buộc)",
+    "en": "Notes (Optional)"
+  },
+  "ADDRESSES_SET_DEFAULT_M": {
+    "vi": "Đặt làm địa chỉ mặc định",
+    "en": "Set as default address"
+  },
+  "ADDRESSES_CREATED_M": {
+    "vi": "Thêm mới địa chỉ thành công!",
+    "en": "Address added successfully!"
+  },
+  "ADDRESSES_UPDATED_M": {
+    "vi": "Cập nhật địa chỉ thành công!",
+    "en": "Address updated successfully!"
+  },
+  "ADDRESSES_SAVE_FAILED_M": {
+    "vi": "Lưu địa chỉ thất bại",
+    "en": "Failed to save address"
+  },
+  "BOOKING_STEP_CONFIRM_M": {
+    "vi": "Xác nhận",
+    "en": "Confirm"
+  },
+  "BOOKING_NO_NAME_M": {
+    "vi": "Chưa cập nhật tên",
+    "en": "Name not updated"
+  },
+  "BOOKING_NO_PHONE_M": {
+    "vi": "Chưa có số điện thoại",
+    "en": "No phone number"
+  },
+  "BOOKING_ADDRESS_PLACEHOLDER_M": {
+    "vi": "Chạm để chọn địa chỉ...",
+    "en": "Tap to choose an address..."
+  },
+  "BOOKING_SERVICE_SELECT_M": {
+    "vi": "Chọn dịch vụ",
+    "en": "Select Service"
+  },
+  "BOOKING_SERVICE_LOAD_FAILED_M": {
+    "vi": "Chưa tải được danh sách dịch vụ, vui lòng thử lại sau.",
+    "en": "Couldn't load the service list, please try again later."
+  },
+  "BOOKING_SERVICE_LIST_TITLE_M": {
+    "vi": "Danh sách dịch vụ",
+    "en": "Services"
+  },
+  "BOOKING_SERVICE_SEARCH_M": {
+    "vi": "Tìm kiếm dịch vụ...",
+    "en": "Search services..."
+  },
+  "BOOKING_SERVICE_NOT_FOUND_M": {
+    "vi": "Không tìm thấy dịch vụ nào phù hợp.",
+    "en": "No matching services found."
+  },
+  "BOOKING_TIME_SLOT_M": {
+    "vi": "Giờ",
+    "en": "Time slot"
+  },
+  "BOOKING_NO_SLOTS_TODAY_M": {
+    "vi": "Hôm nay đã hết khung giờ khả dụng. Vui lòng chọn ngày tiếp theo.",
+    "en": "No more time slots today. Please choose another day."
+  },
+  "BOOKING_CONDITION_PLACEHOLDER_M": {
+    "vi": "Mô tả tình trạng, ví dụ: vòi nước bếp bị rò rỉ…",
+    "en": "Describe the problem, e.g. the kitchen tap is leaking…"
+  },
+  "BOOKING_CONTACT_TITLE_M": {
+    "vi": "Thông tin liên hệ",
+    "en": "Contact Information"
+  },
+  "BOOKING_CUSTOMER_M": {
+    "vi": "Khách hàng",
+    "en": "Customer"
+  },
+  "BOOKING_PHONE_M": {
+    "vi": "Số điện thoại",
+    "en": "Phone number"
+  },
+  "BOOKING_CONTACT_M": {
+    "vi": "Liên hệ",
+    "en": "Contact"
+  },
+  "BOOKING_PLACE_LABEL_M": {
+    "vi": "Địa chỉ thực hiện",
+    "en": "Service address"
+  },
+  "BOOKING_BOOK_NOW_M": {
+    "vi": "Đặt ngay",
+    "en": "Book now"
+  },
+  "BOOKING_PAYMENT_METHOD_M": {
+    "vi": "Phương thức thanh toán",
+    "en": "Payment method"
+  },
+  "BOOKING_PAY_AFTER_SERVICE_M": {
+    "vi": "Thanh toán sau dịch vụ",
+    "en": "Pay after service"
+  },
+  "BOOKING_NO_CONDITION_M": {
+    "vi": "Không có ghi chú tình trạng.",
+    "en": "No condition notes."
+  },
+  "BOOKING_SUBMIT_M": {
+    "vi": "Xác nhận & Gửi yêu cầu",
+    "en": "Confirm & Submit"
+  },
+  "BOOKING_MY_ADDRESSES_M": {
+    "vi": "Địa chỉ của tôi",
+    "en": "My addresses"
+  },
+  "BOOKING_PICK_ADDRESS_M": {
+    "vi": "Chọn địa chỉ thực hiện dịch vụ",
+    "en": "Choose the service address"
+  },
+  "BOOKING_NO_ADDRESSES_M": {
+    "vi": "Bạn chưa lưu địa chỉ nào. Vui lòng thêm mới.",
+    "en": "You have no saved addresses. Please add one."
+  },
+  "BOOKING_DEFAULT_ADDRESS_M": {
+    "vi": "Mặc định",
+    "en": "Default"
+  },
+  "BOOKING_EDIT_ADDRESS_M": {
+    "vi": "Sửa",
+    "en": "Edit"
+  },
+  "BOOKING_ADD_ADDRESS_M": {
+    "vi": "Thêm địa chỉ mới",
+    "en": "Add new address"
+  },
+  "BOOKING_ERROR_SERVICE_M": {
+    "vi": "Vui lòng chọn dịch vụ cần đặt lịch.",
+    "en": "Please select a service to book."
+  },
+  "BOOKING_ERROR_NAME_M": {
+    "vi": "Vui lòng nhập họ và tên khách hàng.",
+    "en": "Please enter the customer's full name."
+  },
+  "BOOKING_ERROR_PHONE_M": {
+    "vi": "Vui lòng nhập số điện thoại liên hệ.",
+    "en": "Please enter a contact phone number."
+  },
+  "BOOKING_ERROR_PHONE_LENGTH_M": {
+    "vi": "Số điện thoại phải gồm đúng 10 số.",
+    "en": "Phone number must have exactly 10 digits."
+  },
+  "BOOKING_ERROR_ADDRESS_M": {
+    "vi": "Vui lòng cung cấp địa chỉ thực hiện dịch vụ.",
+    "en": "Please provide the service address."
+  },
+  "BOOKING_ERROR_SCHEDULE_M": {
+    "vi": "Vui lòng chọn ngày hẹn và khung giờ đến.",
+    "en": "Please select an appointment date and arrival time."
+  },
+  "BOOKING_ERROR_PAST_SLOT_M": {
+    "vi": "Vui lòng chọn khung giờ lớn hơn giờ hiện tại.",
+    "en": "Please choose a time later than now."
+  },
+  "BOOKING_SUBMITTED_M": {
+    "vi": "Đã gửi yêu cầu đặt lịch thành công!",
+    "en": "Your booking request has been sent!"
+  },
+  "BOOKING_SUBMIT_FAILED_M": {
+    "vi": "Không gửi được yêu cầu đặt lịch, vui lòng thử lại.",
+    "en": "Couldn't send your booking request, please try again."
+  },
+  "BOOKING_SUCCESS_TITLE_M": {
+    "vi": "Đặt lịch thành công",
+    "en": "Booking sent"
+  },
+  "BOOKING_SUCCESS_DESC_M": {
+    "vi": "Oniva24 sẽ gọi xác nhận lịch hẹn. Lịch đang ở trạng thái Chờ xác nhận.",
+    "en": "Oniva24 will call to confirm. Your booking is awaiting confirmation."
+  },
+  "BOOKING_ORDER_ID_M": {
+    "vi": "Mã đơn {id}",
+    "en": "Order ID {id}"
+  },
+  "BOOKING_STATUS_PENDING_M": {
+    "vi": "Chờ xác nhận",
+    "en": "Awaiting confirmation"
+  },
+  "BOOKING_VIEW_ORDER_M": {
+    "vi": "Xem đơn hàng",
+    "en": "View Order"
+  },
+  "NEWS_TITLE_M": {
+    "vi": "Tin tức",
+    "en": "News"
+  },
+  "NEWS_DETAIL_TITLE_M": {
+    "vi": "Tin tức",
+    "en": "News"
+  },
+  "NEWS_SEARCH_PLACEHOLDER_M": {
+    "vi": "Tìm kiếm bài viết...",
+    "en": "Search articles..."
+  },
+  "NEWS_ALL_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "NEWS_EMPTY_M": {
+    "vi": "Không tìm thấy bài viết nào",
+    "en": "No articles found"
+  },
+  "NEWS_EMPTY_HINT_M": {
+    "vi": "Thử đổi từ khoá hoặc chọn danh mục khác.",
+    "en": "Try a different keyword or another category."
+  },
+  "NEWS_LOAD_ERROR_M": {
+    "vi": "Không thể tải tin tức",
+    "en": "Could not load news"
+  },
+  "NEWS_DETAIL_ERROR_M": {
+    "vi": "Không thể tải bài viết",
+    "en": "Could not load the article"
+  },
+  "NEWS_DEFAULT_CATEGORY_M": {
+    "vi": "Tin tức",
+    "en": "News"
+  },
+  "NEWS_SOURCE_M": {
+    "vi": "Oniva24",
+    "en": "Oniva24"
+  },
+  "NEWS_UPDATED_M": {
+    "vi": "Cập nhật {date}",
+    "en": "Updated {date}"
+  },
+  "OFFER_TITLE_M": {
+    "vi": "Ưu đãi",
+    "en": "Offers"
+  },
+  "OFFER_EXPIRY_M": {
+    "vi": "HSD: {date}",
+    "en": "Exp: {date}"
+  },
+  "PARTNER_LIST_TITLE_M": {
+    "vi": "Đối tác",
+    "en": "Partners"
+  },
+  "PARTNER_ALL_SERVICES_TITLE_M": {
+    "vi": "Dịch vụ của đối tác",
+    "en": "Partner services"
+  },
+  "PARTNER_ALL_CATEGORIES_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "PARTNER_EMPTY_TITLE_M": {
+    "vi": "Chưa có đối tác phù hợp",
+    "en": "No matching partners"
+  },
+  "PARTNER_EMPTY_M": {
+    "vi": "Chưa có đối tác nào trong danh mục này",
+    "en": "No partners in this category yet"
+  },
+  "PARTNER_LOAD_FAILED_M": {
+    "vi": "Không tải được danh sách đối tác.",
+    "en": "Could not load partners."
+  },
+  "PARTNER_REVIEWS_M": {
+    "vi": "{n} đánh giá",
+    "en": "{n} reviews"
+  },
+  "PARTNER_SERVICE_COUNT_M": {
+    "vi": "{n} dịch vụ",
+    "en": "{n} services"
+  },
+  "PARTNER_DISTANCE_KM_M": {
+    "vi": "{km} km",
+    "en": "{km} km"
+  },
+  "PARTNER_DEFAULT_NAME_M": {
+    "vi": "Ẩn danh",
+    "en": "Anonymous"
+  },
+  "PARTNER_SEARCH_PLACEHOLDER_M": {
+    "vi": "Tìm dịch vụ bạn cần...",
+    "en": "Find the service you need..."
+  },
+  "PARTNER_FILTER_M": {
+    "vi": "Bộ lọc",
+    "en": "Filters"
+  },
+  "PARTNER_FILTER_TITLE_M": {
+    "vi": "Bộ lọc",
+    "en": "Filters"
+  },
+  "PARTNER_SORT_TITLE_M": {
+    "vi": "Thứ tự sắp xếp (Phạm vi phục vụ)",
+    "en": "Sort order (service range)"
+  },
+  "PARTNER_SORT_DESC_M": {
+    "vi": "Phạm vi phục vụ: Giảm dần (Mặc định)",
+    "en": "Service range: Descending (Default)"
+  },
+  "PARTNER_SORT_ASC_M": {
+    "vi": "Phạm vi phục vụ: Tăng dần",
+    "en": "Service range: Ascending"
+  },
+  "PARTNER_APPLY_M": {
+    "vi": "Áp dụng",
+    "en": "Apply"
+  },
+  "PARTNER_NOT_FOUND_M": {
+    "vi": "Không tìm thấy đối tác.",
+    "en": "Partner not found."
+  },
+  "PARTNER_DETAIL_FAILED_M": {
+    "vi": "Không tải được thông tin đối tác.",
+    "en": "Could not load partner info."
+  },
+  "PARTNER_RADIUS_M": {
+    "vi": "Phục vụ trong {km} km",
+    "en": "Serves within {km} km"
+  },
+  "PARTNER_STAT_EXP_M": {
+    "vi": "Kinh nghiệm",
+    "en": "Experience"
+  },
+  "PARTNER_STAT_EXP_VALUE_M": {
+    "vi": "{years} năm",
+    "en": "{years} years"
+  },
+  "PARTNER_STAT_SERVED_M": {
+    "vi": "Đã phục vụ",
+    "en": "Served"
+  },
+  "PARTNER_SERVICES_EMPTY_M": {
+    "vi": "Chưa có dịch vụ được duyệt",
+    "en": "No approved services yet"
+  },
+  "PARTNER_DEFAULT_SERVICE_NAME_M": {
+    "vi": "Dịch vụ",
+    "en": "Service"
+  },
+  "PARTNER_SEARCH_SERVICES_M": {
+    "vi": "Tìm dịch vụ...",
+    "en": "Search services..."
+  },
+  "PARTNER_SEARCH_SERVICES_EMPTY_M": {
+    "vi": "Không tìm thấy dịch vụ phù hợp",
+    "en": "No matching services found"
+  },
+  "PARTNER_FILTER_PRICE_M": {
+    "vi": "Giá",
+    "en": "Price"
+  },
+  "PARTNER_SORT_DEFAULT_M": {
+    "vi": "Mặc định",
+    "en": "Default"
+  },
+  "PARTNER_PRICE_ASC_M": {
+    "vi": "Giá thấp → cao",
+    "en": "Price low to high"
+  },
+  "PARTNER_PRICE_DESC_M": {
+    "vi": "Giá cao → thấp",
+    "en": "Price high to low"
+  },
+  "PARTNER_PRICE_FROM_M": {
+    "vi": "Từ {price}",
+    "en": "From {price}"
+  },
+  "PARTNER_CONTACT_PRICE_M": {
+    "vi": "Liên hệ",
+    "en": "Contact"
+  },
+  "SERVICES_SEARCH_PLACEHOLDER_M": {
+    "vi": "Tìm dịch vụ bạn cần...",
+    "en": "Find the service you need..."
+  },
+  "SERVICES_SEARCH_INPUT_PLACEHOLDER_M": {
+    "vi": "Tìm theo tên dịch vụ, danh mục...",
+    "en": "Search by service name, category..."
+  },
+  "SERVICES_SEARCH_COUNT_M": {
+    "vi": "Tìm thấy {n} dịch vụ",
+    "en": "Found {n} services"
+  },
+  "SERVICES_SEARCH_EMPTY_RESULTS_M": {
+    "vi": "Không tìm thấy kết quả phù hợp",
+    "en": "No matching results"
+  },
+  "SERVICES_SEARCH_EMPTY_LIST_M": {
+    "vi": "Chưa có dịch vụ",
+    "en": "No services yet"
+  },
+  "SERVICES_FILTER_TITLE_M": {
+    "vi": "Bộ lọc",
+    "en": "Filters"
+  },
+  "SERVICES_FILTER_SORT_M": {
+    "vi": "Sắp xếp",
+    "en": "Sort"
+  },
+  "SERVICES_FILTER_SORT_DEFAULT_M": {
+    "vi": "Mặc định",
+    "en": "Default"
+  },
+  "SERVICES_FILTER_SORT_NAME_ASC_M": {
+    "vi": "Tên A → Z",
+    "en": "Name A → Z"
+  },
+  "SERVICES_FILTER_SORT_NAME_DESC_M": {
+    "vi": "Tên Z → A",
+    "en": "Name Z → A"
+  },
+  "SERVICES_FILTER_CLEAR_M": {
+    "vi": "Xóa bộ lọc",
+    "en": "Clear filters"
+  },
+  "SERVICES_FILTER_LOCATION_M": {
+    "vi": "Khu vực",
+    "en": "Location"
+  },
+  "SERVICES_FILTER_APPLY_M": {
+    "vi": "Áp dụng",
+    "en": "Apply"
+  },
+  "SERVICES_LOCATION_PICK_M": {
+    "vi": "Vị trí hiện tại",
+    "en": "Current location"
+  },
+  "SERVICES_LOCATION_ALL_M": {
+    "vi": "Tất cả khu vực (Toàn quốc)",
+    "en": "All areas (Nationwide)"
+  },
+  "SERVICES_LOCATION_LOADING_M": {
+    "vi": "Đang lấy...",
+    "en": "Locating..."
+  },
+  "SERVICES_LOCATION_GET_M": {
+    "vi": "Lấy vị trí hiện tại",
+    "en": "Get current location"
+  },
+  "SERVICES_LOCATION_CLEAR_M": {
+    "vi": "Xóa lọc",
+    "en": "Clear"
+  },
+  "SERVICES_PROVINCE_M": {
+    "vi": "Tỉnh / Thành phố",
+    "en": "Province / City"
+  },
+  "SERVICES_PROVINCE_PLACEHOLDER_M": {
+    "vi": "Chọn Tỉnh / Thành phố",
+    "en": "Select Province / City"
+  },
+  "SERVICES_CATEGORIES_TITLE_M": {
+    "vi": "Danh mục dịch vụ",
+    "en": "Service categories"
+  },
+  "SERVICES_PROVIDED_SERVICES_TITLE_M": {
+    "vi": "Dịch vụ cung cấp",
+    "en": "Provided services"
+  },
+  "SERVICES_PROVIDED_SERVICES_EMPTY_M": {
+    "vi": "Chưa có dịch vụ nào trong danh mục này",
+    "en": "No services in this category yet"
+  },
+  "SERVICES_CATEGORIES_EMPTY_M": {
+    "vi": "Chưa có danh mục",
+    "en": "No categories yet"
+  },
+  "SERVICES_CATEGORIES_PAGE_M": {
+    "vi": "Trang danh mục {n}",
+    "en": "Category page {n}"
+  },
+  "SERVICES_BANNER_TITLE_M": {
+    "vi": "Banner quảng cáo",
+    "en": "Promotions"
+  },
+  "SERVICES_OFFERS_TITLE_M": {
+    "vi": "Ưu đãi dành cho bạn",
+    "en": "Offers for you"
+  },
+  "SERVICES_OFFERS_ALL_M": {
+    "vi": "Xem tất cả",
+    "en": "See all"
+  },
+  "SERVICES_OFFERS_EXPIRY_M": {
+    "vi": "HSD",
+    "en": "Exp"
+  },
+  "SERVICES_TOP_PARTNERS_TITLE_M": {
+    "vi": "Đối tác nổi bật",
+    "en": "Featured partners"
+  },
+  "SERVICES_PARTNERS_TITLE_M": {
+    "vi": "Đối tác cung cấp dịch vụ",
+    "en": "Service partners"
+  },
+  "SERVICES_REVIEWS_M": {
+    "vi": "đánh giá",
+    "en": "reviews"
+  },
+  "SERVICES_PARTNERS_ADDRESS_FALLBACK_M": {
+    "vi": "Thành phố, Quận/Huyện, Phường/Xã",
+    "en": "City, District, Ward"
+  },
+  "SERVICES_NOT_FOUND_M": {
+    "vi": "Không tìm thấy dịch vụ",
+    "en": "Service not found"
+  },
+  "SERVICES_NO_REVIEWS_M": {
+    "vi": "Chưa có đánh giá",
+    "en": "No reviews yet"
+  },
+  "SERVICES_PRICE_LABEL_M": {
+    "vi": "Giá dịch vụ",
+    "en": "Service price"
+  },
+  "SERVICES_PRICE_CONTACT_M": {
+    "vi": "Liên hệ",
+    "en": "Contact"
+  },
+  "SERVICES_FEATURE_ONSITE_M": {
+    "vi": "Phục vụ tận nơi",
+    "en": "At your place"
+  },
+  "SERVICES_FEATURE_TRUSTED_M": {
+    "vi": "Đối tác uy tín",
+    "en": "Trusted partners"
+  },
+  "SERVICES_FEATURE_FLEXIBLE_M": {
+    "vi": "Linh hoạt giờ",
+    "en": "Flexible hours"
+  },
+  "SERVICES_COMMIT_DESC_M": {
+    "vi": "Cam kết hỗ trợ khi dịch vụ không như mô tả",
+    "en": "We help if the service isn't as described"
+  },
+  "SERVICES_CONTENT_TITLE_M": {
+    "vi": "Thông tin dịch vụ",
+    "en": "Service information"
+  },
+  "SERVICES_REVIEWS_TITLE_M": {
+    "vi": "Đánh giá",
+    "en": "Reviews"
+  },
+  "SERVICES_NO_REVIEWS_DESC_M": {
+    "vi": "Hãy là người đầu tiên trải nghiệm và đánh giá dịch vụ này",
+    "en": "Be the first to try and review this service"
+  },
+  "SERVICES_BOOK_NOW_M": {
+    "vi": "Đặt lịch ngay",
+    "en": "Book now"
+  },
+  "ACCOUNT_PROFILE_DETAILS_M": {
+    "vi": "Thông tin cơ bản",
+    "en": "Basic information"
+  },
+  "ACCOUNT_CONTACT_DETAILS_M": {
+    "vi": "Thông tin liên hệ",
+    "en": "Contact information"
+  },
+  "ACCOUNT_ADDRESS_DETAILS_M": {
+    "vi": "Địa chỉ",
+    "en": "Address"
+  },
+  "ACCOUNT_SECTION_ACCOUNT_M": {
+    "vi": "Tài khoản",
+    "en": "Account"
+  },
+  "ACCOUNT_SECTION_SUPPORT_M": {
+    "vi": "Hỗ trợ",
+    "en": "Support"
+  },
+  "ACCOUNT_PRIVACY_TITLE_M": {
+    "vi": "Chính sách bảo mật",
+    "en": "Privacy policy"
+  },
+  "ACCOUNT_LANGUAGE_TITLE_M": {
+    "vi": "Ngôn ngữ",
+    "en": "Language"
+  },
+  "ACCOUNT_LANGUAGE_VI_M": {
+    "vi": "Tiếng Việt",
+    "en": "Tiếng Việt"
+  },
+  "ACCOUNT_LANGUAGE_EN_M": {
+    "vi": "English",
+    "en": "English"
+  },
+  "ACCOUNT_GUEST_DESC_M": {
+    "vi": "Đăng nhập để đặt dịch vụ và nhận ưu đãi",
+    "en": "Sign in to book services and get offers"
+  },
+  "ACCOUNT_REGISTER_M": {
+    "vi": "Đăng ký ngay",
+    "en": "Sign up now"
+  },
+  "ACCOUNT_LOGOUT_M": {
+    "vi": "Đăng xuất",
+    "en": "Log out"
+  },
+  "ACCOUNT_LOGOUT_CONFIRM_TITLE_M": {
+    "vi": "Đăng xuất khỏi tài khoản?",
+    "en": "Log out of your account?"
+  },
+  "ACCOUNT_LOGGED_OUT_M": {
+    "vi": "Đã đăng xuất",
+    "en": "Logged out"
+  },
+  "ACCOUNT_APP_VERSION_M": {
+    "vi": "Oniva24 v{version}",
+    "en": "Oniva24 v{version}"
+  },
+  "AUTH_LAST_NAME_M": {
+    "vi": "Họ",
+    "en": "Last name"
+  },
+  "AUTH_FIRST_NAME_M": {
+    "vi": "Tên",
+    "en": "First name"
+  },
+  "AUTH_AGREE_PREFIX_M": {
+    "vi": "Tôi đồng ý",
+    "en": "I agree to"
+  },
+  "AUTH_TERMS_M": {
+    "vi": "Điều khoản",
+    "en": "Terms"
+  },
+  "AUTH_AGREE_AND_M": {
+    "vi": "và",
+    "en": "and"
+  },
+  "AUTH_PRIVACY_M": {
+    "vi": "Chính sách bảo mật",
+    "en": "Privacy Policy"
+  },
+  "AUTH_REGISTER_BUTTON_M": {
+    "vi": "Tạo tài khoản",
+    "en": "Create account"
+  },
+  "AUTH_LOGIN_NOW_M": {
+    "vi": "Đăng nhập ngay",
+    "en": "Log in now"
+  },
+  "AUTH_REGISTER_SUCCESS_M": {
+    "vi": "Tạo tài khoản thành công, mã OTP đã được gửi cho bạn",
+    "en": "Account created, an OTP has been sent to you"
+  },
+  "AUTH_ACTIVATE_SUCCESS_M": {
+    "vi": "Kích hoạt tài khoản thành công, vui lòng đăng nhập",
+    "en": "Account activated successfully, please sign in"
+  },
+  "AUTH_OTP_CONFIRM_M": {
+    "vi": "Xác nhận",
+    "en": "Confirm"
+  },
+  "AUTH_REGISTER_FAILED_TITLE_M": {
+    "vi": "Tạo tài khoản thất bại",
+    "en": "Could not create account"
+  },
+  "AUTH_LAST_NAME_REQUIRED_M": {
+    "vi": "Vui lòng nhập họ",
+    "en": "Please enter your last name"
+  },
+  "AUTH_FIRST_NAME_REQUIRED_M": {
+    "vi": "Vui lòng nhập tên",
+    "en": "Please enter your first name"
+  },
+  "AUTH_PASSWORD_MIN_M": {
+    "vi": "Mật khẩu tối thiểu 6 ký tự",
+    "en": "Password must be at least 6 characters"
+  },
+  "AUTH_CONFIRM_PASSWORD_MISMATCH_M": {
+    "vi": "Mật khẩu nhập lại không khớp",
+    "en": "Passwords do not match"
+  },
+  "AUTH_AGREE_REQUIRED_M": {
+    "vi": "Vui lòng đồng ý với Điều khoản và Chính sách bảo mật",
+    "en": "Please agree to the Terms and Privacy Policy"
+  },
+  "AUTH_FORGOT_TITLE_M": {
+    "vi": "Đặt lại mật khẩu",
+    "en": "Reset password"
+  },
+  "AUTH_FORGOT_DESC_M": {
+    "vi": "Nhập số điện thoại của bạn để bắt đầu khôi phục mật khẩu.",
+    "en": "Enter your phone number to start recovering your password."
+  },
+  "AUTH_SEND_CODE_M": {
+    "vi": "Gửi mã xác thực",
+    "en": "Send verification code"
+  },
+  "AUTH_SEND_CODE_FAILED_TITLE_M": {
+    "vi": "Không gửi được mã xác thực",
+    "en": "Could not send the code"
+  },
+  "AUTH_OTP_TITLE_M": {
+    "vi": "Xác thực OTP",
+    "en": "OTP verification"
+  },
+  "AUTH_OTP_DESC_M": {
+    "vi": "Mã OTP đã gửi về email. Vui lòng kiểm tra hộp thư, kể cả thư rác (spam).",
+    "en": "The OTP was sent to your email. Please check your inbox, including spam."
+  },
+  "AUTH_OTP_LABEL_M": {
+    "vi": "Mã OTP",
+    "en": "OTP code"
+  },
+  "AUTH_OTP_NOT_RECEIVED_M": {
+    "vi": "Bạn chưa nhận được mã?",
+    "en": "Didn’t receive the code?"
+  },
+  "AUTH_OTP_REQUIRED_M": {
+    "vi": "Vui lòng nhập mã OTP",
+    "en": "Please enter the OTP"
+  },
+  "AUTH_OTP_INVALID_M": {
+    "vi": "Mã OTP phải gồm 6 chữ số",
+    "en": "The OTP must be 6 digits"
+  },
+  "AUTH_OTP_SENT_M": {
+    "vi": "Đã gửi mã OTP",
+    "en": "OTP sent"
+  },
+  "AUTH_OTP_RESENT_M": {
+    "vi": "Đã gửi lại mã OTP",
+    "en": "OTP resent"
+  },
+  "AUTH_RESEND_M": {
+    "vi": "Gửi lại",
+    "en": "Resend"
+  },
+  "AUTH_RESEND_IN_M": {
+    "vi": "Gửi lại sau {n}s",
+    "en": "Resend in {n}s"
+  },
+  "AUTH_RESET_FAILED_TITLE_M": {
+    "vi": "Xác thực thất bại",
+    "en": "Verification failed"
+  },
+  "AUTH_RESET_SUCCESS_M": {
+    "vi": "Mật khẩu mới đã được gửi tới email của bạn",
+    "en": "Your new password has been sent to your email"
+  },
+  "HOME_GREETING_M": {
+    "vi": "Chào mừng trở lại",
+    "en": "Welcome back"
+  },
+  "HOME_GUEST_HELLO_M": {
+    "vi": "Xin chào",
+    "en": "Hello"
+  },
+  "HOME_GUEST_WISH_M": {
+    "vi": "Chúc bạn một ngày tốt lành",
+    "en": "Have a great day"
+  },
+  "ACCOUNT_CHANGE_M": {
+    "vi": "Thay đổi",
+    "en": "Change"
+  },
+  "BOOKING_STEP_SERVICE_M": {
+    "vi": "Dịch vụ",
+    "en": "Service"
+  },
+  "BOOKING_STEP_INFO_M": {
+    "vi": "Thông tin",
+    "en": "Details"
+  },
+  "BOOKING_SERVICE_GROUP_M": {
+    "vi": "Nhóm dịch vụ",
+    "en": "Service group"
+  },
+  "BOOKING_CONDITION_TITLE_M": {
+    "vi": "Tình trạng cần hỗ trợ",
+    "en": "What do you need help with?"
+  },
+  "BOOKING_PHOTO_ADD_M": {
+    "vi": "Thêm ảnh",
+    "en": "Add photo"
+  },
+  "BOOKING_PHOTO_REMOVE_M": {
+    "vi": "Xoá ảnh",
+    "en": "Remove photo"
+  },
+  "BOOKING_PHOTO_FAILED_M": {
+    "vi": "Không thêm được ảnh (tối đa 20MB)",
+    "en": "Could not add the photo (max 20MB)"
+  },
+  "BOOKING_FULL_NAME_M": {
+    "vi": "Họ và tên",
+    "en": "Full name"
+  },
+  "BOOKING_ADDRESS_BOOK_M": {
+    "vi": "Sổ địa chỉ",
+    "en": "Address book"
+  },
+  "BOOKING_TIME_TITLE_M": {
+    "vi": "Thời gian",
+    "en": "Time"
+  },
+  "BOOKING_CONDITION_M": {
+    "vi": "Tình trạng",
+    "en": "Condition"
+  },
+  "BOOKING_PHOTOS_M": {
+    "vi": "Số ảnh",
+    "en": "Photos"
+  },
+  "BOOKING_INFO_TIME_TITLE_M": {
+    "vi": "Thông tin và thời gian",
+    "en": "Details and time"
+  },
+  "BOOKING_CALL_BEFORE_VISIT_M": {
+    "vi": "Oniva24 sẽ gọi xác nhận trước khi đến",
+    "en": "Oniva24 will call to confirm before visiting"
+  },
+  "BOOKING_BACK_M": {
+    "vi": "Quay lại",
+    "en": "Back"
+  },
+  "BOOKING_CONTINUE_M": {
+    "vi": "Tiếp tục",
+    "en": "Continue"
+  },
+  "BOOKING_MONTH_M": {
+    "vi": "Tháng {month}",
+    "en": "Month {month}"
+  },
+  "SERVICES_OFFERS_TAKE_M": {
+    "vi": "Nhận",
+    "en": "Claim"
+  },
+  "PARTNER_ABOUT_M": {
+    "vi": "Giới thiệu",
+    "en": "About"
+  },
+  "OFFER_FILTER_ALL_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "OFFER_FILTER_SAVED_M": {
+    "vi": "Đã nhận",
+    "en": "Claimed"
+  },
+  "OFFER_SAVED_M": {
+    "vi": "Đã nhận",
+    "en": "Claimed"
+  },
+  "OFFER_SAVED_TOAST_M": {
+    "vi": "Đã nhận mã {code}",
+    "en": "Claimed code {code}"
+  },
+  "OFFER_SAVED_EMPTY_M": {
+    "vi": "Bạn chưa nhận mã nào",
+    "en": "No claimed codes yet"
+  },
+  "PARTNER_SERVICES_M": {
+    "vi": "Dịch vụ",
+    "en": "Services"
+  },
+  "PARTNER_REVIEWS_TITLE_M": {
+    "vi": "Đánh giá",
+    "en": "Reviews"
+  },
+  "PARTNER_STAT_SERVED_SHORT_M": {
+    "vi": "Lượt phục vụ",
+    "en": "Jobs done"
+  },
+  "PARTNER_SERVICE_MORE_M": {
+    "vi": "Chi tiết",
+    "en": "Details"
+  },
+  "SERVICES_INTRO_TITLE_M": {
+    "vi": "Giới thiệu",
+    "en": "About"
+  },
+  "OFFER_SHEET_TITLE_M": {
+    "vi": "Chi tiết ưu đãi",
+    "en": "Offer details"
+  },
+  "OFFER_CODE_M": {
+    "vi": "Mã ưu đãi",
+    "en": "Code"
+  },
+  "OFFER_CONDITION_M": {
+    "vi": "Điều kiện",
+    "en": "Condition"
+  },
+  "OFFER_EXPIRY_LABEL_M": {
+    "vi": "Hạn sử dụng",
+    "en": "Expires"
+  },
+  "OFFER_HOW_TITLE_M": {
+    "vi": "Cách dùng",
+    "en": "How to use"
+  },
+  "OFFER_HOW1_M": {
+    "vi": "Bấm \"Nhận mã\" để lưu vào mục Đã nhận",
+    "en": "Tap \"Get code\" to save it"
+  },
+  "OFFER_HOW2_M": {
+    "vi": "Đặt đúng loại dịch vụ của mã, mã tự áp",
+    "en": "Place a matching order and the code applies automatically"
+  },
+  "OFFER_HOW3_M": {
+    "vi": "Mã được áp dụng khi thanh toán",
+    "en": "The code applies at payment"
+  },
+  "OFFER_TAKE_M": {
+    "vi": "Nhận mã",
+    "en": "Get code"
+  },
+  "OFFER_USE_NOW_M": {
+    "vi": "Dùng ngay",
+    "en": "Use now"
+  },
+  "BOOKING_OFFER_TITLE_M": {
+    "vi": "Mã ưu đãi",
+    "en": "Promo code"
+  },
+  "BOOKING_SERVICE_PICK_M": {
+    "vi": "Chọn dịch vụ",
+    "en": "Choose a service"
+  },
+  "BOOKING_GROUP_PICK_M": {
+    "vi": "Chọn nhóm dịch vụ",
+    "en": "Choose a service group"
+  },
+  "BOOKING_GROUP_FIRST_M": {
+    "vi": "Chọn nhóm dịch vụ trước",
+    "en": "Choose a service group first"
+  },
+  "BOOKING_PHOTO_HINT_M": {
+    "vi": "Tối đa {n} ảnh, mỗi ảnh dưới 20MB",
+    "en": "Up to {n} photos, under 20MB each"
+  },
+  "SERVICES_SEARCH_POPULAR_M": {
+    "vi": "Tìm kiếm phổ biến",
+    "en": "Popular searches"
+  },
+  "SERVICES_SEARCH_ALL_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "SERVICES_SEARCH_LIST_TITLE_M": {
+    "vi": "Tất cả dịch vụ",
+    "en": "All services"
+  },
+  "COUNTRY_VN_M": {
+    "vi": "Việt Nam",
+    "en": "Vietnam"
+  },
+  "COUNTRY_LA_M": {
+    "vi": "Lào",
+    "en": "Laos"
+  },
+  "COUNTRY_KH_M": {
+    "vi": "Campuchia",
+    "en": "Cambodia"
+  },
+  "COUNTRY_TH_M": {
+    "vi": "Thái Lan",
+    "en": "Thailand"
+  },
+  "COUNTRY_SG_M": {
+    "vi": "Singapore",
+    "en": "Singapore"
+  },
+  "COUNTRY_US_M": {
+    "vi": "Hoa Kỳ",
+    "en": "United States"
+  },
+  "COUNTRY_JP_M": {
+    "vi": "Nhật Bản",
+    "en": "Japan"
+  },
+  "COUNTRY_KR_M": {
+    "vi": "Hàn Quốc",
+    "en": "South Korea"
+  },
+  "ACTIVITY_STATUS_UPCOMING_M": {
+    "vi": "Sắp tới",
+    "en": "Upcoming"
+  },
+  "MARKET_POST_AD_M": {
+    "vi": "Đăng tin",
+    "en": "Post an ad"
+  },
+  "MARKET_POST_AD_SEND_M": {
+    "vi": "Gửi đăng tin",
+    "en": "Submit ad"
+  },
+  "MARKET_POST_DONE_M": {
+    "vi": "Đã nhận tin của bạn",
+    "en": "We received your ad"
+  },
+  "MARKET_AD_TITLE_M": {
+    "vi": "Tiêu đề tin",
+    "en": "Ad title"
+  },
+  "MARKET_AD_TITLE_HINT_M": {
+    "vi": "VD: Sửa máy giặt tại nhà",
+    "en": "E.g. Washing machine repair"
+  },
+  "MARKET_AD_PRICE_M": {
+    "vi": "Giá",
+    "en": "Price"
+  },
+  "MARKET_AD_PRICE_HINT_M": {
+    "vi": "VD: Từ 100.000đ hoặc Thỏa thuận",
+    "en": "E.g. From 100,000đ or Negotiable"
+  },
+  "MARKET_AD_AREA_M": {
+    "vi": "Khu vực phục vụ",
+    "en": "Service area"
+  },
+  "MARKET_AD_DESC_M": {
+    "vi": "Mô tả",
+    "en": "Description"
+  },
+  "MARKET_CONTACT_M": {
+    "vi": "Thông tin liên hệ",
+    "en": "Contact details"
+  },
+  "MARKET_NAME_M": {
+    "vi": "Họ và tên",
+    "en": "Full name"
+  },
+  "MARKET_PHONE_M": {
+    "vi": "Số điện thoại",
+    "en": "Phone number"
+  },
+  "MARKET_DELIVERY_ADDRESS_M": {
+    "vi": "Địa chỉ nhận hàng",
+    "en": "Delivery address"
+  },
+  "MARKET_NOTE_M": {
+    "vi": "Ghi chú",
+    "en": "Note"
+  },
+  "MARKET_ERROR_NAME_M": {
+    "vi": "Vui lòng nhập họ tên",
+    "en": "Please enter your name"
+  },
+  "MARKET_ERROR_PHONE_M": {
+    "vi": "Số điện thoại gồm 10 số, bắt đầu bằng 0",
+    "en": "Phone must be 10 digits starting with 0"
+  },
+  "MARKET_ERROR_ADDRESS_M": {
+    "vi": "Vui lòng nhập địa chỉ",
+    "en": "Please enter an address"
+  },
+  "MARKET_ERROR_TITLE_M": {
+    "vi": "Vui lòng nhập tiêu đề tin",
+    "en": "Please enter a title"
+  },
+  "MARKET_SEND_M": {
+    "vi": "Gửi yêu cầu",
+    "en": "Send request"
+  },
+  "MARKET_DONE_DESC_M": {
+    "vi": "Yêu cầu đang chờ xác nhận. ONIVA24 sẽ sớm liên hệ với bạn.",
+    "en": "Your request is awaiting confirmation. ONIVA24 will contact you soon."
+  },
+  "MARKET_DONE_CODE_M": {
+    "vi": "Mã yêu cầu: {id}",
+    "en": "Request code: {id}"
+  },
+  "MARKET_DONE_VIEW_M": {
+    "vi": "Xem trong Hoạt động",
+    "en": "View in Activity"
+  },
+  "MARKET_ALL_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "MARKET_EMPTY_M": {
+    "vi": "Không tìm thấy mục phù hợp",
+    "en": "Nothing found"
+  },
+  "MARKET_SEARCH_ADS_M": {
+    "vi": "Tìm tin rao vặt…",
+    "en": "Search classifieds…"
+  },
+  "MARKET_SEARCH_FOOD_M": {
+    "vi": "Tìm đồ ăn, quán…",
+    "en": "Search food, places…"
+  },
+  "MARKET_SEARCH_OCOP_M": {
+    "vi": "Tìm đặc sản…",
+    "en": "Search specialties…"
+  },
+  "MARKET_SEARCH_STAY_M": {
+    "vi": "Tìm nơi lưu trú…",
+    "en": "Search places to stay…"
+  },
+  "MARKET_SEARCH_JOB_M": {
+    "vi": "Tìm việc làm…",
+    "en": "Search jobs…"
+  },
+  "MARKET_TITLE_ADS_M": {
+    "vi": "Rao vặt",
+    "en": "Classifieds"
+  },
+  "MARKET_TITLE_FOOD_M": {
+    "vi": "Giao đồ ăn",
+    "en": "Food delivery"
+  },
+  "MARKET_TITLE_OCOP_M": {
+    "vi": "Sản phẩm OCOP",
+    "en": "OCOP products"
+  },
+  "MARKET_TITLE_STAY_M": {
+    "vi": "Lưu trú",
+    "en": "Stays"
+  },
+  "MARKET_TITLE_JOB_M": {
+    "vi": "Việc làm",
+    "en": "Jobs"
+  },
+  "MARKET_ACTION_ADS_M": {
+    "vi": "Liên hệ đặt",
+    "en": "Request this"
+  },
+  "MARKET_ACTION_FOOD_M": {
+    "vi": "Đặt món",
+    "en": "Order food"
+  },
+  "MARKET_ACTION_OCOP_M": {
+    "vi": "Đặt mua",
+    "en": "Order"
+  },
+  "MARKET_ACTION_STAY_M": {
+    "vi": "Đặt phòng",
+    "en": "Book a room"
+  },
+  "MARKET_ACTION_JOB_M": {
+    "vi": "Ứng tuyển",
+    "en": "Apply"
+  },
+  "MARKET_MENU_M": {
+    "vi": "Thực đơn",
+    "en": "Menu"
+  },
+  "MARKET_CART_COUNT_M": {
+    "vi": "{n} món",
+    "en": "{n} items"
+  },
+  "MARKET_CART_EMPTY_M": {
+    "vi": "Chưa chọn món",
+    "en": "No items yet"
+  },
+  "MARKET_QTY_M": {
+    "vi": "Số lượng",
+    "en": "Quantity"
+  },
+  "MARKET_QTY_LESS_M": {
+    "vi": "Giảm số lượng",
+    "en": "Decrease"
+  },
+  "MARKET_QTY_MORE_M": {
+    "vi": "Tăng số lượng",
+    "en": "Increase"
+  },
+  "MARKET_NIGHTS_M": {
+    "vi": "Số đêm",
+    "en": "Nights"
+  },
+  "MARKET_CHECKIN_M": {
+    "vi": "Ngày nhận phòng",
+    "en": "Check-in date"
+  },
+  "MARKET_PICK_CHECKIN_M": {
+    "vi": "Chọn ngày nhận phòng",
+    "en": "Pick check-in date"
+  },
+  "MARKET_TOTAL_M": {
+    "vi": "Tạm tính",
+    "en": "Estimated total"
+  },
+  "MARKET_SHIP_FEE_M": {
+    "vi": "gồm phí giao {fee}",
+    "en": "incl. {fee} delivery"
+  },
+  "MARKET_TRIP_RIDE_M": {
+    "vi": "Đặt xe",
+    "en": "Book a ride"
+  },
+  "MARKET_TRIP_DELIVERY_M": {
+    "vi": "Giao hàng",
+    "en": "Delivery"
+  },
+  "MARKET_TRIP_HERE_M": {
+    "vi": "Vị trí hiện tại",
+    "en": "Current location"
+  },
+  "MARKET_TRIP_FROM_M": {
+    "vi": "Điểm đón / lấy hàng",
+    "en": "Pick-up point"
+  },
+  "MARKET_TRIP_VEHICLE_M": {
+    "vi": "Chọn loại xe",
+    "en": "Choose a vehicle"
+  },
+  "MARKET_TRIP_HISTORY_M": {
+    "vi": "Lịch sử",
+    "en": "History"
+  },
+  "MARKET_TRIP_GOODS_M": {
+    "vi": "Hàng gửi, người nhận",
+    "en": "Goods and recipient"
+  },
+  "MARKET_VEHICLE_BIKE_M": {
+    "vi": "Xe máy",
+    "en": "Motorbike"
+  },
+  "MARKET_VEHICLE_BIKE_HINT_M": {
+    "vi": "1 người",
+    "en": "1 rider"
+  },
+  "MARKET_VEHICLE_EXPRESS_M": {
+    "vi": "Hỏa tốc",
+    "en": "Express"
+  },
+  "MARKET_VEHICLE_EXPRESS_HINT_M": {
+    "vi": "Giao trong 1 giờ",
+    "en": "Within 1 hour"
+  },
+  "COMMUNITY_HINT_M": {
+    "vi": "Bạn đang nghĩ gì?",
+    "en": "What's on your mind?"
+  },
+  "COMMUNITY_POST_M": {
+    "vi": "Đăng bài",
+    "en": "Post"
+  },
+  "COMMUNITY_POSTED_M": {
+    "vi": "Đã đăng bài",
+    "en": "Posted"
+  },
+  "COMMUNITY_ME_M": {
+    "vi": "Bạn",
+    "en": "You"
+  },
+  "COMMUNITY_NOW_M": {
+    "vi": "Vừa xong",
+    "en": "Just now"
+  },
+  "COMMUNITY_TAG_M": {
+    "vi": "Cộng đồng",
+    "en": "Community"
+  },
+  "COMMUNITY_COMMENT_HINT_M": {
+    "vi": "Viết bình luận…",
+    "en": "Write a comment…"
+  },
+  "COMMUNITY_SEND_M": {
+    "vi": "Gửi",
+    "en": "Send"
+  },
+  "HOME_QUICK_RIDE_M": {
+    "vi": "Đặt xe",
+    "en": "Ride"
+  },
+  "HOME_QUICK_DELIVERY_M": {
+    "vi": "Giao hàng",
+    "en": "Delivery"
+  },
+  "HOME_QUICK_FOOD_M": {
+    "vi": "Giao đồ ăn",
+    "en": "Food"
+  },
+  "HOME_MENU_ADS_M": {
+    "vi": "Rao vặt",
+    "en": "Classifieds"
+  },
+  "HOME_MENU_OCOP_M": {
+    "vi": "Đặc sản OCOP",
+    "en": "OCOP goods"
+  },
+  "HOME_MENU_STAY_M": {
+    "vi": "Lưu trú",
+    "en": "Stays"
+  },
+  "HOME_MENU_JOB_M": {
+    "vi": "Việc làm",
+    "en": "Jobs"
+  },
+  "HOME_MENU_COMMUNITY_M": {
+    "vi": "Cộng đồng",
+    "en": "Community"
+  },
+  "HOME_OCOP_TITLE_M": {
+    "vi": "Sản phẩm vùng miền OCOP",
+    "en": "OCOP regional products"
+  },
+  "HOME_OCOP_SUB_M": {
+    "vi": "Đặc sản chính gốc, giao tận nhà",
+    "en": "Authentic specialties delivered"
+  },
+  "HOME_STAY_TITLE_M": {
+    "vi": "Dịch vụ lưu trú",
+    "en": "Places to stay"
+  },
+  "HOME_STAY_SUB_M": {
+    "vi": "Homestay, khách sạn, resort",
+    "en": "Homestays, hotels, resorts"
+  },
+  "HOME_JOB_TITLE_M": {
+    "vi": "Việc làm",
+    "en": "Jobs"
+  },
+  "HOME_JOB_SUB_M": {
+    "vi": "Cơ hội gần bạn",
+    "en": "Opportunities near you"
+  },
+  "HOME_COMMUNITY_TITLE_M": {
+    "vi": "Cộng đồng Oniva24",
+    "en": "Oniva24 community"
+  },
+  "HOME_COMMUNITY_SUB_M": {
+    "vi": "Chia sẻ cùng mọi người",
+    "en": "Share with everyone"
+  },
+  "MARKET_PLACE_PICK_M": {
+    "vi": "Chọn địa điểm",
+    "en": "Choose a place"
+  },
+  "MARKET_TRIP_PILL_RIDE_M": {
+    "vi": "Điểm đến",
+    "en": "Destination"
+  },
+  "MARKET_TRIP_PILL_DELIVERY_M": {
+    "vi": "Điểm giao hàng",
+    "en": "Drop-off"
+  },
+  "MARKET_FOOD_WINTER_M": {
+    "vi": "Quán xịn mùa đông",
+    "en": "Winter favourites"
+  },
+  "MARKET_FOOD_WINTER_SUB_M": {
+    "vi": "Trời lạnh ghé quán, thưởng thức món ngon",
+    "en": "Warm dishes for cold days"
+  },
+  "MARKET_FOOD_ALL_M": {
+    "vi": "Tất cả quán",
+    "en": "All restaurants"
+  },
+  "HOME_GROUP_PROMO_M": {
+    "vi": "Ưu đãi",
+    "en": "Offers"
+  },
+  "MARKET_TRIP_PICK_TO_M": {
+    "vi": "Nhập điểm đến",
+    "en": "Enter destination"
+  },
+  "MARKET_FOOD_TO_M": {
+    "vi": "Giao đến",
+    "en": "Deliver to"
+  },
+  "MARKET_FOOD_ORDER_NOW_M": {
+    "vi": "Đặt ngay",
+    "en": "Order now"
+  },
+  "MARKET_FOOD_CAT_ALL_M": {
+    "vi": "Tất cả",
+    "en": "All"
+  },
+  "MARKET_FOOD_SORT_NEAR_M": {
+    "vi": "Gần nhất",
+    "en": "Nearest"
+  },
+  "MARKET_FOOD_SORT_RATING_M": {
+    "vi": "Đánh giá",
+    "en": "Rating"
+  },
+  "MARKET_FOOD_SORT_PRICE_M": {
+    "vi": "Giá thấp",
+    "en": "Lowest price"
+  },
+  "MARKET_FOOD_SEARCH_IN_M": {
+    "vi": "Tìm trong",
+    "en": "Search in"
+  },
+  "HOME_FOOD_TITLE_M": {
+    "vi": "Món ngon đề xuất",
+    "en": "Recommended food"
+  },
+  "HOME_FOOD_SUB_M": {
+    "vi": "Quán ngon quanh bạn, giao tận nơi",
+    "en": "Tasty places near you, delivered"
+  },
+  "COMMUNITY_TAB_M": {
+    "vi": "Cộng đồng",
+    "en": "Community"
+  },
+  "COMMUNITY_COMPOSE_M": {
+    "vi": "Tạo bài viết",
+    "en": "Create post"
+  },
+  "COMMUNITY_BG_M": {
+    "vi": "Nền",
+    "en": "Background"
+  },
+  "COMMUNITY_BG_NONE_M": {
+    "vi": "Không nền",
+    "en": "No background"
+  },
+  "COMMUNITY_SAVE_M": {
+    "vi": "Lưu",
+    "en": "Save"
+  },
+  "COMMUNITY_SAVED_M": {
+    "vi": "Đã lưu",
+    "en": "Saved"
+  },
+  "COMMUNITY_HIDE_M": {
+    "vi": "Ẩn bài viết",
+    "en": "Hide post"
+  },
+  "COMMUNITY_HIDDEN_M": {
+    "vi": "Đã ẩn bài viết",
+    "en": "Post hidden"
+  },
+  "COMMUNITY_UNDO_M": {
+    "vi": "Hoàn tác",
+    "en": "Undo"
+  },
+  "COMMUNITY_EMPTY_M": {
+    "vi": "Chưa có bài nào",
+    "en": "No posts yet"
+  },
+  "COMMUNITY_LIKE_M": {
+    "vi": "Thích",
+    "en": "Like"
+  },
+  "COMMUNITY_COMMENT_M": {
+    "vi": "Bình luận",
+    "en": "Comment"
+  },
+  "COMMUNITY_REPLY_M": {
+    "vi": "Trả lời",
+    "en": "Reply"
+  },
+  "COMMUNITY_REPLYING_M": {
+    "vi": "Đang trả lời",
+    "en": "Replying to"
+  },
+  "COMMUNITY_NO_COMMENT_M": {
+    "vi": "Hãy là người bình luận đầu tiên",
+    "en": "Be the first to comment"
+  },
+  "COMMUNITY_PHOTO_M": {
+    "vi": "Ảnh",
+    "en": "Photo"
+  },
+  "COMMUNITY_PHOTO_REMOVE_M": {
+    "vi": "Bỏ ảnh",
+    "en": "Remove photo"
+  },
+  "COMMUNITY_SEARCH_M": {
+    "vi": "Tìm bài viết",
+    "en": "Search posts"
+  },
+  "COMMUNITY_MORE_M": {
+    "vi": "Tuỳ chọn bài viết",
+    "en": "Post options"
+  },
+  "COMMUNITY_SAVE_POST_M": {
+    "vi": "Lưu bài viết",
+    "en": "Save post"
+  },
+  "COMMUNITY_UNSAVE_POST_M": {
+    "vi": "Bỏ lưu bài viết",
+    "en": "Unsave post"
+  },
+  "COMMUNITY_SUB_M": {
+    "vi": "Chuyện quanh bạn mỗi ngày",
+    "en": "What is happening around you"
+  },
+  "MARKET_LIST_ADS_M": {
+    "vi": "Tin mới đăng",
+    "en": "Latest ads"
+  },
+  "MARKET_LIST_FOOD_M": {
+    "vi": "Quán ngon",
+    "en": "Eateries"
+  },
+  "MARKET_LIST_OCOP_M": {
+    "vi": "Đặc sản nổi bật",
+    "en": "Featured specialties"
+  },
+  "MARKET_LIST_STAY_M": {
+    "vi": "Nơi lưu trú gợi ý",
+    "en": "Suggested stays"
+  },
+  "MARKET_LIST_JOB_M": {
+    "vi": "Việc đang tuyển",
+    "en": "Open jobs"
+  },
+  "MARKET_RESULTS_M": {
+    "vi": "kết quả",
+    "en": "results"
+  },
+  "MARKET_FILTER_POPULAR_M": {
+    "vi": "Phổ biến",
+    "en": "Popular"
+  },
+  "MARKET_FILTER_LOW_M": {
+    "vi": "Giá thấp",
+    "en": "Lowest price"
+  },
+  "MARKET_FILTER_HIGH_M": {
+    "vi": "Giá cao",
+    "en": "Highest price"
+  },
+  "MARKET_FILTER_RATING_M": {
+    "vi": "Đánh giá cao",
+    "en": "Top rated"
+  },
+  "MARKET_FILTER_PRICED_M": {
+    "vi": "Có giá",
+    "en": "With price"
+  },
+  "MARKET_FILTER_DEAL_M": {
+    "vi": "Thoả thuận",
+    "en": "Negotiable"
+  },
+  "MARKET_FILTER_HOUR_M": {
+    "vi": "Theo giờ",
+    "en": "Hourly"
+  },
+  "MARKET_FILTER_MONTH_M": {
+    "vi": "Theo tháng",
+    "en": "Monthly"
+  },
+  "ACCOUNT_NOTIFICATION_PENDING_DESC_M": {
+    "vi": "{name} (mã {id}) đã được gửi. ONIVA24 sẽ sớm liên hệ để xác nhận.",
+    "en": "{name} (code {id}) was sent. ONIVA24 will contact you soon to confirm."
+  },
+  "ACCOUNT_REMOVE_ACCOUNT_M": {
+    "vi": "Xoá tài khoản",
+    "en": "Delete account"
+  },
+  "ACCOUNT_REMOVE_ACCOUNT_TITLE_M": {
+    "vi": "Xoá tài khoản?",
+    "en": "Delete your account?"
+  },
+  "ACCOUNT_REMOVE_ACCOUNT_DESC_M": {
+    "vi": "Tài khoản và thông tin của bạn sẽ bị xoá và không khôi phục được.",
+    "en": "Your account and information will be deleted and cannot be restored."
+  },
+  "ACCOUNT_REMOVED_M": {
+    "vi": "Đã xoá tài khoản",
+    "en": "Account deleted"
+  },
+  "ORDER_SERVICE_CREATED_M": {
+    "vi": "Đã đặt lịch",
+    "en": "Booked"
+  },
+  "ORDER_SERVICE_PENDING_DESC_M": {
+    "vi": "Oniva24 đang kiểm tra lịch và sẽ gọi xác nhận.",
+    "en": "Oniva24 is checking the schedule and will call to confirm."
+  },
+  "ORDER_SERVICE_CONFIRMED_DESC_M": {
+    "vi": "Lịch hẹn được chốt sau khi Oniva24 gọi xác nhận.",
+    "en": "The appointment is set after the confirmation call."
+  },
+  "ORDER_SERVICE_PROGRESS_M": {
+    "vi": "Đang thực hiện",
+    "en": "In progress"
+  },
+  "ORDER_SERVICE_PROGRESS_DESC_M": {
+    "vi": "Người làm đến địa chỉ đã đặt và thực hiện dịch vụ.",
+    "en": "The provider arrives and performs the service."
+  },
+  "ORDER_SERVICE_DONE_M": {
+    "vi": "Hoàn thành",
+    "en": "Completed"
+  },
+  "ORDER_SERVICE_DONE_DESC_M": {
+    "vi": "Dịch vụ hoàn tất.",
+    "en": "The service is complete."
+  },
+  "ORDER_SERVICE_INFO_M": {
+    "vi": "Thông tin đặt lịch",
+    "en": "Booking details"
+  },
+  "ORDER_SERVICE_NOTICE_M": {
+    "vi": "Lịch hẹn đang chờ xác nhận",
+    "en": "Appointment awaiting confirmation"
+  },
+  "ORDER_RIDE_CREATED_M": {
+    "vi": "Đã đặt xe",
+    "en": "Ride requested"
+  },
+  "ORDER_RIDE_PENDING_DESC_M": {
+    "vi": "Oniva24 đang tìm tài xế cho bạn.",
+    "en": "Looking for a driver."
+  },
+  "ORDER_RIDE_CONFIRMED_DESC_M": {
+    "vi": "Tài xế nhận chuyến và gọi cho bạn.",
+    "en": "A driver accepts and calls you."
+  },
+  "ORDER_RIDE_PROGRESS_M": {
+    "vi": "Đang di chuyển",
+    "en": "On the way"
+  },
+  "ORDER_RIDE_PROGRESS_DESC_M": {
+    "vi": "Tài xế đón bạn và đưa đến điểm đến.",
+    "en": "The driver picks you up and takes you there."
+  },
+  "ORDER_RIDE_DONE_M": {
+    "vi": "Đã đến nơi",
+    "en": "Arrived"
+  },
+  "ORDER_RIDE_DONE_DESC_M": {
+    "vi": "Chuyến đi kết thúc.",
+    "en": "The trip is over."
+  },
+  "ORDER_RIDE_INFO_M": {
+    "vi": "Thông tin chuyến đi",
+    "en": "Trip details"
+  },
+  "ORDER_RIDE_NOTICE_M": {
+    "vi": "Chuyến xe đang chờ xác nhận",
+    "en": "Ride awaiting confirmation"
+  },
+  "ORDER_DELIVERY_CREATED_M": {
+    "vi": "Đã đặt giao hàng",
+    "en": "Delivery requested"
+  },
+  "ORDER_DELIVERY_PENDING_DESC_M": {
+    "vi": "Oniva24 đang tìm tài xế nhận hàng.",
+    "en": "Looking for a courier."
+  },
+  "ORDER_DELIVERY_CONFIRMED_DESC_M": {
+    "vi": "Tài xế nhận đơn và gọi cho bạn.",
+    "en": "A courier accepts and calls you."
+  },
+  "ORDER_DELIVERY_PROGRESS_M": {
+    "vi": "Đang giao hàng",
+    "en": "Delivering"
+  },
+  "ORDER_DELIVERY_PROGRESS_DESC_M": {
+    "vi": "Tài xế lấy hàng và giao đến người nhận.",
+    "en": "The courier picks up and delivers the parcel."
+  },
+  "ORDER_DELIVERY_DONE_M": {
+    "vi": "Đã giao hàng",
+    "en": "Delivered"
+  },
+  "ORDER_DELIVERY_DONE_DESC_M": {
+    "vi": "Hàng đã đến tay người nhận.",
+    "en": "The recipient has the parcel."
+  },
+  "ORDER_DELIVERY_INFO_M": {
+    "vi": "Thông tin giao hàng",
+    "en": "Delivery details"
+  },
+  "ORDER_DELIVERY_NOTICE_M": {
+    "vi": "Đơn giao hàng đang chờ xác nhận",
+    "en": "Delivery awaiting confirmation"
+  },
+  "ORDER_FOOD_CREATED_M": {
+    "vi": "Đã đặt món",
+    "en": "Food ordered"
+  },
+  "ORDER_FOOD_PENDING_DESC_M": {
+    "vi": "Quán đang kiểm tra món và sẽ xác nhận.",
+    "en": "The restaurant is checking your order."
+  },
+  "ORDER_FOOD_CONFIRMED_DESC_M": {
+    "vi": "Quán nhận đơn và bắt đầu làm món.",
+    "en": "The restaurant accepts and starts cooking."
+  },
+  "ORDER_FOOD_PROGRESS_M": {
+    "vi": "Đang giao món",
+    "en": "Delivering"
+  },
+  "ORDER_FOOD_PROGRESS_DESC_M": {
+    "vi": "Tài xế đang mang món đến cho bạn.",
+    "en": "Your food is on the way."
+  },
+  "ORDER_FOOD_DONE_M": {
+    "vi": "Đã giao món",
+    "en": "Delivered"
+  },
+  "ORDER_FOOD_DONE_DESC_M": {
+    "vi": "Chúc bạn ngon miệng.",
+    "en": "Enjoy your meal."
+  },
+  "ORDER_FOOD_INFO_M": {
+    "vi": "Thông tin giao món",
+    "en": "Delivery details"
+  },
+  "ORDER_FOOD_NOTICE_M": {
+    "vi": "Đơn đồ ăn đang chờ xác nhận",
+    "en": "Food order awaiting confirmation"
+  },
+  "ORDER_OCOP_CREATED_M": {
+    "vi": "Đã đặt hàng",
+    "en": "Order placed"
+  },
+  "ORDER_OCOP_PENDING_DESC_M": {
+    "vi": "Người bán đang kiểm tra hàng và sẽ xác nhận.",
+    "en": "The seller is checking stock."
+  },
+  "ORDER_OCOP_CONFIRMED_DESC_M": {
+    "vi": "Người bán nhận đơn và đóng gói.",
+    "en": "The seller accepts and packs your order."
+  },
+  "ORDER_OCOP_PROGRESS_M": {
+    "vi": "Đang giao hàng",
+    "en": "Shipping"
+  },
+  "ORDER_OCOP_PROGRESS_DESC_M": {
+    "vi": "Hàng đang trên đường đến bạn.",
+    "en": "Your order is on the way."
+  },
+  "ORDER_OCOP_DONE_M": {
+    "vi": "Đã nhận hàng",
+    "en": "Received"
+  },
+  "ORDER_OCOP_DONE_DESC_M": {
+    "vi": "Đơn hàng hoàn tất.",
+    "en": "The order is complete."
+  },
+  "ORDER_OCOP_INFO_M": {
+    "vi": "Thông tin nhận hàng",
+    "en": "Shipping details"
+  },
+  "ORDER_OCOP_NOTICE_M": {
+    "vi": "Đơn hàng đang chờ xác nhận",
+    "en": "Order awaiting confirmation"
+  },
+  "ORDER_STAY_CREATED_M": {
+    "vi": "Đã đặt phòng",
+    "en": "Room requested"
+  },
+  "ORDER_STAY_PENDING_DESC_M": {
+    "vi": "Chỗ nghỉ đang kiểm tra phòng trống.",
+    "en": "The host is checking availability."
+  },
+  "ORDER_STAY_CONFIRMED_DESC_M": {
+    "vi": "Chỗ nghỉ giữ phòng cho bạn.",
+    "en": "The host holds your room."
+  },
+  "ORDER_STAY_PROGRESS_M": {
+    "vi": "Đang lưu trú",
+    "en": "Staying"
+  },
+  "ORDER_STAY_PROGRESS_DESC_M": {
+    "vi": "Bạn đã nhận phòng.",
+    "en": "You have checked in."
+  },
+  "ORDER_STAY_DONE_M": {
+    "vi": "Đã trả phòng",
+    "en": "Checked out"
+  },
+  "ORDER_STAY_DONE_DESC_M": {
+    "vi": "Kỳ nghỉ kết thúc.",
+    "en": "Your stay is over."
+  },
+  "ORDER_STAY_INFO_M": {
+    "vi": "Thông tin đặt phòng",
+    "en": "Reservation details"
+  },
+  "ORDER_STAY_NOTICE_M": {
+    "vi": "Đặt phòng đang chờ xác nhận",
+    "en": "Reservation awaiting confirmation"
+  },
+  "ORDER_JOB_CREATED_M": {
+    "vi": "Đã gửi hồ sơ",
+    "en": "Application sent"
+  },
+  "ORDER_JOB_PENDING_DESC_M": {
+    "vi": "Nhà tuyển dụng sẽ xem hồ sơ của bạn.",
+    "en": "The employer will review your application."
+  },
+  "ORDER_JOB_CONFIRMED_DESC_M": {
+    "vi": "Nhà tuyển dụng liên hệ với bạn.",
+    "en": "The employer contacts you."
+  },
+  "ORDER_JOB_PROGRESS_M": {
+    "vi": "Đang phỏng vấn",
+    "en": "Interviewing"
+  },
+  "ORDER_JOB_PROGRESS_DESC_M": {
+    "vi": "Trao đổi và phỏng vấn với nhà tuyển dụng.",
+    "en": "Interview with the employer."
+  },
+  "ORDER_JOB_DONE_M": {
+    "vi": "Có kết quả",
+    "en": "Result"
+  },
+  "ORDER_JOB_DONE_DESC_M": {
+    "vi": "Nhà tuyển dụng báo kết quả.",
+    "en": "The employer shares the result."
+  },
+  "ORDER_JOB_INFO_M": {
+    "vi": "Thông tin ứng tuyển",
+    "en": "Application details"
+  },
+  "ORDER_JOB_NOTICE_M": {
+    "vi": "Hồ sơ ứng tuyển đang chờ phản hồi",
+    "en": "Application awaiting reply"
+  },
+  "ORDER_ADS_CREATED_M": {
+    "vi": "Đã gửi liên hệ",
+    "en": "Message sent"
+  },
+  "ORDER_ADS_PENDING_DESC_M": {
+    "vi": "Người đăng tin sẽ liên hệ lại với bạn.",
+    "en": "The poster will get back to you."
+  },
+  "ORDER_ADS_CONFIRMED_DESC_M": {
+    "vi": "Người đăng tin đã nhận liên hệ.",
+    "en": "The poster received your message."
+  },
+  "ORDER_ADS_PROGRESS_M": {
+    "vi": "Đang trao đổi",
+    "en": "In discussion"
+  },
+  "ORDER_ADS_PROGRESS_DESC_M": {
+    "vi": "Hai bên thống nhất giá và cách giao nhận.",
+    "en": "Agree on price and handover."
+  },
+  "ORDER_ADS_DONE_M": {
+    "vi": "Hoàn tất",
+    "en": "Done"
+  },
+  "ORDER_ADS_DONE_DESC_M": {
+    "vi": "Giao dịch đã xong.",
+    "en": "The deal is done."
+  },
+  "ORDER_ADS_INFO_M": {
+    "vi": "Thông tin liên hệ",
+    "en": "Contact details"
+  },
+  "ORDER_ADS_NOTICE_M": {
+    "vi": "Liên hệ đang chờ phản hồi",
+    "en": "Message awaiting reply"
+  },
+  "ORDER_POST_CREATED_M": {
+    "vi": "Đã gửi tin",
+    "en": "Ad submitted"
+  },
+  "ORDER_POST_PENDING_DESC_M": {
+    "vi": "Oniva24 đang duyệt nội dung tin.",
+    "en": "Oniva24 is reviewing your ad."
+  },
+  "ORDER_POST_CONFIRMED_DESC_M": {
+    "vi": "Tin được duyệt.",
+    "en": "The ad is approved."
+  },
+  "ORDER_POST_PROGRESS_M": {
+    "vi": "Đang hiển thị",
+    "en": "Live"
+  },
+  "ORDER_POST_PROGRESS_DESC_M": {
+    "vi": "Tin hiển thị cho mọi người xem.",
+    "en": "Your ad is visible to everyone."
+  },
+  "ORDER_POST_DONE_M": {
+    "vi": "Hết hạn",
+    "en": "Expired"
+  },
+  "ORDER_POST_DONE_DESC_M": {
+    "vi": "Tin đã hết thời gian hiển thị.",
+    "en": "The ad has expired."
+  },
+  "ORDER_POST_INFO_M": {
+    "vi": "Thông tin đăng tin",
+    "en": "Ad details"
+  },
+  "ORDER_POST_NOTICE_M": {
+    "vi": "Tin đăng đang chờ duyệt",
+    "en": "Ad awaiting review"
+  },
+  "ACTIVITY_ORDER_NOTE_TITLE_M": {
+    "vi": "Ghi chú đơn",
+    "en": "Order notes"
+  },
+  "SHELL_BOOK_TITLE_M": {
+    "vi": "Bạn muốn đặt gì?",
+    "en": "What would you like to book?"
+  },
+  "SHELL_BOOK_STAY_M": {
+    "vi": "Đặt lưu trú",
+    "en": "Book a stay"
+  },
+  "ORDER_SERVICE_LABEL_M": {
+    "vi": "Dịch vụ",
+    "en": "Service"
+  },
+  "ORDER_RIDE_LABEL_M": {
+    "vi": "Đặt xe",
+    "en": "Ride"
+  },
+  "ORDER_DELIVERY_LABEL_M": {
+    "vi": "Giao hàng",
+    "en": "Delivery"
+  },
+  "ORDER_FOOD_LABEL_M": {
+    "vi": "Đồ ăn",
+    "en": "Food"
+  },
+  "ORDER_OCOP_LABEL_M": {
+    "vi": "Đặc sản",
+    "en": "Specialty"
+  },
+  "ORDER_STAY_LABEL_M": {
+    "vi": "Lưu trú",
+    "en": "Stay"
+  },
+  "ORDER_JOB_LABEL_M": {
+    "vi": "Việc làm",
+    "en": "Job"
+  },
+  "ORDER_ADS_LABEL_M": {
+    "vi": "Rao vặt",
+    "en": "Classifieds"
+  },
+  "ORDER_POST_LABEL_M": {
+    "vi": "Đăng tin",
+    "en": "My ad"
+  },
+  "ACTIVITY_CHECKIN_M": {
+    "vi": "Nhận phòng {day}",
+    "en": "Check-in {day}"
+  },
+  "MARKET_TRIP_SPEED_M": {
+    "vi": "Chọn kiểu giao",
+    "en": "Delivery speed"
+  },
+  "MARKET_VEHICLE_CAR_M": {
+    "vi": "Ô tô",
+    "en": "Car"
+  },
+  "MARKET_VEHICLE_CAR_HINT_M": {
+    "vi": "Tối đa 4 người",
+    "en": "Up to 4 people"
+  },
+  "MARKET_VEHICLE_FAST_M": {
+    "vi": "Nhanh",
+    "en": "Fast"
+  },
+  "MARKET_VEHICLE_FAST_HINT_M": {
+    "vi": "Giao trong ngày",
+    "en": "Same day"
+  },
+  "OFFER_FOOD_TITLE_M": {
+    "vi": "Giảm 20% đồ ăn",
+    "en": "20% off food"
+  },
+  "OFFER_FOOD_CONDITION_M": {
+    "vi": "Đơn từ 80K, tối đa 30K",
+    "en": "Orders from 80K, up to 30K"
+  },
+  "OFFER_SHIP_TITLE_M": {
+    "vi": "Giảm 10K giao hàng",
+    "en": "10K off delivery"
+  },
+  "OFFER_SHIP_CONDITION_M": {
+    "vi": "Đơn giao từ 30K",
+    "en": "Delivery fee from 30K"
+  },
+  "OFFER_STAY_TITLE_M": {
+    "vi": "Giảm 10% homestay",
+    "en": "10% off homestays"
+  },
+  "OFFER_STAY_CONDITION_M": {
+    "vi": "Tối đa 150K mỗi lần đặt",
+    "en": "Up to 150K per booking"
+  },
+  "OFFER_RIDE_TITLE_M": {
+    "vi": "Giảm 15% đặt xe",
+    "en": "15% off rides"
+  },
+  "OFFER_RIDE_CONDITION_M": {
+    "vi": "Tối đa 20K mỗi chuyến",
+    "en": "Up to 20K per ride"
+  },
+  "MARKET_OFFER_APPLY_M": {
+    "vi": "Mã {code} được áp, mức giảm trừ khi thanh toán.",
+    "en": "Code {code} applied, discount taken at payment."
+  },
+  "ACCOUNT_TERMS_OF_USE_M": {
+    "vi": "Điều khoản",
+    "en": "Terms"
+  },
+  "ACCOUNT_TERMS_EMPTY_M": {
+    "vi": "Nội dung đang được cập nhật.",
+    "en": "Content is being updated."
+  },
+  "COMMUNITY_SAVE_ASK_M": {
+    "vi": "Lưu bài viết?",
+    "en": "Save this post?"
+  },
+  "COMMUNITY_SAVE_NOTE_M": {
+    "vi": "Bài sẽ nằm trong mục Bài viết đã lưu.",
+    "en": "It will appear in Saved posts."
+  },
+  "COMMUNITY_UNSAVE_ASK_M": {
+    "vi": "Bỏ lưu bài viết?",
+    "en": "Remove from saved?"
+  },
+  "COMMUNITY_UNSAVE_NOTE_M": {
+    "vi": "Bài sẽ rời mục Bài viết đã lưu.",
+    "en": "It will leave Saved posts."
+  },
+  "COMMUNITY_HIDE_ASK_M": {
+    "vi": "Ẩn bài viết?",
+    "en": "Hide this post?"
+  },
+  "COMMUNITY_HIDE_NOTE_M": {
+    "vi": "Bạn sẽ không thấy bài này nữa.",
+    "en": "You will no longer see this post."
+  },
+  "ACCOUNT_REMOVE_PAGE_SUB_M": {
+    "vi": "Trước khi xoá, bạn vui lòng đọc kỹ những điều sau.",
+    "en": "Please read the following before you delete."
+  },
+  "ACCOUNT_REMOVE_POINT_PROFILE_M": {
+    "vi": "Hồ sơ, số điện thoại, email và sổ địa chỉ sẽ bị xoá.",
+    "en": "Your profile, phone number, email and address book will be deleted."
+  },
+  "ACCOUNT_REMOVE_POINT_ORDERS_M": {
+    "vi": "Bạn không xem lại được lịch sử đơn và lịch đã đặt.",
+    "en": "You will no longer see your order and booking history."
+  },
+  "ACCOUNT_REMOVE_POINT_SAVED_M": {
+    "vi": "Mã ưu đãi đã nhận và bài viết đã lưu sẽ mất.",
+    "en": "Claimed vouchers and saved posts will be lost."
+  },
+  "ACCOUNT_REMOVE_NOTE_M": {
+    "vi": "Tài khoản đã xoá không khôi phục được.",
+    "en": "A deleted account cannot be restored."
+  },
+  "ACCOUNT_REMOVE_AGREE_M": {
+    "vi": "Tôi đồng ý xoá tài khoản",
+    "en": "I agree to delete my account"
+  },
+  "ACCOUNT_AVATAR_CHANGE_M": {
+    "vi": "Đổi ảnh đại diện",
+    "en": "Change photo"
+  },
+  "MARKET_FOOD_PLACES_M": {
+    "vi": "quán",
+    "en": "places"
+  },
+  "COMMUNITY_PUBLIC_M": {
+    "vi": "Công khai",
+    "en": "Public"
+  },
+  "ACCOUNT_AVATAR_PICK_M": {
+    "vi": "Chọn ảnh mới",
+    "en": "Choose a new photo"
+  },
+  "ACCOUNT_AVATAR_FORMATS_M": {
+    "vi": "Nhận ảnh JPG, JPEG, PNG, HEIC (iPhone)",
+    "en": "JPG, JPEG, PNG, HEIC (iPhone) accepted"
+  },
+  "ACCOUNT_AVATAR_LIMIT_M": {
+    "vi": "Tối đa 20MB, ảnh được tự nén khi tải lên",
+    "en": "Up to 20MB, compressed automatically"
+  },
+  "ACCOUNT_AVATAR_UNDO_M": {
+    "vi": "Hủy ảnh đã chọn",
+    "en": "Discard selected photo"
+  },
+  "ACCOUNT_SAVE_CONFIRM_M": {
+    "vi": "Lưu thay đổi?",
+    "en": "Save changes?"
+  },
+  "AUTH_ACTIVATE_OTP_TO_M": {
+    "vi": "Mã OTP đã gửi về {email}. Vui lòng kiểm tra hộp thư, kể cả thư rác (spam).",
+    "en": "The OTP was sent to {email}. Please check your inbox, including spam."
+  },
+  "INBOX_TAB_M": {
+    "vi": "Thông báo",
+    "en": "Inbox"
+  },
+  "INBOX_TITLE_M": {
+    "vi": "Thông báo",
+    "en": "Inbox"
+  },
+  "INBOX_SUBTITLE_M": {
+    "vi": "Tin nhắn và thông báo của bạn",
+    "en": "Your messages and notifications"
+  },
+  "INBOX_MESSAGES_M": {
+    "vi": "Tin nhắn",
+    "en": "Messages"
+  },
+  "INBOX_NOTICES_M": {
+    "vi": "Thông báo",
+    "en": "Notifications"
+  },
+  "INBOX_EMPTY_MESSAGES_M": {
+    "vi": "Bạn chưa có tin nhắn nào",
+    "en": "You have no messages yet"
+  },
+  "INBOX_EMPTY_NOTICES_M": {
+    "vi": "Bạn chưa có thông báo nào",
+    "en": "You have no notifications yet"
+  }
+}

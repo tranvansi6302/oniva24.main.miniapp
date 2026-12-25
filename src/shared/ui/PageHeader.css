@@ -1,0 +1,111 @@
+@layer ui {
+  .ui-page-h {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-2xs);
+    margin-top: calc((var(--app-safe-top) + 44px) * -1);
+    padding: calc(var(--app-safe-top) + var(--app-space-lg)) var(--app-gutter) var(--app-space-md);
+    background: linear-gradient(180deg, var(--app-primary-soft), var(--app-surface));
+  }
+  .ui-page-h.is-plain {
+    background: var(--app-surface);
+  }
+  .ui-page-h-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--app-space-md);
+  }
+  .ui-page-h-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-2xs);
+    min-width: 0;
+  }
+  .ui-page-h > .ui-search-pill {
+    margin-top: var(--app-space-sm);
+  }
+  .ui-page-h-title {
+    margin: 0;
+    font-size: var(--app-fs-lg);
+    font-weight: var(--app-fw-medium);
+    color: var(--app-text-title);
+  }
+  .ui-page-h-sub {
+    margin: 0;
+    font-size: var(--app-fs-sm);
+    color: var(--app-text-sub);
+  }
+}
+
+@layer ui {
+  .ui-page-h.is-big .ui-page-h-title {
+    font-size: var(--app-fs-xl);
+    font-weight: var(--app-fw-bold);
+  }
+}
+
+/* thanh điều hướng trống của tab nằm đè lên header tự vẽ: cho chạm xuyên qua để nút trong header bấm được */
+@layer ui {
+  .oniva-tabview-page:has(.ui-page-h) > .oniva-nav-bar,
+  .oniva-tabview-page:has(.ui-page-h) > .oniva-nav-bar > .oniva-nav-bar-row {
+    pointer-events: none;
+  }
+}
+
+@layer ui {
+  /* nền hồng cam rất nhạt, hoạ tiết nằm sau chữ */
+  .ui-page-h.has-decor {
+    background: linear-gradient(120deg, var(--app-primary-soft), var(--app-accent-soft));
+  }
+  .ui-page-h.has-decor > :not(.ui-page-h-decor) {
+    position: relative;
+  }
+  .ui-page-h-decor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}
+
+@layer ui {
+  /* màn push: header tự có nút quay lại nên ẩn thanh điều hướng mặc định */
+  .oniva-nav-page:has(.ui-page-h.has-back) > .oniva-nav-bar {
+    display: none;
+  }
+  .ui-page-h.has-back .ui-page-h-row {
+    justify-content: flex-start;
+    gap: var(--app-space-xs);
+  }
+  .ui-page-h.has-back .ui-page-h-text {
+    flex: 1;
+  }
+  /* nút quay lại có nền tròn như nút bên phải, thẳng lề với tiêu đề */
+  .ui-page-h.has-back .ui-page-h-row {
+    column-gap: var(--app-space-xs);
+  }
+}
+
+@layer ui {
+  .ui-page-h.has-wave {
+    padding-bottom: 30px;
+  }
+  .ui-page-h.has-wave .ui-page-h-row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .ui-page-h.has-wave .ui-page-h-text {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .ui-page-h.has-wave > .ui-page-h-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 26px;
+    fill: var(--app-surface);
+  }
+}

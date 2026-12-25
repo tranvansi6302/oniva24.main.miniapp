@@ -1,0 +1,53 @@
+@layer ui {
+  .ui-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--app-space-lg) var(--app-gutter) var(--app-space-md);
+  }
+  .ui-section-head-title {
+    margin: 0;
+    font-size: var(--app-fs-base);
+    font-weight: var(--app-fw-semibold);
+    color: var(--app-text);
+  }
+  .ui-section-head-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: var(--app-space-xs);
+    vertical-align: -4px;
+  }
+  .ui-section-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+  }
+  .ui-section-head-sub {
+    margin: 0;
+    font-size: var(--app-fs-sm);
+    color: var(--app-text-sub);
+  }
+  .ui-section-head-more.is-arrow {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--app-radius-full);
+    background: var(--app-fill);
+    color: var(--app-text-title);
+  }
+  .ui-section-head-more {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--app-fs-sm);
+    color: var(--app-primary);
+  }
+  .ui-section-head-more:active {
+    opacity: 0.6;
+  }
+}

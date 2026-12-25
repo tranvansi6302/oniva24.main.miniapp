@@ -1,1 +1,1 @@
-export { Checkbox as default } from 'homebooking-design'
+export { Checkbox as default } from 'oniva-design'

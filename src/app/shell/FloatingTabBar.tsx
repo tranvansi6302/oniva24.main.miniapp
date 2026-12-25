@@ -1,14 +1,14 @@
-import { For, type JSX } from 'solid-js'
-import { hapticTick } from 'homebooking-design/core'
+import { For, Show } from 'solid-js'
+import { hapticTick } from 'oniva-design/core'
 import TabBarIcon from '@/app/shell/TabBarIcon'
 import '@/app/shell/floating-tab-bar.css'
 
-export type FloatingTab = { key: string; label: string; icon: string }
+/** `raised`: nút tròn nổi trong chỗ khoét của thanh (tab Đặt lịch), không hiện chữ */
+export type FloatingTab = { key: string; label: string; icon: string; raised?: boolean }
 
 /**
- * Thanh tab dưới dạng viên nổi: nền trắng bo tròn, viền mảnh, cách mép dưới.
- * Tab đang chọn: một viên nền nhạt trượt tới tab được chọn (chỉ đổi transform, chạy trên GPU), icon tô đặc + chữ màu đỏ thương hiệu.
- * Tab chưa chọn: icon nét mảnh, chữ xám.
+ * Thanh tab dưới: nền trắng, viền mảnh phía trên; mỗi tab là icon ở trên, chữ luôn hiện ở dưới.
+ * Tab đang chọn: icon tô đặc + chữ màu đỏ thương hiệu; tab chưa chọn: icon nét mảnh, chữ đậm nhạt.
  * Dùng làm `bar` của TabBarView (thay TabBar mặc định).
  */
 export default function FloatingTabBar(p: {
@@ -23,26 +23,37 @@ export default function FloatingTabBar(p: {
     hapticTick()
     p.onSelect(key)
   }
-  // vị trí viên chọn: số tab + thứ tự tab đang chọn, CSS tính transform từ hai biến này
-  const pillStyle = (): JSX.CSSProperties => ({
-    '--app-tabbar-count': String(p.tabs.length),
-    '--app-tabbar-index': String(
-      Math.max(
-        0,
-        p.tabs.findIndex((x) => x.key === p.current),
-      ),
-    ),
-  })
+  // thanh chỉ khoét khi nút nổi nằm đúng giữa
+  const notch = () => p.tabs.length % 2 === 1 && !!p.tabs[(p.tabs.length - 1) / 2]?.raised
   return (
-    <nav class="app-tabbar" aria-label="Điều hướng chính">
-      <div class="app-tabbar-pill" style={pillStyle()}>
-        <span class="app-tabbar-indicator" aria-hidden="true" />
+    <nav class="app-tabbar" classList={{ 'has-notch': notch() }} aria-label="Điều hướng chính">
+      <Show when={notch()}>
+        <div class="app-tabbar-bg" aria-hidden="true">
+          <span class="app-tabbar-side is-left" />
+          <span class="app-tabbar-notch">
+            <svg width="148" height="34" viewBox="0 0 148 34">
+              <path d="M0 0C26 0 34 3 43 12C52 24 61 31 74 31S96 24 105 12C114 3 122 0 148 0V34H0Z" />
+            </svg>
+          </span>
+          <span class="app-tabbar-side is-right" />
+        </div>
+      </Show>
+      {/* dải màu đỏ → cam cho icon tab đang chọn (CSS: fill: url(#app-tabbar-grad)) */}
+      <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+        <defs>
+          <linearGradient id="app-tabbar-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--app-primary)" />
+            <stop offset="1" stop-color="var(--app-accent)" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="app-tabbar-pill">
         <For each={p.tabs}>
           {(tab) => (
             <button
               type="button"
               class="app-tabbar-item"
-              classList={{ 'is-active': tab.key === p.current }}
+              classList={{ 'is-active': tab.key === p.current, 'is-raised': tab.raised }}
               aria-current={tab.key === p.current ? 'page' : undefined}
               onPointerDown={() => p.onPrepare(tab.key)}
               onFocus={(e) => {

@@ -1,3 +1,3 @@
 import './sheet.css'
 
-export { Drawer as default } from 'homebooking-design'
+export { Drawer as default } from 'oniva-design'

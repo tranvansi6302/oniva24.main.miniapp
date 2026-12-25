@@ -4,8 +4,8 @@
  * Không chặn chạm (pointer-events: none), không ảnh hưởng cử chỉ.
  */
 type DebugWindow = Window & {
-  __homebookingGesture?: { owner: () => number; live: () => number }
-  __homebookingGestureLog?: (msg: string) => void
+  __onivaGesture?: { owner: () => number; live: () => number }
+  __onivaGestureLog?: (msg: string) => void
 }
 const w = window as DebugWindow
 
@@ -20,7 +20,7 @@ export const startGestureDebug = () => {
   const lines: string[] = []
   let touches = 0
   const t0 = performance.now()
-  const g = () => w.__homebookingGesture
+  const g = () => w.__onivaGesture
   let dirty = false
   const paint = () => {
     dirty = false
@@ -36,7 +36,7 @@ export const startGestureDebug = () => {
       requestAnimationFrame(paint)
     }
   }
-  w.__homebookingGestureLog = log
+  w.__onivaGestureLog = log
 
   const where = (t: EventTarget | null) => {
     const el = t as Element | null

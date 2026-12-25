@@ -1,19 +1,14 @@
-import Icon from './Icon'
+import { img } from '@/core/assets/image-map'
 import Img from './Img'
+
+const defaultAvatar = img('COMMON_AVATAR_DEFAULT_M')
 import './Avatar.css'
 
-/** Ảnh đại diện tròn; chưa có ảnh / ảnh lỗi → chữ cái đầu của tên, không có tên → icon (`icon`, mặc định của hồ sơ). `solid`: nền màu chính, chữ trắng. */
-export default function Avatar(p: { src?: string | null; name?: string; size: number; solid?: boolean; class?: string; icon?: string }) {
-  const initial = () => p.name?.trim().split(/\s+/).pop()?.[0]?.toUpperCase()
+/** Ảnh đại diện tròn; chưa có ảnh / ảnh lỗi → ảnh mặc định của app (logo Oniva24). */
+export default function Avatar(p: { src?: string | null; size: number; class?: string }) {
   return (
-    <span
-      class={`ui-avatar ${p.solid ? 'is-solid' : ''} ${p.class ?? ''}`}
-      style={{ width: `${p.size}px`, height: `${p.size}px`, 'font-size': `${Math.round(p.size * 0.4)}px` }}
-    >
-      <Img src={p.src} fallback={initial() ?? <PersonIcon size={Math.round(p.size * 0.55)} icon={p.icon ?? 'DEMO_PROFILE_AVATAR_M'} />} />
+    <span class={`ui-avatar ${p.class ?? ''}`} style={{ width: `${p.size}px`, height: `${p.size}px` }}>
+      <Img src={p.src} fallback={<img src={defaultAvatar} alt="" draggable={false} />} />
     </span>
   )
 }
-
-/** Hình người mặc định: icon `user-fill` của bộ icon chung. */
-const PersonIcon = (p: { size: number; icon: string }) => <Icon name={p.icon} size={p.size} color="currentColor" />

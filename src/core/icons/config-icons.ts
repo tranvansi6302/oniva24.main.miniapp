@@ -1,12 +1,15 @@
 import { createRoot, createSignal } from 'solid-js'
-import { registerIcons } from 'homebooking-design/core'
-import { getItem, setItem } from 'homebooking-kit/cache/storage'
-import { publicApi } from '@/core/http/public-api'
+import { registerIcons } from 'oniva-design/core'
+import { getItem, setItem } from 'oniva-kit/cache/storage'
+import { ConfigIconQueryClient } from '@/protos/config_icon_query.client'
+import { commonsQueryTransport } from '@/core/grpc/transport'
+import { callRpc } from '@/core/grpc/result'
 import { fetchBlob, fetchSvgText } from '@/core/http/static-file'
+import localIcons from '@/core/http/fake-data/config-icon.json'
 
 /**
  * Icon và ảnh của app do server cấu hình: GET /common/ConfigIcon/public → [{ id, url, description }], id dạng `DEMO_<MÀN>_<MÔ_TẢ>_M`.
- * - File `.svg`: tải nội dung rồi đăng ký vào bộ icon của homebooking-design theo id, mọi `<Icon name="DEMO_…">` (kể cả icon trong
+ * - File `.svg`: tải nội dung rồi đăng ký vào bộ icon của oniva-design theo id, mọi `<Icon name="DEMO_…">` (kể cả icon trong
  *   component của thư viện) tự vẽ lại khi icon đổi, màu theo `currentColor`.
  * - Ảnh (png, webp…): `configImage(id)` trả URL; URL giữ nguyên nhưng file đổi (đè lên cùng tên) thì thêm `?v=<số>` để WebView lấy bản mới.
  * - Id chưa có trên server: hiện `DEMO_DEFAULT_NO_ICON` (server chưa thêm / sai id).
@@ -24,8 +27,6 @@ type Entries = Record<string, Entry>
 const STORE_KEY = 'config-icons'
 /** Mỗi lần mở app một giá trị: URL ảnh dự phòng (khi chưa lưu được nội dung) thêm vào để không dính bản cũ trong cache HTTP. */
 const SESSION = Date.now().toString(36)
-/** Lúc mở app, chờ server trả lời tối đa ngần này (ms) trước khi vẽ bằng bản đã lưu. */
-const FIRST_PAINT_WAIT_MS = 2000
 
 const [entries, setEntries] = createRoot(() => createSignal<Entries>({}))
 
@@ -83,11 +84,17 @@ const fingerprint = async (blob: Blob): Promise<string> => {
   }
 }
 
+const iconClient = () => new ConfigIconQueryClient(commonsQueryTransport())
+
 const load = async () => {
   let rows: ConfigIconDto[]
   try {
-    // bản công khai (sinh viên, người ngoài, và màn Main trước khi đăng nhập); `/common/ConfigIcon` không có `/public` dành cho giảng viên / thỉnh giảng đã đăng nhập
-    rows = (await publicApi.get<ConfigIconDto[]>('/common/ConfigIcon/public')) ?? []
+    // gRPC ConfigIcon.ConfigIconQuery/GetAllConfigIcons (VITE_API_COMMONS_URL)
+    const raw = (await callRpc<(ConfigIconDto & { Id?: string; Url?: string })[]>(iconClient().getAllConfigIcons({}))) ?? []
+    const server = (Array.isArray(raw) ? raw : []).map((r) => ({ id: r?.id ?? r?.Id ?? '', url: r?.url ?? r?.Url ?? '' }))
+    // icon của app (DEMO_NAV_…, thanh tab…) nằm trong app; icon / ảnh do server cấu hình (hb-…) đè lên khi trùng id
+    rows = [...(localIcons.data as ConfigIconDto[]), ...server]
+    if (import.meta.env.DEV) console.log('[ConfigIcon] GetAllConfigIcons:', rows.length, rows.slice(0, 10))
   } catch {
     return // mất mạng / lỗi: giữ bộ đang có
   }
@@ -128,21 +135,32 @@ let inflight: Promise<void> | null = null
 /** Hỏi server bộ icon mới và áp dụng ngay nếu có đổi (dùng chung một lượt khi đang tải). */
 export const refreshConfigIcons = (): Promise<void> => (inflight ??= load().finally(() => (inflight = null)))
 
+/** Lần mở đầu chưa có bản lưu: lấy icon thanh tab kèm trong app (cùng máy chủ với app, rất nhanh) để vẽ lần đầu đã có icon. */
+const loadTabIcons = async () => {
+  const rows = (localIcons.data as ConfigIconDto[]).filter((r) => r.id?.startsWith('DEMO_NAV_') || r.id === DEFAULT_ICON_ID)
+  const next: Entries = {}
+  await Promise.all(
+    rows.map(async (r) => {
+      const svg = await fetchSvgText(r.url!).catch(() => undefined)
+      if (svg) next[r.id!] = { url: r.url!, svg, ver: 0, rev: 0 }
+    }),
+  )
+  apply(next, {})
+}
+
 let started: Promise<void> | null = null
-/** Gọi một lần lúc khởi động (main.tsx): nạp bản đã lưu (chờ ngắn) để vẽ ngay, bản mới tải nền. */
+/** Gọi một lần lúc khởi động (main.tsx): nạp bản đã lưu để vẽ ngay, bản của server tải nền. */
 export const initConfigIcons = (): Promise<void> =>
   (started ??= (async () => {
     const saved = await getItem<Entries>(STORE_KEY)
     if (saved && typeof saved === 'object') apply(saved, {})
-    // chờ server trả lời một lúc ngắn (khung vẽ sẵn vẫn che màn): ảnh đổi thì vẽ luôn bản mới ngay lần đầu, không hiện bản cũ rồi mới đổi;
-    // server chậm quá thì bỏ chờ, vẽ bản đã lưu, bản mới về sau sẽ tự thay
-    const pending = refreshConfigIcons()
-    await Promise.race([pending, new Promise((r) => setTimeout(r, saved ? FIRST_PAINT_WAIT_MS : 3000))])
+    else await loadTabIcons()
+    void refreshConfigIcons()
   })())
 
 /**
  * Tên icon thật để vẽ: id `DEMO_…` chưa có trên server (hoặc chưa tải xong) thì dùng `DEMO_DEFAULT_NO_ICON`; tên khác (icon có sẵn
- * của homebooking-design) giữ nguyên. Đọc signal nên dùng trong JSX / effect thì tự cập nhật khi server thêm icon.
+ * của oniva-design) giữ nguyên. Đọc signal nên dùng trong JSX / effect thì tự cập nhật khi server thêm icon.
  */
 export const resolveIconName = (name: string): string => {
   if (!name.startsWith('DEMO_')) return name

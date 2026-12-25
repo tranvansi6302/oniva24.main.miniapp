@@ -1,4 +1,4 @@
-import { registerMocks, type MockApi } from 'homebooking-kit/http/mock'
+import { registerMocks, type MockApi } from 'oniva-kit/http/mock'
 
 /**
  * Nạp mọi `features/<tên>/mock.ts` (chỉ khi chạy `pnpm dev:mock`). main.tsx gọi qua import động sau điều kiện

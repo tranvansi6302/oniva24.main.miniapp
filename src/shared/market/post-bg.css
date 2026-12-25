@@ -1,0 +1,63 @@
+/* nền bài viết kiểu mạng xã hội, chỉ dùng màu thương hiệu */
+@layer ui {
+  .ui-post-bg {
+    color: var(--app-on-accent);
+  }
+  .ui-post-bg.is-sunset {
+    background: var(--app-button-gradient);
+  }
+  .ui-post-bg.is-brand {
+    background: var(--app-brand-gradient);
+  }
+  .ui-post-bg.is-night {
+    background: linear-gradient(135deg, var(--app-text-title), var(--app-primary-strong));
+  }
+  .ui-post-bg.is-honey {
+    background: linear-gradient(135deg, var(--app-accent), var(--app-brand-yellow));
+  }
+  .ui-post-bg.is-blush {
+    background: linear-gradient(135deg, var(--app-primary-soft), var(--app-accent-soft));
+    color: var(--app-text-title);
+  }
+}
+
+@layer ui {
+  .ui-post-bg.is-love {
+    background: linear-gradient(160deg, var(--app-primary), var(--app-primary-strong));
+  }
+  .ui-post-bg.is-party {
+    background: linear-gradient(135deg, var(--app-text-title), var(--app-primary));
+  }
+  .ui-post-bg.is-food {
+    background: linear-gradient(135deg, var(--app-accent), var(--app-brand-yellow));
+  }
+  .ui-post-bg.is-nature {
+    background: linear-gradient(160deg, var(--app-success), var(--app-info));
+  }
+  .ui-post-bg.is-winter {
+    background: linear-gradient(180deg, var(--app-primary-strong), var(--app-accent));
+  }
+  .ui-post-poster {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    overflow: hidden;
+  }
+  .ui-post-deco {
+    position: absolute;
+    display: flex;
+    opacity: 0.4;
+  }
+  .ui-post-poster-body {
+    position: relative;
+    width: 100%;
+    padding: var(--app-space-xl) 40px;
+    font-size: var(--app-fs-xl);
+    font-weight: var(--app-fw-semibold);
+    line-height: var(--app-lh-base);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

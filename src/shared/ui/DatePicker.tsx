@@ -1,1 +1,1 @@
-export { DatePicker as default } from 'homebooking-design'
+export { DatePicker as default } from 'oniva-design'

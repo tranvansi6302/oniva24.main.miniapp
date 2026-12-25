@@ -1,10 +1,10 @@
 {
-  "name": "hb.main",
+  "name": "oniva.main",
   "private": true,
   "version": "0.1.0",
-  "description": "HomeBooking mini app (SolidJS + HomeBooking UI + REST API)",
-  "ejsc": {
-    "appId": "homebooking.main"
+  "description": "Oniva mini app (SolidJS + Oniva UI + REST API)",
+  "atcorp": {
+    "appId": "oniva.main"
   },
   "type": "module",
   "engines": {
@@ -26,12 +26,17 @@
     "test:watch": "vitest",
     "check:structure": "node scripts/check-structure.js && node scripts/check-css-imports.js",
     "gen": "node scripts/generate.js",
-    "verify": "pnpm typecheck && pnpm lint && pnpm check:structure && pnpm test"
+    "verify": "pnpm typecheck && pnpm lint && pnpm check:structure && pnpm test",
+    "proto:gen": "node scripts/proto-gen.js"
   },
   "dependencies": {
-    "homebooking-design": "^1.0.0",
-    "homebooking-kit": "^0.1.0",
-    "solid-js": "^1.9.18"
+    "lucide-solid": "^1.87.0",
+    "oniva-design": "^1.0.0",
+    "oniva-kit": "^0.1.0",
+    "solid-js": "^1.9.18",
+    "@protobuf-ts/grpcweb-transport": "^2.11.1",
+    "@protobuf-ts/runtime": "^2.11.1",
+    "@protobuf-ts/runtime-rpc": "^2.11.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -47,6 +52,8 @@
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.7",
     "vite-plugin-solid": "^2.11.15",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "@protobuf-ts/plugin": "^2.11.1",
+    "@protobuf-ts/protoc": "^2.11.1"
   }
 }

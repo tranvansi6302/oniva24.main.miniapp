@@ -1,0 +1,17 @@
+.addresses-form-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-xs);
+}
+
+/* Đặt liên kết dưới ô để không chồng lên nhãn nổi. */
+
+.addresses-form-default {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--app-space-lg);
+  padding: var(--app-space-xs) 0;
+  font-size: var(--app-fs-md);
+  color: var(--app-text);
+}

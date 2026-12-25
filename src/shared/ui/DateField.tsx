@@ -3,7 +3,7 @@ import BottomSheet from '@/shared/ui/BottomSheet'
 import Button from '@/shared/ui/Button'
 import DatePicker from '@/shared/ui/DatePicker'
 import Icon from '@/shared/ui/Icon'
-import { formatDate } from 'homebooking-kit/utils/date'
+import { formatDate } from 'oniva-kit/utils/date'
 import { t } from '@/core/i18n/i18n'
 import './field.css'
 
@@ -14,7 +14,7 @@ const today = () => {
 
 /**
  * Ô chọn ngày cùng kiểu với TextField / Select (nhãn trên, ô viền, lỗi đỏ dưới ô). Bấm → sheet có bánh xe ngày
- * tháng năm (DatePicker của homebooking-design), "Xong" mới ghi nhận, "Huỷ" hoặc kéo xuống thì giữ giá trị cũ.
+ * tháng năm (DatePicker của oniva-design), "Xong" mới ghi nhận, đóng sheet (kéo xuống / chạm nền) thì giữ giá trị cũ.
  *
  *   <DateField label="Ngày sinh" value={form.dob} onChange={(v) => setForm('dob', v)} maxYear={2026} />
  *
@@ -22,6 +22,7 @@ const today = () => {
  */
 export default function DateField(p: {
   class?: string
+  floating?: boolean
   value: string
   label?: string
   placeholder?: string
@@ -46,13 +47,16 @@ export default function DateField(p: {
     setOpen(false)
   }
   return (
-    <div class={`app-field app-date ${p.class ?? ''}`} classList={{ 'is-invalid': !!p.error, 'is-open': open(), 'is-disabled': p.disabled }}>
+    <div
+      class={`app-field app-date ${p.class ?? ''}`}
+      classList={{ 'is-floating': p.floating, 'has-value': !!p.value, 'is-invalid': !!p.error, 'is-open': open(), 'is-disabled': p.disabled }}
+    >
       <Show when={p.label}>
         <span class="app-date-label">{p.label}</span>
       </Show>
-      <button type="button" class="app-date-box" data-homebooking-picker disabled={p.disabled} aria-haspopup="dialog" onClick={show}>
+      <button type="button" class="app-date-box" data-oniva-picker disabled={p.disabled} aria-haspopup="dialog" onClick={show}>
         <span class="app-date-text" classList={{ 'is-placeholder': !p.value }}>
-          {p.value ? formatDate(p.value) : (p.placeholder ?? t('common.pickDate'))}
+          {p.value ? formatDate(p.value) : (p.placeholder ?? t('COMMON_PICK_DATE_M'))}
         </span>
         <Icon name="calendar" size={20} color="currentColor" />
       </button>
@@ -62,14 +66,9 @@ export default function DateField(p: {
       <BottomSheet visible={open()} title={p.title ?? p.label} fitContent onClose={() => setOpen(false)}>
         <div class="app-date-sheet">
           <DatePicker value={draft()} minYear={p.minYear} maxYear={p.maxYear} onChange={setDraft} />
-          <div class="app-actions">
-            <Button size="large" variant="gray" onClick={() => setOpen(false)}>
-              {t('common.cancel')}
-            </Button>
-            <Button size="large" onClick={done}>
-              {t('common.done')}
-            </Button>
-          </div>
+          <Button size="large" block class="app-button-pill" onClick={done}>
+            {t('COMMON_DONE_M')}
+          </Button>
         </div>
       </BottomSheet>
     </div>

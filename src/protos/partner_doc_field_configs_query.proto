@@ -1,0 +1,26 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "result.proto";
+import "common.proto";
+package PartnerDocFieldConfigs;
+
+service PartnerDocFieldConfigsQuery {
+  rpc GetAllPartnerDocFieldConfigs(GetAllPartnerDocFieldConfigsRequest) returns (CommonResult);
+  rpc GetDetailPartnerDocFieldConfigs(GetDetailPartnerDocFieldConfigsRequest) returns (CommonResult);
+  rpc AdminGetAllPartnerDocFieldConfigs(GetAllPartnerDocFieldConfigsRequest) returns (CommonResult);
+  rpc AdminGetDetailPartnerDocFieldConfigs(GetDetailPartnerDocFieldConfigsRequest) returns (CommonResult);
+}
+
+message GetAllPartnerDocFieldConfigsRequest {
+      optional SkipTakeOption SkipTakeOption = 1;
+      optional PagingOption PagingOption = 2;
+      //repeated FilterOption Filter = 3;
+      //repeated OrderByOption OrderBy = 4;
+      optional.google.protobuf.Int32Value PartnerTypeId = 3;
+      optional.google.protobuf.StringValue FieldName = 4;
+      optional.google.protobuf.StringValue FieldType = 5;
+      optional.google.protobuf.Int32Value IsActived = 6;
+}
+message GetDetailPartnerDocFieldConfigsRequest {
+      optional google.protobuf.Int32Value Id = 1;
+}

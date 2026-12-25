@@ -1,0 +1,27 @@
+syntax = "proto3";
+import "result.proto";
+import "google/protobuf/wrappers.proto";
+package ConfigFontIcon;
+
+service ConfigFontIconQuery {
+		rpc GetAllConfigFontIconsActived(GetAllConfigFontIconsActivedRequest) returns (CommonResult);
+		rpc AdminGetAllConfigFontIcons(AdminGetAllConfigFontIconsRequest) returns (CommonResult);
+		rpc GetDetailConfigFontIcon(GetDetailConfigFontIconRequest) returns (CommonResult);
+}
+
+message GetDetailConfigFontIconRequest {
+		optional google.protobuf.StringValue Id = 1;
+}
+
+message GetAllConfigFontIconsActivedRequest {
+		optional google.protobuf.StringValue Type = 1;
+		optional google.protobuf.StringValue Version = 2;
+		optional google.protobuf.StringValue Search = 3;
+}
+
+message AdminGetAllConfigFontIconsRequest {
+		optional google.protobuf.BoolValue IsActived = 1;
+		optional google.protobuf.StringValue Type = 2;
+		optional google.protobuf.StringValue Version = 3;
+		optional google.protobuf.StringValue Search = 4;
+}

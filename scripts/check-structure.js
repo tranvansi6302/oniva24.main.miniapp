@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url'
 
 const SRC = fileURLToPath(new URL('../src', import.meta.url))
 
-// component giao diện của homebooking-design: chỉ shared/ui được import. Khung điều hướng: chỉ app/
-const HOMEBOOKING_SHELL = ['NavStack', 'TabBarView', 'Toaster', 'Page']
-const HOMEBOOKING_VISUAL = [
+// component giao diện của oniva-design: chỉ shared/ui được import. Khung điều hướng: chỉ app/
+const ONIVA_SHELL = ['NavStack', 'TabBarView', 'Toaster', 'Page']
+const ONIVA_VISUAL = [
   'ActionSheet',
   'Alert',
   'Badge',
@@ -66,6 +66,9 @@ for (const abs of walk(SRC)) {
   const layer = file.split('/')[0]
   const own = layer === 'features' ? file.split('/')[1] : null
 
+  // protos/: .proto của backend + code protobuf-ts sinh tự động (pnpm proto:gen), tên file theo backend, không kiểm tra
+  if (layer === 'protos') continue
+
   // ── icon SVG: chỉ <svg> + hình vẽ. Mỗi icon được chèn nguyên văn vào DOM (innerHTML) và nằm trong JS khởi động,
   // nên metadata (vd. khối C2PA 8 KB do công cụ xuất ảnh nhúng vào) làm nặng bundle và chậm vẽ trên máy yếu ──
   if (file.startsWith('assets/icons/') && name.endsWith('.svg')) {
@@ -100,11 +103,11 @@ for (const abs of walk(SRC)) {
     const specs = [...text.matchAll(/(?:from\s+|import\s*\(\s*|^import\s+)['"]([^'"]+)['"]/gm)].map((m) => m[1])
     for (const s of specs) {
       if (s.startsWith('../')) err(file, `dùng @/ thay cho "${s}"`)
-      if (s === 'homebooking-kit/http/mock' && name !== 'mock.ts' && file !== 'app/mocks.ts' && !file.startsWith('core/http/'))
-        err(file, 'chỉ mock.ts được import homebooking-kit/http/mock')
+      if (s === 'oniva-kit/http/mock' && name !== 'mock.ts' && file !== 'app/mocks.ts' && !file.startsWith('core/http/') && !file.startsWith('core/grpc/'))
+        err(file, 'chỉ mock.ts được import oniva-kit/http/mock')
       if (!s.startsWith('@/')) continue
       const t = s.slice(2)
-      if (layer === 'core' && !t.startsWith('core/')) err(file, `core không được import "${s}"`)
+      if (layer === 'core' && !t.startsWith('core/') && !t.startsWith('protos/')) err(file, `core không được import "${s}"`)
       if (layer === 'shared' && t.startsWith('features/')) err(file, `shared không được import "${s}"`)
       if (layer === 'shared' && t.startsWith('app/') && t !== 'app/routes') err(file, `shared chỉ được import @/app/routes, không phải "${s}"`)
       if (layer === 'features') {
@@ -113,15 +116,14 @@ for (const abs of walk(SRC)) {
         if (t.startsWith('features/') && t.split('/')[1] !== own) err(file, `feature không import feature khác: "${s}" (chuyển phần dùng chung lên shared/)`)
       }
     }
-    for (const m of text.matchAll(/import\s+\{([^}]*)\}\s+from\s+['"]homebooking-design(?:\/core)?['"]/g)) {
+    for (const m of text.matchAll(/import\s+\{([^}]*)\}\s+from\s+['"]oniva-design(?:\/core)?['"]/g)) {
       for (const part of m[1].split(',')) {
         const id = part
           .trim()
           .replace(/^type\s+/, '')
           .split(/\s+/)[0]
-        if (HOMEBOOKING_SHELL.includes(id) && layer !== 'app') err(file, `${id} chỉ dùng trong app/`)
-        if (HOMEBOOKING_VISUAL.includes(id) && !file.startsWith('shared/ui/'))
-          err(file, `dùng @/shared/ui/${id} thay vì import ${id} trực tiếp từ homebooking-design`)
+        if (ONIVA_SHELL.includes(id) && layer !== 'app') err(file, `${id} chỉ dùng trong app/`)
+        if (ONIVA_VISUAL.includes(id) && !file.startsWith('shared/ui/')) err(file, `dùng @/shared/ui/${id} thay vì import ${id} trực tiếp từ oniva-design`)
       }
     }
     // REST: chỉ core/http gọi mạng

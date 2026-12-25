@@ -1,4 +1,4 @@
-import { hostBridge, isNative } from 'homebooking-kit/native/host'
+import { hostBridge, isNative } from 'oniva-kit/native/host'
 import type { LoginRole } from '@/core/auth/role'
 
 type OpenDeeplink = (args: { url: string }) => unknown
@@ -24,19 +24,19 @@ const reasonOf = (value: unknown): string => {
 }
 
 /** AppId của mini app chính (đăng nhập) và mini app riêng của từng vai trò. */
-export const MAIN_APP_ID = 'homebooking.main'
-export const ROLE_APP_ID: Record<LoginRole, string> = { customer: 'homebooking.customer', partner: 'homebooking.partner' }
+export const MAIN_APP_ID = 'oniva.main'
+export const ROLE_APP_ID: Record<LoginRole, string> = { customer: 'oniva.customer', partner: 'oniva.partner' }
 
 /**
  * Mở mini app khác qua deeplink của SuperApp:
- * `window.ejsc.openDeeplink({ url: 'homebooking://mini-app/open?id=<appId>&replace=true' })` (doc-sp README mục 6).
+ * `window.atcorp.openDeeplink({ url: 'oniva://mini-app/open?id=<appId>&replace=true' })` (doc-sp README mục 6).
  * `replace=true`: mini app vai trò thay cho mini app hiện tại, không mở chồng lên.
  * Phân biệt trình duyệt không có bridge và host báo không mở được mini app để màn gọi không giả làm trang của app vai trò.
  */
-export const openMiniApp = (appId: string): Promise<MiniAppOpen> => openDeeplinkUrl(`homebooking://mini-app/open?id=${appId}&replace=true`)
+export const openMiniApp = (appId: string): Promise<MiniAppOpen> => openDeeplinkUrl(`oniva://mini-app/open?id=${appId}&replace=true`)
 
 /**
- * Gọi `window.ejsc.openDeeplink({ url })` với url đầy đủ (vd dạng `homebooking://mini-app/open?id=<appId>&replace=true`).
+ * Gọi `window.atcorp.openDeeplink({ url })` với url đầy đủ (vd dạng `oniva://mini-app/open?id=<appId>&replace=true`).
  * Native resolve với `data` khi mở được, reject `{ code, message }` khi lỗi.
  */
 export const openDeeplinkUrl = async (url: string): Promise<MiniAppOpen> => {

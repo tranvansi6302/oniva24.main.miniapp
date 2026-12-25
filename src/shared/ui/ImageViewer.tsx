@@ -1,1 +1,1 @@
-export { ImageViewer as default } from 'homebooking-design'
+export { ImageViewer as default } from 'oniva-design'

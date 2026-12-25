@@ -8,9 +8,59 @@
     gap: var(--app-field-label-gap);
   }
 
+  /* ---- nhãn nổi (prop floating): nhãn nằm trong ô như chữ gợi ý; bấm vào ô hoặc đã có chữ thì nhỏ lại, nhảy lên đè viền trên ----
+     Chỉ đổi transform + color (không đổi cỡ chữ / nền) nên mượt; nền nhãn luôn là màu ô, cao bằng dòng chữ nên không che viền. */
+  .app-field.is-floating {
+    position: relative;
+  }
+
+  .app-field.is-floating .oniva-field-label,
+  .app-field.is-floating .oniva-select-label,
+  .app-field.is-floating .app-date-label {
+    position: absolute;
+    top: calc(var(--app-field-height) / 2);
+    left: calc(var(--app-field-padding) - var(--app-space-2xs));
+    z-index: 1;
+    padding: 0 var(--app-space-2xs);
+    font-size: var(--app-field-value-fs);
+    font-weight: var(--app-field-value-fw);
+    line-height: var(--app-lh-tight);
+    color: var(--app-field-placeholder);
+    background: var(--app-surface);
+    transform: translateY(-50%);
+    transform-origin: left center;
+    transition:
+      transform var(--app-field-motion),
+      color var(--app-field-motion);
+    will-change: transform, color;
+    pointer-events: none;
+  }
+
+  .app-field.is-floating.oniva-field-focused .oniva-field-label,
+  .app-field.is-floating.has-value .oniva-field-label,
+  .app-field.is-floating.oniva-select-open .oniva-select-label,
+  .app-field.is-floating.has-value .oniva-select-label,
+  .app-field.is-floating.is-open .app-date-label,
+  .app-field.is-floating.has-value .app-date-label {
+    transform: translateY(calc(var(--app-field-height) / -2 - 50%)) scale(0.78);
+  }
+
+  .app-field.is-floating.oniva-field-focused .oniva-field-label {
+    color: var(--app-field-focus-border);
+  }
+
+  .app-field.is-floating:not(.has-value):not(.oniva-select-open) .oniva-select-placeholder,
+  .app-field.is-floating:not(.has-value):not(.is-open) .app-date-text {
+    opacity: 0;
+  }
+
+  .app-field.is-floating.oniva-field-invalid .oniva-field-label {
+    color: var(--app-danger);
+  }
+
   /* ---- nhãn ---- */
-  .app-field .homebooking-field-label,
-  .app-field .homebooking-select-label {
+  .app-field .oniva-field-label,
+  .app-field .oniva-select-label {
     position: static;
     padding: 0;
     font-size: var(--app-field-label-fs);
@@ -19,15 +69,15 @@
     color: var(--app-field-label-color);
   }
 
-  .app-field.is-required .homebooking-field-label::after,
-  .app-field.is-required .homebooking-select-label::after {
+  .app-field.is-required .oniva-field-label::after,
+  .app-field.is-required .oniva-select-label::after {
     content: ' *';
     color: var(--app-danger);
   }
 
   /* ---- khung ô ---- */
-  .app-field .homebooking-field-box,
-  .app-field .homebooking-select-field {
+  .app-field .oniva-field-box,
+  .app-field .oniva-select-field {
     position: relative;
     min-height: var(--app-field-height);
     align-items: center;
@@ -36,38 +86,38 @@
     border-radius: var(--app-field-radius);
     background: var(--app-surface);
     box-shadow: inset 0 0 0 var(--app-field-border-width) var(--app-field-border);
-    transition: box-shadow 120ms ease-out;
+    transition: box-shadow var(--app-field-motion);
   }
 
-  .app-field .homebooking-select-field {
+  .app-field .oniva-select-field {
     height: var(--app-field-height);
   }
 
   /* đang nhập / đang mở */
-  .app-field.homebooking-field-focused .homebooking-field-box,
-  .app-field.homebooking-select-open .homebooking-select-field {
+  .app-field.oniva-field-focused .oniva-field-box,
+  .app-field.oniva-select-open .oniva-select-field {
     box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-field-focus-border);
   }
 
   /* lỗi */
-  .app-field.homebooking-field-invalid .homebooking-field-box,
-  .app-field.homebooking-select-invalid .homebooking-select-field {
-    box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-danger);
+  .app-field.oniva-field-invalid .oniva-field-box,
+  .app-field.oniva-select-invalid .oniva-select-field {
+    box-shadow: inset 0 0 0 var(--app-field-error-width) var(--app-danger);
   }
 
   /* khoá */
-  .app-field.homebooking-field-disabled .homebooking-field-box,
-  .app-field .homebooking-select-field:disabled {
+  .app-field.oniva-field-disabled .oniva-field-box,
+  .app-field .oniva-select-field:disabled {
     background: var(--app-field-disabled-bg);
     box-shadow: inset 0 0 0 var(--app-field-border-width) var(--app-field-border);
   }
 
-  .app-field.homebooking-field-disabled .homebooking-field-input {
+  .app-field.oniva-field-disabled .oniva-field-input {
     color: var(--app-placeholder);
   }
 
   /* ---- chữ trong ô ---- */
-  .app-field .homebooking-field-input {
+  .app-field .oniva-field-input {
     height: 100%;
     min-height: var(--app-field-height);
     /* giữ ≥16px: iOS không tự phóng to trang khi chạm vào ô */
@@ -75,34 +125,34 @@
     color: var(--app-text-title);
   }
 
-  .app-field .homebooking-field-input,
-  .app-field .homebooking-field-input::placeholder,
-  .app-field .homebooking-select-text,
-  .app-field .homebooking-select-placeholder,
+  .app-field .oniva-field-input,
+  .app-field .oniva-field-input::placeholder,
+  .app-field .oniva-select-text,
+  .app-field .oniva-select-placeholder,
   .app-date-text,
-  .homebooking-search-input,
-  .homebooking-search-input::placeholder {
+  .oniva-search-input,
+  .oniva-search-input::placeholder {
     font-weight: var(--app-field-value-fw);
   }
 
-  .app-field .homebooking-field-input::placeholder,
-  .app-field .homebooking-select-placeholder {
+  .app-field .oniva-field-input::placeholder,
+  .app-field .oniva-select-placeholder {
     color: var(--app-field-placeholder);
   }
 
-  .app-field .homebooking-select-text,
-  .app-field .homebooking-select-placeholder {
+  .app-field .oniva-select-text,
+  .app-field .oniva-select-placeholder {
     font-size: var(--app-field-value-fs);
     line-height: var(--app-field-select-lh);
   }
 
-  .app-field .homebooking-select-caret {
+  .app-field .oniva-select-caret {
     align-self: center;
     margin-top: 0;
   }
 
   /* nút hiện / ẩn mật khẩu: giữa mép phải */
-  .app-field .homebooking-field-toggle {
+  .app-field .oniva-field-toggle {
     display: flex;
     align-items: center;
     height: auto;
@@ -112,13 +162,13 @@
   }
 
   /* ---- ô nhiều dòng ---- */
-  .app-field .homebooking-field-box.homebooking-field-multi {
+  .app-field .oniva-field-box.oniva-field-multi {
     min-height: var(--app-field-multi-height);
     align-items: stretch;
     padding: var(--app-space-lg) var(--app-field-padding);
   }
 
-  .app-field textarea.homebooking-field-input {
+  .app-field textarea.oniva-field-input {
     height: auto;
     min-height: calc(var(--app-field-multi-height) - var(--app-space-lg) * 2);
     padding: 0;
@@ -126,31 +176,41 @@
     resize: none;
   }
 
+  /* ô nhiều dòng gọn (class is-compact): ghi chú, địa chỉ chi tiết */
+  .app-field.is-compact .oniva-field-box.oniva-field-multi {
+    min-height: calc(var(--app-field-height) + var(--app-space-xl));
+    padding-block: var(--app-space-md);
+  }
+
+  .app-field.is-compact textarea.oniva-field-input {
+    min-height: calc(var(--app-field-multi-lh) * 2em);
+  }
+
   /* ---- dưới ô: câu lỗi / gợi ý, đếm ký tự ---- */
-  .app-field .homebooking-field-below {
+  .app-field .oniva-field-below {
     padding: 0 var(--app-space-3xs);
   }
 
-  .app-field .homebooking-field-message,
-  .app-field .homebooking-select-message {
+  .app-field .oniva-field-message,
+  .app-field .oniva-select-message {
     padding: 0 var(--app-space-3xs);
     font-size: var(--app-field-message-fs);
     color: var(--app-text-sub);
   }
 
-  .app-field.homebooking-field-invalid .homebooking-field-message,
-  .app-field.homebooking-select-invalid .homebooking-select-message {
+  .app-field.oniva-field-invalid .oniva-field-message,
+  .app-field.oniva-select-invalid .oniva-select-message {
     color: var(--app-danger);
   }
 
-  .app-field .homebooking-field-count {
+  .app-field .oniva-field-count {
     margin-left: auto;
     font-size: var(--app-fs-xs);
     color: var(--app-text-sub);
   }
 }
 
-/* DateField: cùng kiểu ô với TextField / Select, tự vẽ (không có ở homebooking-design) */
+/* DateField: cùng kiểu ô với TextField / Select, tự vẽ (không có ở oniva-design) */
 @layer ui {
   .app-date-label {
     font-size: var(--app-field-label-fs);
@@ -179,7 +239,7 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: box-shadow 120ms ease-out;
+    transition: box-shadow var(--app-field-motion);
     touch-action: manipulation;
   }
 
@@ -188,7 +248,7 @@
   }
 
   .app-date.is-invalid .app-date-box {
-    box-shadow: inset 0 0 0 var(--app-field-focus-width) var(--app-danger);
+    box-shadow: inset 0 0 0 var(--app-field-error-width) var(--app-danger);
   }
 
   .app-date-box:disabled {
@@ -231,7 +291,30 @@
 
 /* nút hiện / ẩn mật khẩu: icon xám nhẹ */
 @layer ui {
-  .app-field .homebooking-field-toggle {
+  .app-field .oniva-field-toggle {
     color: var(--app-placeholder);
+  }
+}
+
+/* Mũi tên ô chọn: một chevron xuống (như lucide), thay cặp mũi tên lên/xuống của thư viện; đang mở thì quay lên */
+@layer ui {
+  .app-field .oniva-select-caret {
+    width: 18px;
+    height: 18px;
+    background: var(--app-text-sub);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: transform 0.2s ease;
+  }
+
+  .app-field .oniva-select-caret::before,
+  .app-field .oniva-select-caret::after {
+    content: none;
+  }
+
+  .app-field.oniva-select-open .oniva-select-caret {
+    transform: rotate(180deg);
   }
 }

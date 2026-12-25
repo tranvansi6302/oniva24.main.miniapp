@@ -48,8 +48,8 @@ describe('api (client của app)', () => {
 
   it('bộ nhớ giữ token cũ nhưng host đã có phiên mới → đọc lại host, gọi lại bằng token mới, không làm mới, không xoá phiên', async () => {
     await saveSession({ accessToken: 'stale', refreshToken: 'r-stale' }, 'partner')
-    // mini app khác ghi phiên mới lên kho (trình duyệt: sessionStorage) lúc app này giữ token cũ trong bộ nhớ
-    sessionStorage.setItem('homebooking_session', JSON.stringify({ role: 'partner', session: { accessToken: 'from-host', refreshToken: 'r-host' } }))
+    // mini app khác ghi phiên mới lên kho (trình duyệt: localStorage) lúc app này giữ token cũ trong bộ nhớ
+    localStorage.setItem('oniva_session', JSON.stringify({ role: 'partner', session: { accessToken: 'from-host', refreshToken: 'r-host' } }))
     const before = sessionExpired()
     const fetch = vi.fn((_url: string, init?: RequestInit) =>
       Promise.resolve(authOf(init) === 'from-host' ? json(200, { ok: true, data: 'xong' }) : json(401, {})),
