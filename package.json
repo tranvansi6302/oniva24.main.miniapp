@@ -16,6 +16,7 @@
     "build": "vite build",
     "preview": "vite preview --port 5001 --strictPort --host",
     "zip": "node scripts/zip.js",
+    "push": "node scripts/push.js",
     "deploy:miniapp": "node scripts/deploy.js",
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint .",

@@ -31,6 +31,7 @@ pnpm dev               # http://localhost:6312
 | `pnpm verify`            | typecheck + lint + check cấu trúc + test. **Chạy trước khi commit**                |
 | `pnpm build`             | Build vào `dist/`                                                                  |
 | `pnpm zip`               | Build và đóng gói bản dev + prod vào `../build-miniapps/main/` để nộp lên SuperApp |
+| `pnpm push "nội dung"`   | Build lại dev + prod, để 2 ZIP mới nhất vào `build/`, commit và push cùng code     |
 | `pnpm gen feature <tên>` | Sinh khung chức năng mới                                                           |
 
 ## Cấu hình (`.env`)

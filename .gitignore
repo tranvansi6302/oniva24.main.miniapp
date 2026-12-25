@@ -1,8 +1,11 @@
 node_modules
 dist
-build
 coverage
+graphify-out
 *.zip
+# build/ chỉ chứa ZIP dev + prod mới nhất, do `pnpm push` tạo và commit cùng code
+build/*
+!build/*.zip
 *.local
 
 # biến môi trường: không commit (chứa địa chỉ server). Mẫu ở .env.example; trên Vercel khai báo trong Project Settings → Environment Variables
